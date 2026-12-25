@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-mode="jee">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>JEE &amp; GSEB Boards Quest Dashboard</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="shell-nav">
+<div class="shell-nav-inner">
+<div class="brand"><span class="brand-mark" aria-hidden="true">Q</span><div><div class="brand-name">Study Quest</div><div class="brand-meta">Class 12 · 2027 · v7.8</div></div></div>
+<nav class="switcher" aria-label="Choose exam dashboard">
+<button id="switch-jee" data-dashboard="jee" type="button" aria-pressed="true" aria-controls="dashboard-jee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 11-12h-8l1-8z"/></svg>JEE</button>
+<button id="switch-boards" data-dashboard="boards" type="button" aria-pressed="false" aria-controls="dashboard-boards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-2-5-3-10-2v14c5-1 8 0 10 2 2-2 5-3 10-2V5c-5-1-8 0-10 2Z"/><path d="M12 7v14"/></svg>Boards</button>
+</nav>
+</div>
+</header>
+<main class="dashboard-area">
+<iframe id="dashboard-jee" data-panel="jee" class="dashboard-frame" title="JEE Progress Dashboard" allow="clipboard-write" hidden></iframe>
+<iframe id="dashboard-boards" data-panel="boards" class="dashboard-frame" title="GSEB Boards Quest Dashboard" allow="clipboard-write" hidden></iframe>
+<noscript><div class="no-script">Enable JavaScript to use the JEE and Boards dashboards.</div></noscript>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

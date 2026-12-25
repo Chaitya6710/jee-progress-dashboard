@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEE Progress Dashboard</title>
+<link rel="stylesheet" href="styles.css"></head><body class="assessment-locked"><main>
+<div class="top"><div><div class="pill">JEE MAIN · SESSION 1 · 2027</div><h1>Progress, not a timetable.</h1><div class="sub">A flexible chapter tracker that turns your own status updates into clear next objectives. Track your PW JEE Wallah lessons and the notes you make while watching. Your progress stays saved in this browser.</div></div><div class="pill" id="todayLabel">As of 15 Dec 2026</div></div>
+<section id="assessment-gate" hidden aria-labelledby="assessment-title">
+  <div class="assessment-intro">
+    <div class="assessment-kicker">OPTIONAL · INITIAL ASSESSMENT</div>
+    <h1 id="assessment-title">How ready are you?</h1>
+    <p>Rate as many chapters as you like to personalise your quests and readiness. Leave unfamiliar chapters blank, or skip the entire assessment. You can update your answers later from the Chapter Map.</p>
+    <div class="assessment-intro-actions"><button id="assessment-continue-top" class="assessment-action assessment-unlock" type="button">Skip for now →</button><span>Quests are assigned by chapter priority even if you skip.</span></div>
+  </div>
+  <section class="assessment-progress-card" aria-label="Assessment progress">
+    <div class="assessment-progress-head"><strong id="assessment-progress-text">0 of 0 chapters assessed</strong><span id="assessment-percent">0%</span></div>
+    <div id="assessment-track" class="assessment-progress-track" role="progressbar" aria-label="Chapters assessed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div class="assessment-progress-sub" id="assessment-progress-sub" role="status">Your answers are saved automatically.</div>
+  </section>
+  <section class="assessment-legend" aria-labelledby="assessment-guide-title">
+    <h2 id="assessment-guide-title">Choose the status that describes you</h2>
+    <div class="assessment-legend-grid">
+      <div class="assessment-guide-item"><b>Not started</b><span>I haven't studied it yet.</span></div>
+      <div class="assessment-guide-item"><b>Weak</b><span>I know a little, but struggle with questions.</span></div>
+      <div class="assessment-guide-item"><b>Moderate</b><span>I understand the basics; need more practice.</span></div>
+      <div class="assessment-guide-item"><b>Mostly done</b><span>I know most of it; a few gaps remain.</span></div>
+      <div class="assessment-guide-item"><b>Just revision</b><span>I only need a quick revision.</span></div>
+      <div class="assessment-guide-item"><b>Strong</b><span>I can confidently solve exam questions.</span></div>
+    </div>
+  </section>
+  <section class="assessment-list-card">
+    <div id="assessment-subjects" class="assessment-subjects" role="tablist" aria-label="Subjects to assess"></div>
+    <div class="assessment-list-heading"><h2 id="assessment-subject-title"></h2><span id="assessment-subject-count"></span></div>
+    <div id="assessment-list" role="tabpanel" aria-labelledby="assessment-subject-title"></div>
+  </section>
+  <div class="assessment-actions">
+    <div id="assessment-action-info" class="assessment-action-info">Assess any chapters you want. Your choices are saved automatically.</div>
+    <div class="assessment-actions-buttons">
+      <button id="assessment-next" class="assessment-action assessment-next" type="button">Next unassessed</button>
+      <button id="assessment-unlock" class="assessment-action assessment-unlock" type="button">Skip for now →</button>
+    </div>
+  </div>
+  <div class="assessment-utilities"><button id="assessment-import" type="button">Import existing progress</button><button id="assessment-export" type="button">Export progress backup</button></div>
+</section>
+
+<nav class="main-nav" aria-label="Main navigation">
+<button class="nav-btn active" data-page="home">🏠 Home</button>
+<button class="nav-btn" data-page="chapters">🗺️ Chapter Map</button>
+<button class="nav-btn" data-page="quests">⚡ Quest Board</button>
+<button class="nav-btn" data-page="radar">🎯 Weak Subject Radar</button>
+<button class="nav-btn" data-page="arena">🧠 Mastery Arena</button>
+<button class="nav-btn" data-page="activity">📅 Activity Log</button>
+<button class="nav-btn" data-page="rewards">🏆 Rewards</button>
+<button class="nav-btn" data-page="pokemon">⚡ Pokémon</button>
+</nav>
+<section class="page active" id="page-home">
+<div class="page-heading"><h2>Your command centre</h2><p>A quick look at your preparation. Pick a mission and make today's progress count.</p></div>
+<section class="cards">
+<div class="card"><div class="k">Days until first official exam date</div><div class="v" id="days">—</div><div class="small">20 January 2027 · NTA schedule</div></div>
+<div class="card"><div class="k">Overall progress</div><div class="v" id="overall">0%</div><div class="progress"><span id="overallBar"></span></div></div>
+<div class="card"><div class="k">Chapters ready</div><div class="v" id="ready">0</div><div class="small">Strong or quick revision</div></div>
+<div class="card"><div class="k">Need attention</div><div class="v" id="attention">0</div><div class="small">Weak or not started</div></div>
+</section>
+<section class="gamebar" aria-label="Your JEE game progress">
+<div class="game-stat"><div class="k">TOTAL XP</div><div class="v" id="xpTotal">0 XP</div><div id="challengeXpSummary" class="small"></div><div class="level-name" id="levelName">Level 1 · Starter</div></div>
+<div class="game-stat"><div class="k">NEXT CATCH</div><div style="display:flex;justify-content:space-between;gap:8px"><strong id="levelProgressText">0 XP to next catch</strong><span class="small" id="questsDone">0 goals completed</span></div><div class="xpbar"><span id="levelBar"></span></div><div class="small">Each objective earns 5–20 XP; the full set unlocks a 45–180 XP bonus. Complete all sets to discover all 151 species.</div></div>
+<div class="game-stat"><div class="k">CHAPTER BADGES</div><div class="v" id="badges">0 🏅</div><div class="small">Chapters with all goals completed</div></div>
+</section>
+<div class="panel" style="margin-bottom:14px"><div class="subjecthead"><h2>Weak Subject Radar</h2><button onclick="showPage('radar')">Open radar →</button></div><div id="homeWeakSummary" class="note">Your subject analysis will appear here.</div></div>
+<div class="panel"><div class="subjecthead"><h2>Subject progress</h2><span class="count">Your overall chapter status</span></div><div id="subjectProgress"></div><div class="actions"><button onclick="showPage('quests')">Go to my quests →</button><button onclick="showPage('chapters')">Open chapter map →</button></div></div>
+</section>
+<section class="page" id="page-chapters">
+<div class="page-heading"><h2>Chapter Map 🗺️</h2><p>Explore the syllabus, rate difficulty and update your preparation status.</p><div class="assessment-review-action"><button id="assessment-review" class="assessment-action assessment-next" type="button">Review assessment</button><span id="assessment-review-count"></span></div></div>
+<section class="panel">
+<div class="subjecthead"><h2>Chapter checklist</h2><span class="count" id="chapterCount"></span></div>
+<div class="tabs" id="tabs"></div>
+<div class="toolbar"><input id="search" placeholder="Find a chapter…" aria-label="Search chapters"><select id="filter"><option value="all">All statuses</option><option>Not assessed</option><option>Not started</option><option>Weak</option><option>Moderate</option><option>Mostly done</option><option>Just revision</option><option>Strong</option></select><select id="sort"><option value="priority">Sort: priority</option><option value="name">Sort: chapter name</option><option value="difficulty">Sort: difficulty</option></select></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Chapter</th><th class="difficulty-col">Difficulty</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="footer">Difficulty is an estimated workload rating, not an official NTA rating. Update each chapter honestly; your status matters more than the preset.</div>
+</section></section>
+<section class="page" id="page-quests">
+<div class="page-heading"><h2>Quest Board ⚡</h2><p>Priority missions follow the next Allen test. Strong and Just revision chapters get one quick revision objective at a time.</p></div>
+<div class="challenge-tabs" role="tablist" aria-label="Quest categories">
+ <button id="challengeDailyTab" type="button" role="tab" aria-selected="true" aria-controls="challengeDailyPane" data-challenge-tab="daily">Daily <span id="challengeDailyCount"></span></button>
+ <button id="challengeChapterTab" type="button" role="tab" aria-selected="false" aria-controls="challengeChapterPane" data-challenge-tab="chapter">Chapter quests</button>
+ <button id="challengeMilestoneTab" type="button" role="tab" aria-selected="false" aria-controls="challengeMilestonePane" data-challenge-tab="milestone">Milestone <span id="challengeMilestoneCount"></span></button>
+</div>
+<p id="challengeBalance" class="challenge-balance" role="status"></p>
+<section id="challengeDailyPane" data-challenge-pane="daily" role="tabpanel" aria-labelledby="challengeDailyTab" class="panel"><div id="challengeDailyContent"></div></section>
+<section id="challengeMilestonePane" data-challenge-pane="milestone" role="tabpanel" aria-labelledby="challengeMilestoneTab" class="panel" hidden><div id="challengeMilestoneContent"></div></section>
+<div id="challengeChapterPane" data-challenge-pane="chapter" role="tabpanel" aria-labelledby="challengeChapterTab" hidden>
+
+<section class="panel"><div class="subjecthead"><h2 id="questHeading">Next Allen test missions</h2><span class="pill" id="questScopeLabel">Test syllabus only</span></div><div id="examFocus" class="note" style="margin-bottom:10px"></div><div id="questUpdate" class="note" role="status" hidden></div><div id="objectives"></div><details class="completed-quests-wrap"><summary class="completed-quests-summary"><span class="completed-quests-title">🏆 Completed Quests</span><span class="count" id="completedQuestCount">0 completed</span><span class="completed-quests-chevron">▾</span></summary><div id="completedObjectives" class="completed-quests-content"></div></details><p class="note">After all three goals, choose how confident you feel and enter the Mastery Arena. A completed checklist alone does not mark a chapter mastered.</p></section>
+<section class="panel" style="margin-top:14px"><div class="subjecthead"><h2>Allen test checkpoints</h2><span class="count">From your uploaded timetable</span></div><div id="tests"></div></section>
+</div>
+</section>
+<section class="page" id="page-radar">
+<div class="page-heading"><h2>Weak Subject Radar 🎯</h2><p>Find where your next improvement will matter most. This uses your chapter statuses and Mastery Arena results, not guesses about your ability.</p></div>
+<div class="panel"><div class="subjecthead"><h2>Subject comparison</h2><span class="count">Lower readiness = needs more attention</span></div><div id="radarCards" class="radar-grid"></div></div>
+<div class="panel" style="margin-top:14px"><div class="subjecthead"><h2>Your next best move</h2><span class="count">One practical starting point</span></div><div id="radarCoach" class="coach"></div></div>
+<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">How the radar works</h3><p class="note">Chapter status gives an initial readiness estimate. Quiz accuracy and mastery attempts refine it as you use the Arena. Chapters with no status or quiz data are shown as not assessed rather than assumed weak. Update statuses honestly for the most useful guidance.</p></div>
+</section>
+<section class="page" id="page-arena">
+<div class="page-heading"><h2>Mastery Arena 🧠</h2><p>Finish your three chapter quests, choose how confident you feel, then prove what you know with a short or progressive challenge.</p></div>
+<div class="panel" id="arenaStart"><div class="subjecthead"><h2>Choose a chapter to validate</h2><span class="count">Checklist completion unlocks the challenge</span></div><div class="toolbar"><select id="arenaSubject" aria-label="Choose subject"></select><select id="arenaChapter" aria-label="Choose chapter"></select></div><div id="arenaQuestStatus" class="note"></div><div id="onlinePyqLinks" class="source-links" style="margin-top:12px"></div><div id="confidenceBox" style="margin-top:14px"></div></div>
+<div class="panel" id="quizPanel" style="display:none;margin-top:14px"><div class="subjecthead"><div><h2 id="quizTitle">Challenge</h2><div class="small" id="quizSub"></div></div><div style="text-align:right"><div class="heart" id="quizHearts">❤️❤️❤️</div><div class="small" id="quizProgress"></div></div></div><div class="lifelines"><button id="hintBtn">🧭 First step</button><button id="fiftyBtn">✂️ 50:50</button><span class="note" id="lifelineInfo"></span></div><div id="quizQuestion"></div><div class="actions"><button id="submitAnswer">Lock answer</button><button id="quitQuiz" class="danger">Exit challenge</button></div><div id="quizFeedback" class="note" aria-live="polite"></div></div>
+<div class="panel" id="quizResult" style="display:none;margin-top:14px"></div>
+<div class="panel" style="margin-top:14px"><div class="subjecthead"><h2>Import extra questions (optional)</h2><span class="mastery-badge">Actual PYQ source</span></div><p class="note">This dashboard includes original JEE-style starter questions. If you have extra questions from a paper or book, you can optionally add them here in the JSON format below. The Arena already includes a small built-in set of sourced JEE Main PYQs; this import box is not required to use them. They will be labelled as user-provided PYQs, not generated questions. Add a type such as Concept, Calculation, Multi-step, Graph, Statement-based or Match-the-following to help the Arena vary practice. Duplicate question text is automatically skipped. Keep each question self-contained and verify its answer.</p><textarea id="pyqImport" class="arena-input" placeholder='[{"subject":"Mathematics","chapter":"Sequence and Series","source":"User-provided JEE Main PYQ","difficulty":"medium","question":"...","options":["...","...","...","..."],"answer":0,"explanation":"...","hint":"...","type":"Calculation / application"}]'></textarea><div class="actions"><button id="importPyqs">Add questions to my bank</button><span id="pyqFeedback" class="note"></span></div></div>
+<div class="panel" style="margin-top:14px"><div class="subjecthead"><h2>Built-in question bank</h2><span class="mastery-badge">PYQs + original practice</span></div><p class="note">Mastery Arena asks questions directly from its bank. Verified PYQs show their JEE Main year and shift beside the question; original JEE-style questions are labelled separately. Not every chapter has built-in questions yet. For those chapters, use the online chapter-wise PYQ bank shown above. Attempted built-in questions are tracked so they are not repeated until that chapter’s unused questions are exhausted.</p></div>
+</section>
+<section class="page" id="page-activity">
+<div class="page-heading"><h2>Activity Log 📅</h2><p>Your study journey, one day at a time. Record what you actually completed.</p></div>
+<section class="panel" id="dailyLogPanel"><div class="subjecthead"><h2>What I did today</h2><span class="count">Your daily activity log</span></div><p class="note">Record lectures watched, notes made, JEE Main PYQs solved, doubts cleared, or anything else you worked on. No targets or fixed schedule.</p><div class="daily-form"><input type="date" id="logDate" aria-label="Date"><textarea id="logText" placeholder="Example: Physics – watched the Current Electricity lecture, made notes and solved 20 JEE Main PYQs. Need to revisit Kirchhoff's laws."></textarea></div><div class="actions"><button id="addLog">Save today's entry</button><span class="note" id="logFeedback" aria-live="polite"></span></div><div style="margin-top:12px"><div class="subjecthead"><strong>Activity history</strong><span class="count" id="logCount">0 entries</span></div><div id="dailyEntries"></div></div></section>
+</section>
+<section class="page" id="page-rewards">
+<div class="page-heading"><h2>Rewards & Achievements 🏆</h2><p>Every completed mission adds XP. Keep going to unlock your next rank.</p></div>
+<section class="endgame" id="endgame"><div class="eyebrow">YOUR FINAL BOSS · 20 JANUARY 2027</div><h2>Every quest brings you closer. 🏆</h2><p class="note">This is not about studying perfectly every day. It is about collecting small wins, learning from mistakes and showing up again.</p><div class="unlock"><div class="trophy" id="rewardIcon">🎯</div><div><strong id="rewardTitle">Next catch</strong><div class="small" id="rewardDesc">Complete study goals to discover a new species.</div></div></div><div class="progress"><span id="endgameBar"></span></div><div class="small" id="endgameProgress">0 / 151 species</div><p class="motivation" id="boostLine">One solved PYQ is one problem you understand better than yesterday.</p><button id="boostButton">Give me a motivation boost ✨</button></section>
+<section class="panel" style="margin-top:14px"><h2 style="font-size:19px;margin:0 0 8px">Quest XP</h2><div class="quest-xp-table-wrap"><table class="quest-xp-table"><thead><tr><th>Difficulty</th><th>Per objective</th><th>Set bonus</th><th>Full set</th></tr></thead><tbody><tr><td>Easy</td><td>5 XP</td><td>45 XP</td><td><b>60 XP</b></td></tr><tr><td>Medium</td><td>10 XP</td><td>90 XP</td><td><b>120 XP</b></td></tr><tr><td>Hard</td><td>20 XP</td><td>180 XP</td><td><b>240 XP</b></td></tr></tbody></table></div><p class="note">75% of a set's XP is reserved for completing all three objectives. Strong / Just revision chapters use three short, sequential revision quests instead of a full lesson checklist. One objective is assigned at a time, and completing the three earns the set bonus. Catch milestones build more slowly at first; all 151 species are still attainable by finishing every set.</p></section>
+<section class="panel" style="margin-top:14px"><h2 style="font-size:19px;margin:0 0 8px">Your progress backup</h2><p class="note">Export a backup before changing devices or clearing browser data. You can import it later to restore your progress.</p><div class="actions"><button id="export">Export my progress</button><button id="import">Import progress</button><button class="danger" id="reset">Reset all statuses</button><input type="file" id="file" accept="application/json" hidden></div></section>
+<section class="panel" style="margin-top:14px"><h2 style="font-size:19px;margin:0 0 8px">How quest priorities work</h2><p class="note">Objectives first follow the chapter list of your next upcoming Allen test checkpoint. Within that scope, your preparation status and estimated difficulty determine the order. Difficulty and weight/frequency are estimates, not guarantees of what will appear in your paper.</p></section>
+</section>
+<section class="page" id="page-pokemon">
+<div class="page-heading"><h2>Pokémon Collection ⚡</h2><p>Earn catches from JEE quest XP. Every new catch discovers a different species until you complete the collection.</p></div>
+<section class="panel"><div class="pokemon-hero"><div><div class="small">YOUR TRAINER RANK</div><div class="v" id="pokeRank">Level 1 · Starter</div><div class="note" id="pokeRankOdds">Your next XP milestone unlocks a new species.</div></div><div><div class="small">COLLECTION</div><div class="v" id="pokeCount">0 caught</div><div class="small" id="pokeSpecies">0 unique species</div></div></div><div id="lastCatch" class="note" style="margin-top:12px">Your first Pokémon arrives at your first XP milestone!</div></section>
+<section class="panel" style="margin-top:14px"><div class="subjecthead"><h2>Pokédex</h2><span class="count" id="dexProgress">0 / 151 species</span></div><div class="toolbar"><select id="pokeFilter"><option value="all">All Pokémon</option><option value="caught">Caught only</option><option value="missing">Not caught yet</option><option value="shiny">Shiny catches</option></select><select id="pokeSort"><option value="number">Sort: Pokédex number</option><option value="rarity">Sort: rarity</option><option value="name">Sort: name</option></select></div><div id="pokemonGrid" class="pokemon-grid"></div></section>
+<section class="panel" style="margin-top:14px"><h3 style="margin-top:0">How catches work</h3><p class="note">Complete theory goals to earn XP. Catch milestones span your total available quest XP, so completing the full syllabus guarantees all 151 species, including Mew. Shiny catches count as discovered species. Old catches and shinies are retained. Rarity tiers are custom to this study dashboard.</p></section>
+</section>
+<div class="footer">Syllabus basis: JEE Main 2027 Paper 1 (B.E./B.Tech.) syllabus in your uploaded NTA PDF. This tracker is a planning aid, not a prediction of marks. Your notes are the ones you make while watching PW JEE Wallah; there is no separate summary-book task.</div>
+</main>
+<script src="app.js"></script></body></html>
