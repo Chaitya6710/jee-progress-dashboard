@@ -22,3 +22,9 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column}
 .no-script{max-width:600px;margin:45px auto;padding:18px;border:1px solid var(--shell-border);border-radius:12px}
 @media(max-width:580px){.shell-nav{padding:8px 10px}.shell-nav-inner{gap:8px}.brand{gap:6px}.brand-mark{width:30px;height:30px;border-radius:8px;font-size:14px}.brand-name{font-size:13px}.brand-meta{display:none}.switcher{gap:3px;padding:3px;border-radius:10px}.switcher button{min-width:70px;font-size:13px;padding:7px 9px;gap:5px}.switcher button svg{width:15px;height:15px}}
 @media(max-width:320px){.brand-name{display:none}}
+
+/* v7.10 — exam switcher icons retain their own color identities in both themes. */
+#switch-jee svg{color:#8dbbff}
+#switch-boards svg{color:#86d4ac}
+:root[data-mode="boards"] #switch-jee svg{color:#416da2}
+:root[data-mode="boards"] #switch-boards svg{color:#477d52}

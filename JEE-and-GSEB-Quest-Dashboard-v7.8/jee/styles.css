@@ -287,3 +287,142 @@ select.status:not([multiple]):not([size]){padding-left:10px;padding-right:32px}
 @media(max-width:650px){
  #challengeChapterPane .objective .quest-check{font-size:14px;padding:11px 10px;gap:8px}
 }
+
+/* v7.9 — original quest emblems and coordinated outline navigation. */
+.ui-icon{display:inline-block;width:22px;height:22px;flex:0 0 auto;vertical-align:middle;overflow:visible}
+.main-nav .nav-btn{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.35}
+.main-nav .nav-btn .ui-icon{width:20px;height:20px}
+.main-nav .nav-label{min-width:0;overflow-wrap:normal}
+#page-quests .page-heading h2,#page-pokemon .page-heading h2{display:flex;align-items:center;gap:10px}
+#page-quests .page-heading h2 .ui-icon,#page-pokemon .page-heading h2 .ui-icon{width:29px;height:29px;color:var(--accent)}
+#page-quests .challenge-tabs button .ui-icon{width:22px;height:22px}
+#page-quests .challenge-type-icon{width:44px;height:44px;transform:none}
+#page-quests .challenge-type-icon .ui-icon{width:30px;height:30px}
+#challengeChapterPane .chapter-emblem{width:19px;height:19px;margin-right:8px;color:var(--accent);vertical-align:-3px}
+@media(max-width:650px){
+ .main-nav .nav-btn{gap:6px}
+ .main-nav .nav-btn .ui-icon{width:18px;height:18px}
+ #page-quests .challenge-tabs button .ui-icon{width:19px;height:19px}
+}
+
+/* v7.9 — a spacious command centre, using all the existing home widgets. */
+main:has(#page-home.active)>.top{
+ margin:0 0 24px; padding:32px 34px; border:1px solid #3a5278;border-radius:24px;
+ background:radial-gradient(ellipse at 86% 1%,#2a4975 0,transparent 58%),linear-gradient(135deg,#1c3151,#131e35 72%);
+ box-shadow:0 12px 32px #060c1929; gap:22px;
+}
+main:has(#page-home.active)>.top>div:first-child{flex:1;min-width:0}
+main:has(#page-home.active)>.top .pill{display:inline-block;line-height:1.4;border-color:#526d96;background:#13243d99;color:#c3d8f6;font-size:12px;font-weight:650;letter-spacing:.025em;padding:8px 13px}
+main:has(#page-home.active)>.top>div:first-child>.pill{margin-bottom:16px}
+main:has(#page-home.active)>.top h1{font-size:clamp(32px,4.4vw,48px);font-weight:740;letter-spacing:-.035em;margin-bottom:14px;color:#f0f5ff}
+main:has(#page-home.active)>.top .sub{font-size:15.5px;line-height:1.7;max-width:690px;color:#bed0ea}
+main:has(#page-home.active)>.top>#todayLabel{white-space:nowrap;align-self:flex-start}
+#page-home .page-heading{margin:28px 0 21px}
+#page-home .page-heading h2{font-size:30px;letter-spacing:-.025em;line-height:1.22}
+#page-home .page-heading p{font-size:15px;line-height:1.6;margin-top:8px}
+#page-home .cards{grid-template-columns:1.3fr 1fr 1fr 1fr;gap:17px;margin:0 0 24px;align-items:stretch}
+#page-home .cards .card{padding:23px 22px;min-height:163px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;box-shadow:0 6px 16px #060c191c;background:linear-gradient(145deg,#20324f,#142036)}
+#page-home .cards .card:first-child{background:radial-gradient(ellipse at 100% 0%,#345b8a,#203655 55%,#1a2a43);border-color:#51739e}
+#page-home .cards .card .k{font-size:13px;font-weight:630;line-height:1.45;color:#b6c7e3}
+#page-home .cards .card .v{font-size:clamp(32px,3.3vw,44px);line-height:1.18;font-weight:780;letter-spacing:-.035em;margin:2px 0;font-variant-numeric:tabular-nums}
+#page-home .cards .card:first-child .v{color:#b7d6ff}
+#page-home .small{font-size:13px;line-height:1.5}
+#page-home .progress{height:10px;margin-top:9px}
+#page-home .gamebar{grid-template-columns:1.05fr 1.9fr 1fr;align-items:stretch;gap:17px;margin:24px 0 28px}
+#page-home .game-stat{min-width:0;min-height:160px;padding:22px 23px;border-radius:20px;background:linear-gradient(145deg,#1c2e4c,#15213b);display:flex;flex-direction:column;justify-content:center;gap:5px}
+#page-home .game-stat .k{font-size:13px;font-weight:680;letter-spacing:.075em}
+#page-home .game-stat .v{font-size:34px;line-height:1.2;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+#page-home .game-stat .level-name{font-size:13px;font-weight:650}
+#page-home .game-stat #levelProgressText{font-size:16px;line-height:1.4}
+#page-home .game-stat #questsDone{text-align:right}
+#page-home .xpbar{height:12px;margin:12px 0}
+#page-home .panel{padding:25px 27px;border-radius:20px;box-shadow:0 6px 16px #060c191c}
+#page-home .panel[style]{margin-bottom:22px!important}
+#page-home .subjecthead{margin-bottom:18px;gap:12px}
+#page-home .subjecthead h2{font-size:22px;letter-spacing:-.015em}
+#page-home .note,#page-home .count{font-size:14px;line-height:1.6}
+#page-home .barline{font-size:14px;margin:17px 0 8px}
+#page-home .subjectmeter{height:10px}
+#page-home .actions{margin-top:23px;gap:12px}
+#page-home .actions button,#page-home .subjecthead button{padding:11px 17px;font-weight:650}
+#page-home .actions button:first-child{background:#2a4974;border-color:#527dbd;color:#edf5ff}
+@media(max-width:850px){
+ #page-home .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-home .cards .card{min-height:146px}
+}
+@media(max-width:700px){
+ #page-home .gamebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-home .game-stat:nth-child(2){grid-column:1/-1;grid-row:1}
+ #page-home .game-stat{min-height:132px;padding:20px}
+}
+@media(max-width:520px){
+ main:has(#page-home.active)>.top{padding:23px 20px;border-radius:19px;gap:16px;margin-bottom:18px}
+ main:has(#page-home.active)>.top>div:first-child{flex:1 1 100%}
+ main:has(#page-home.active)>.top h1{font-size:32px}
+ main:has(#page-home.active)>.top .sub{font-size:14px}
+ #page-home .page-heading{margin-top:22px}
+ #page-home .page-heading h2{font-size:25px}
+ #page-home .cards,#page-home .gamebar{gap:11px}
+ #page-home .cards .card{padding:17px 13px;min-height:142px;border-radius:15px}
+ #page-home .cards .card .v{font-size:34px}
+ #page-home .cards .card .k,#page-home .small{font-size:12px}
+ #page-home .game-stat{padding:17px 13px;border-radius:15px}
+ #page-home .game-stat .v{font-size:28px}
+ #page-home .panel{padding:19px 16px}
+ #page-home .subjecthead h2{font-size:21px}
+ #page-home .subjecthead button,#page-home .actions button{padding:10px 12px}
+}
+
+#page-rewards .page-heading h2,#page-leaderboard .page-heading h2{display:flex;align-items:center;gap:10px}
+#page-rewards .page-heading h2 .ui-icon,#page-leaderboard .page-heading h2 .ui-icon{width:27px;height:27px;color:var(--accent)}
+
+/* v7.10 — restore the v7.8 dark navy palette, retaining v7.9's larger home layout. */
+.main-nav .nav-btn{color:var(--muted)}
+.main-nav .nav-btn.active{color:var(--text)}
+.main-nav .nav-btn[data-page=home] .ui-icon{color:#8dbbff}
+.main-nav .nav-btn[data-page=chapters] .ui-icon{color:#72d4bc}
+.main-nav .nav-btn[data-page=quests] .ui-icon{color:var(--yellow)}
+.main-nav .nav-btn[data-page=radar] .ui-icon{color:#ff8798}
+.main-nav .nav-btn[data-page=arena] .ui-icon{color:#c3a1ff}
+.main-nav .nav-btn[data-page=activity] .ui-icon{color:#87c5ff}
+.main-nav .nav-btn[data-page=rewards] .ui-icon{color:var(--yellow)}
+.main-nav .nav-btn[data-page=pokemon] .ui-icon{color:#72d8a9}
+#page-quests .page-heading h2 .ui-icon,#page-rewards .page-heading h2 .ui-icon{color:var(--yellow)}
+#page-pokemon .page-heading h2 .ui-icon{color:var(--green)}
+#page-quests .challenge-tabs [data-challenge-tab=daily] .ui-icon{color:#83b5ff}
+#page-quests .challenge-tabs [data-challenge-tab=chapter] .ui-icon{color:#72d4bc}
+#page-quests .challenge-tabs [data-challenge-tab=milestone] .ui-icon{color:#ffd477}
+#page-quests #challengeMilestonePane .challenge-type-icon{background:#ffd477;color:#2d2432}
+/* Calm, darker panels with purposeful highlights rather than washed-out steel blues. */
+main:has(#page-home.active)>.top{
+ background:radial-gradient(ellipse at 88% 5%,#283b79 0,transparent 59%),
+  linear-gradient(135deg,#19294e 0%,#111b34 48%,#10172a 100%);
+ border-color:#354665;box-shadow:0 12px 32px #04081955;
+}
+main:has(#page-home.active)>.top .pill{
+ background:#101a2d;border-color:#3d537d;color:#a9c8ff;
+}
+main:has(#page-home.active)>.top>#todayLabel{color:#b2c1dc;background:#111c30}
+main:has(#page-home.active)>.top h1{color:var(--text)}
+main:has(#page-home.active)>.top h1 .hero-highlight{color:#96bdff}
+main:has(#page-home.active)>.top .sub{color:#aebdd7}
+#page-home .cards .card{
+ background:linear-gradient(145deg,#15213a,#10182a);
+ border-color:#283653;box-shadow:0 7px 20px #060a172b;
+}
+#page-home .cards .card:first-child{
+ background:radial-gradient(ellipse at 105% -15%,#273e76 0%,transparent 65%),linear-gradient(145deg,#192b4d,#111a30);
+ border-color:#3a5685;
+}
+#page-home .cards .card .k{color:#b3c2dd}
+#page-home .cards .card .v{color:#edf2ff}
+#page-home .cards .card:first-child .v{color:#92baff}
+#page-home .cards .card:nth-child(2) .v{color:#88cbff}
+#page-home .cards .card:nth-child(3) .v{color:#73d6a6}
+#page-home .cards .card:nth-child(4) .v{color:#ffaaa5}
+#page-home .game-stat{background:#15213a;border-color:#35496c}
+#page-home .game-stat:nth-child(1) .v{color:#c6baff}
+#page-home .game-stat:nth-child(2) #levelProgressText{color:#9bdcba}
+#page-home .game-stat:nth-child(3) .v{color:var(--yellow)}
+#page-home .game-stat .k{color:#b1bfdb}
+#page-home .actions button:first-child{background:#25416c;border-color:#527dbd;color:var(--text)}
