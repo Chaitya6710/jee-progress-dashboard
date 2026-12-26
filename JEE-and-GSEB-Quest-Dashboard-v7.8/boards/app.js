@@ -227,7 +227,7 @@ function mapRender(){
  $("chapterCaveat").innerHTML=mode!=="theory"?(list.length?'<div class="warning">Practical topics are preparation prompts, not a verified exhaustive GSEB practical list. Match them to your prescribed school journal and ask your teacher about missing experiments.</div>':""):(active!=="Computer"&&!active.startsWith("English")&&caveats[active])?`<div class="warning">${esc(caveats[active])}</div>`:"";
  const chapterRow=c=>`<tr><td><div class="chapter">${esc(chapterTitle(c))}</div><div class="small">${esc(c.group)}</div><details class="syllabus-details"><summary>View ${mode!=="theory"?"preparation scope":"chapter topics"}</summary><div class="syllabus-text">${esc(c.detail)}</div></details><div class="actions"><button style="padding:5px 8px;font-size:12px" data-openquest="${esc(c.id)}">View quest</button></div></td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></td><td><select class="status" aria-label="Readiness for ${esc(c.name)}" data-status="${esc(c.id)}">${statusOptions.map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`;
  $("rows").innerHTML=arr.length?arr.map(chapterRow).join(""):`<tr><td colspan="3" class="note">No matching objectives.</td></tr>`;
- document.querySelectorAll("[data-status]").forEach(sel=>sel.onchange=()=>{state.status[sel.dataset.status]=sel.value;save();render()});
+ document.querySelectorAll("[data-status]").forEach(sel=>sel.onchange=()=>{window.StudyQuestCosmetics?.manualStatus(sel.dataset.status);state.status[sel.dataset.status]=sel.value;save();render()});
  document.querySelectorAll("[data-openquest]").forEach(b=>b.onclick=()=>openSpecificQuest(list.find(c=>c.id===b.dataset.openquest)));
 }
 const QUESTS_PER_SUBJECT=2,QUEST_ARCHIVE_SIZE=6;
@@ -461,6 +461,8 @@ function questRender(){
  $("questBoardTitle").textContent=selected?"Selected quest":"Your priority quests";
  $("questCount").textContent=selected?name(selected.subject):`${visible} shown · ${activeList.length-visible} queued`;
  $("examFocus").innerHTML=selected?"Opened from the Chapter Map. Return to the priority queue whenever you like.":focus;
+ const fullTheory=all(),fullCleared=fullTheory.filter(c=>done(c)===3).length;
+ $("examFocus").innerHTML+='<br><span class="sq-syllabus-tally"><b>'+fullCleared+' / '+fullTheory.length+' full-syllabus theory sets cleared</b> · All sets are required to fill the Pokédex.</span>';
  $("questFilters").hidden=!!selected;
  $("questSelectedActions").hidden=!selected;
  $("questArchive").hidden=!!selected;
@@ -496,13 +498,16 @@ function questRender(){
  $("questArchiveNext").disabled=questArchivePage>=pageCount-1;
  document.querySelectorAll("#page-quests [data-goal]").forEach(b=>b.onchange=()=>{
    const before=state.catches.length,chapterId=b.dataset.goal.split("::").slice(0,-1).join("::"),c=list.find(x=>x.id===chapterId);
-   state.quests[b.dataset.goal]=b.checked;save();
-   const cleared=c&&done(c)===3&&b.checked;
+   const wasComplete=!!c&&done(c)===3;
+   state.quests[b.dataset.goal]=b.checked;
+   const cleared=!!c&&done(c)===3&&b.checked;
+   if(c&&c.mode==="theory"){const next=window.StudyQuestCosmetics?.autoStatus(c.id,c.status,wasComplete,done(c)===3)??c.status;if(next!==c.status)state.status[c.id]=next}
+   save();
    const goal=b.dataset.goal;
    render();
    const target=[...document.querySelectorAll("#page-quests [data-goal]")].find(x=>x.dataset.goal===goal&&x.getClientRects().length);
    target?.focus({preventScroll:true});
-   if(cleared){$("questUpdate").textContent=`Set cleared: ${chapterTitle(c)} · +${xpPer(c)+missionBonus(c)} XP including bonus. ${selected?"":buckets.find(g=>g.subject===c.subject)?.active.length>QUESTS_PER_SUBJECT?"Your next priority quest is now available.":"Great work!"}`;$("questUpdate").hidden=false}
+   if(cleared){$("questUpdate").textContent=`Set cleared: ${chapterTitle(c)} · +${xpPer(c)+missionBonus(c)} XP including bonus. Chapter marked Strong. ${selected?"":buckets.find(g=>g.subject===c.subject)?.active.length>QUESTS_PER_SUBJECT?"Your next priority quest is now available.":"Great work!"}`;$("questUpdate").hidden=false}
    else if(c&&b.checked){$("questUpdate").textContent=`Objective cleared · +${xpPer(c)} XP${isQuickQuest(c)?" · Your next solo revision objective is ready.":""}`;$("questUpdate").hidden=false}
    else $("questUpdate").hidden=true;
    if(state.catches.length>before){const mon=state.catches.at(-1);$("boostLine").textContent="New catch! You discovered "+(mon.shiny?"a shiny ":"")+mon.name+" ("+mon.rarity+")! Check your collection."}
@@ -518,7 +523,7 @@ function pokemonRender(){
  $("pokeCount").textContent=state.catches.length+" caught";$("pokeSpecies").textContent=unique.size+" unique species";$("dexProgress").textContent=unique.size+" / "+pokemonDex.length+" species";$("lastCatch").textContent=last?`Latest catch: ${last.shiny?"✨ Shiny ":""}${last.name} · ${last.rarity} · Level ${last.level}`:"Your first catch arrives at your first XP milestone!";
  let dex=pokemonDex.filter(p=>{const f=$("pokeFilter").value;return f==="caught"?unique.has(p.id):f==="missing"?!unique.has(p.id):f==="shiny"?state.catches.some(c=>c.id===p.id&&c.shiny):true});
  const sorting=$("pokeSort").value;dex.sort((a,b)=>sorting==="rarity"?rarities.indexOf(b.rarity)-rarities.indexOf(a.rarity)||a.id-b.id:sorting==="name"?a.name.localeCompare(b.name):a.id-b.id);
- $("pokemonGrid").innerHTML=dex.length?dex.map(p=>{const caught=state.catches.filter(c=>c.id===p.id),has=caught.length>0,shiny=caught.some(c=>c.shiny);return `<div class="pokemon-card ${has?(shiny?"shiny":""):"undiscovered"}">${shiny?'<span class="shiny-mark">✨</span>':""}${has?`<img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shiny?"shiny/":""}${p.id}.png" alt="${esc(p.name)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="placeholder-sprite" hidden>⚡</div>`:'<div class="placeholder-sprite">?</div>'}<div class="poke-name">${has?esc(p.name):"???"}</div><div class="poke-meta">#${String(p.id).padStart(3,"0")} · ${has?`<span class="rarity-${p.rarity.toLowerCase()}">${p.rarity}</span>`:"UNKNOWN"}</div><div class="poke-meta">${has?caught.length+" caught"+(shiny?" · Shiny":""):"Not discovered"}</div></div>`}).join(""):'<p class="note">No catches match this filter yet.</p>';
+ $("pokemonGrid").innerHTML=dex.length?dex.map(p=>{const caught=state.catches.filter(c=>c.id===p.id),has=caught.length>0,shiny=caught.some(c=>c.shiny);return `<div class="pokemon-card ${has?(shiny?"shiny":""):"undiscovered"}">${shiny?'<span class="shiny-mark">✨</span>':""}${has?`<img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shiny?"shiny/":""}${p.id}.png" alt="${esc(p.name)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="placeholder-sprite" hidden>⚡</div>`:'<div class="placeholder-sprite">?</div>'}<div class="poke-name">${has?esc(p.name):"???"}</div><div class="poke-meta">#${String(p.id).padStart(3,"0")} · ${has?`<span class="rarity-${p.rarity.toLowerCase()}">${p.rarity}</span>`:"UNKNOWN"}</div><div class="poke-meta">${has?caught.length+" caught"+(shiny?" · Shiny":""):"Not discovered"}</div>${window.StudyQuestCosmetics?.cardActions(caught,p.id,level)||""}</div>`}).join(""):'<p class="note">No catches match this filter yet.</p>';
 }
 function gameRender(){
  const arr=all(),xp=arr.reduce((n,c)=>n+missionXP(c),0),maxXP=arr.reduce((n,c)=>n+maxMissionXP(c),0),badges=arr.filter(c=>done(c)===3);
@@ -528,6 +533,7 @@ function gameRender(){
  $("xpTotal").textContent=challenge.total+" XP";
  $("questsDone").textContent=arr.reduce((s,c)=>s+done(c),0)+" goals completed";$("badges").textContent=badges.length+" 🏅";
  $("badgeList").innerHTML=badges.length?badges.map(c=>`<div class="test"><b>🏅 ${esc(name(c.subject))} · ${esc(c.name)}</b><span>${c.mode==="practical"?"Board practical":c.mode==="mock"?"Mock practical":"Theory"} · ${missionXP(c)} XP earned</span></div>`).join(""):"<p class='note'>Your first badge unlocks after completing all 3 goals in any mission.</p>";pokemonRender();
+ window.StudyQuestCosmetics?.update({level:state.claimedLevel,chapterXP:xp,maxXP,sets:badges.length,chapterCount:arr.length,catches:state.catches,unique:ownedSpecies(state.catches).size,totalXP:challenge.total});
 }
 function radarRender(){
  let stats=subjects().map(s=>{const all=entries("theory",[s]),assessed=all.filter(c=>c.status!=="Not assessed");return {s,all,assessed,readiness:assessed.length?mean(assessed):null,weak:assessed.filter(c=>pct(c)<=20).length}});
@@ -578,7 +584,7 @@ function assessmentMarkDismissed(){
   try{localStorage.setItem(assessmentDismissKey,"1")}catch(e){}
 }
 const assessmentGroups=()=>subjects().map(subject=>({id:subject,label:subject.startsWith("English")?subject: name(subject),chapters:entries("theory",[subject]).map(c=>({id:c.id,title:chapterTitle(c),group:subject.startsWith("English")?englishSectionLabel(c.group):"",status:c.status}))}));
-function assessmentSet(c,status){state.status[c.id]=status;save()}
+function assessmentSet(c,status){window.StudyQuestCosmetics?.manualStatus(c.id);state.status[c.id]=status;save()}
 const assessmentIsAnswered=chapter=>assessmentStatuses.includes(chapter.status);
 function assessmentSummary(){
   const groups=assessmentGroups();
@@ -693,13 +699,15 @@ function render(){if(!state.profile)return;if(assessmentGate())return;$("todayLa
 ["search","filter","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",mapRender));["questScope","questSubject"].forEach(id=>$(id).onchange=()=>{resetQuestView();questRender()});$("questBackToQueue").onclick=()=>{resetQuestView();questRender()};$("questArchivePrev").onclick=()=>{questArchivePage--;questRender()};$("questArchiveNext").onclick=()=>{questArchivePage++;questRender()};["pokeFilter","pokeSort"].forEach(id=>$(id).onchange=pokemonRender);
 const boosts=["Every corrected mistake is a mark you can earn next time.","You do not need a perfect day. You need one honest win, then another.","Write the answer, check the method, collect the lesson.","A difficult chapter is a quest waiting to be cleared.","One well-prepared practical is one less thing to worry about.","Choose a mission. Finish it. Then choose another."];
 $("boostButton").onclick=()=>{$("boostLine").textContent=boosts[++boostIndex%boosts.length]};
-$("export").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gseb-boards-quest-2027-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$("import").onclick=()=>$("file").click();$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(x.version!==1||!validProfile(x.profile)||!x.status||!x.quests||!Array.isArray(x.logs)||!Array.isArray(x.catches)||!Number.isInteger(x.claimedLevel)||x.claimedLevel<1||x.claimedLevel>500)throw Error("invalid");if(!confirm("Replace your current board progress with this backup?"))return;state={...defaults(),...x,status:Object.fromEntries(Object.entries(x.status).filter(([k,v])=>statusOptions.includes(v))),quests:Object.fromEntries(Object.entries(x.quests).filter(([k,v])=>v===true)),practicalPrep:Object.fromEntries(Object.entries(x.practicalPrep||{}).filter(([k,v])=>typeof v==="boolean")),logs:x.logs.filter(l=>l&&typeof l.text==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(l.date)),catches:x.catches.filter(c=>pokemonDex.some(p=>p.id===c.id)&&typeof c.name==="string")};save();openDashboard();showPage("home")}catch(err){alert("Could not import this board dashboard backup.")}finally{e.target.value=""}};
-$("reset").onclick=()=>{if(confirm("Reset chapter statuses, quest XP, practical checklist, collection and activity logs? Export a backup first if you want to keep them.")){state={...defaults(),profile:state.profile};save();render()}};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify({...state,cosmetics:window.StudyQuestCosmetics?.backup()},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gseb-boards-quest-2027-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("import").onclick=()=>$("file").click();$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(x.version!==1||!validProfile(x.profile)||!x.status||!x.quests||!Array.isArray(x.logs)||!Array.isArray(x.catches)||!Number.isInteger(x.claimedLevel)||x.claimedLevel<1||x.claimedLevel>500)throw Error("invalid");if(!confirm("Replace your current board progress with this backup?"))return;state={...defaults(),...x,status:Object.fromEntries(Object.entries(x.status).filter(([k,v])=>statusOptions.includes(v))),quests:Object.fromEntries(Object.entries(x.quests).filter(([k,v])=>v===true)),practicalPrep:Object.fromEntries(Object.entries(x.practicalPrep||{}).filter(([k,v])=>typeof v==="boolean")),logs:x.logs.filter(l=>l&&typeof l.text==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(l.date)),catches:x.catches.filter(c=>pokemonDex.some(p=>p.id===c.id)&&typeof c.name==="string")};delete state.cosmetics;window.StudyQuestCosmetics?.restore(x.cosmetics);save();openDashboard();showPage("home")}catch(err){alert("Could not import this board dashboard backup.")}finally{e.target.value=""}};
+$("reset").onclick=()=>{if(confirm("Reset chapter statuses, quest XP, practical checklist, collection and activity logs? Export a backup first if you want to keep them.")){state={...defaults(),profile:state.profile};window.StudyQuestCosmetics?.resetAuto();save();render()}};
 const lbSQLTemplate="-- GSEB Boards Quest - private leaderboard. Run only in your own Supabase project.\n-- The public API may call only the three scoped functions below.\nbegin;\ncreate table if not exists public.gseb_quest_rooms_v1 (\n  room_code text primary key check (room_code ~ '^[a-f0-9]{48}$'),\n  created_at timestamptz not null default now()\n);\ncreate table if not exists public.gseb_quest_members_v1 (\n  room_code text not null references public.gseb_quest_rooms_v1(room_code) on delete cascade,\n  member_hash text not null,\n  nickname text not null check (char_length(nickname) between 1 and 28),\n  xp integer not null,\n  max_xp integer not null,\n  progress integer not null check (progress between 0 and 100),\n  pokemon integer not null check (pokemon between 0 and 1000),\n  updated_at timestamptz not null default now(),\n  constraint gseb_quest_xp_bounds_v1 check (max_xp between 1 and 100000 and xp between 0 and max_xp),\n  primary key (room_code, member_hash)\n);\ncreate unique index if not exists gseb_quest_unique_nickname_v1\n  on public.gseb_quest_members_v1(room_code, lower(nickname));\nalter table public.gseb_quest_rooms_v1 enable row level security;\nalter table public.gseb_quest_members_v1 enable row level security;\nrevoke all on public.gseb_quest_rooms_v1, public.gseb_quest_members_v1 from public, anon, authenticated;\ninsert into public.gseb_quest_rooms_v1(room_code) values ('__ROOM__') on conflict do nothing;\n\ncreate or replace function public.gseb_quest_publish_v1(\n  p_room text, p_token text, p_nickname text, p_xp integer, p_max_xp integer, p_progress integer, p_pokemon integer\n) returns void language plpgsql security definer set search_path = '' as $$\ndeclare\n  member_id text;\n  nick text := pg_catalog.btrim(p_nickname);\nbegin\n  if p_room is null or p_room !~ '^[a-f0-9]{48}$' or p_token is null or p_token !~ '^[a-f0-9]{64}$' then\n    raise exception 'Invalid invite or player identity.';\n  end if;\n  if nick is null or pg_catalog.char_length(nick) not between 1 and 28\n     or p_xp is null or p_max_xp is null or p_progress is null or p_pokemon is null\n     or p_max_xp not between 1 and 100000 or p_xp not between 0 and p_max_xp\n     or p_progress not between 0 and 100 or p_pokemon not between 0 and 1000 then\n    raise exception 'Invalid player score.';\n  end if;\n  member_id := pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(p_token,'UTF8')),'hex');\n  -- Lock room during registration to enforce its member cap.\n  perform 1 from public.gseb_quest_rooms_v1 r where r.room_code=p_room for update;\n  if not found then raise exception 'Group not found. Ask your organiser for a current invite.'; end if;\n  if not exists (select 1 from public.gseb_quest_members_v1 m where m.room_code=p_room and m.member_hash=member_id)\n     and (select count(*) from public.gseb_quest_members_v1 m where m.room_code=p_room)>=50 then\n    raise exception 'Group is full (50 members).';\n  end if;\n  if exists (select 1 from public.gseb_quest_members_v1 m where m.room_code=p_room and lower(m.nickname)=lower(nick) and m.member_hash<>member_id) then\n    raise exception 'Nickname is already taken in this group. Choose a different one.';\n  end if;\n  insert into public.gseb_quest_members_v1(room_code,member_hash,nickname,xp,max_xp,progress,pokemon,updated_at)\n  values (p_room,member_id,nick,p_xp,p_max_xp,p_progress,p_pokemon,pg_catalog.now())\n  on conflict (room_code,member_hash) do update set nickname=excluded.nickname,xp=excluded.xp,max_xp=excluded.max_xp,\n     progress=excluded.progress,pokemon=excluded.pokemon,updated_at=excluded.updated_at;\nend $$;\n\ncreate or replace function public.gseb_quest_list_v1(p_room text,p_token text)\nreturns table(nickname text,xp integer,max_xp integer,progress integer,pokemon integer,updated_at timestamptz,is_me boolean)\nlanguage plpgsql security definer set search_path = '' as $$\ndeclare member_id text;\nbegin\n  if p_room is null or p_room !~ '^[a-f0-9]{48}$' or p_token is null or p_token !~ '^[a-f0-9]{64}$' then\n    raise exception 'Invalid player identity.';\n  end if;\n  member_id := pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(p_token,'UTF8')),'hex');\n  if not exists(select 1 from public.gseb_quest_members_v1 m where m.room_code=p_room and m.member_hash=member_id) then\n    raise exception 'Join the group before viewing rankings.';\n  end if;\n  return query select m.nickname,m.xp,m.max_xp,m.progress,m.pokemon,m.updated_at,m.member_hash=member_id\n    from public.gseb_quest_members_v1 m where m.room_code=p_room;\nend $$;\n\ncreate or replace function public.gseb_quest_leave_v1(p_room text,p_token text)\nreturns void language plpgsql security definer set search_path = '' as $$\nbegin\n  if p_room is null or p_room !~ '^[a-f0-9]{48}$' or p_token is null or p_token !~ '^[a-f0-9]{64}$' then\n    raise exception 'Invalid player identity.';\n  end if;\n  delete from public.gseb_quest_members_v1 m where m.room_code=p_room\n    and m.member_hash=pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(p_token,'UTF8')),'hex');\nend $$;\n\nrevoke all on function public.gseb_quest_publish_v1(text,text,text,integer,integer,integer,integer) from public, anon, authenticated;\nrevoke all on function public.gseb_quest_list_v1(text,text) from public, anon, authenticated;\nrevoke all on function public.gseb_quest_leave_v1(text,text) from public, anon, authenticated;\ngrant execute on function public.gseb_quest_publish_v1(text,text,text,integer,integer,integer,integer) to anon, authenticated;\ngrant execute on function public.gseb_quest_list_v1(text,text) to anon, authenticated;\ngrant execute on function public.gseb_quest_leave_v1(text,text) to anon, authenticated;\ncommit;\n";
 // Private live leaderboard. Only aggregates leave this browser, and only after opt-in.
+const lbProfileSQL="-- Study Quest v8.2: optional trainer profiles for existing private groups.\n-- Run once in the SAME Supabase project as the existing leaderboard.\n-- Additive migration: no scores, rooms, member identities, or old RPCs are changed.\nbegin;\ncreate table if not exists public.gseb_quest_profiles_v1 (\n  room_code text not null,\n  member_hash text not null,\n  profile jsonb not null,\n  primary key(room_code, member_hash),\n  foreign key(room_code, member_hash)\n    references public.gseb_quest_members_v1(room_code, member_hash) on delete cascade\n);\nalter table public.gseb_quest_profiles_v1 enable row level security;\nrevoke all on table public.gseb_quest_profiles_v1 from public, anon, authenticated;\n\ncreate or replace function public.gseb_quest_list_profiles_v1(\n  p_room text, p_token text, p_profile jsonb\n)\nreturns table(\n  nickname text, xp integer, max_xp integer, progress integer, pokemon integer,\n  updated_at timestamptz, is_me boolean, trainer_profile jsonb\n)\nlanguage plpgsql security definer set search_path = '' as $$\ndeclare\n  caller_id text;\n  companion integer;\n  companion_name text;\n  safe_profile jsonb;\nbegin\n  if p_room is null or p_room !~ '^[a-f0-9]{48}$'\n      or p_token is null or p_token !~ '^[a-f0-9]{64}$' then\n    raise exception 'Invalid player identity.';\n  end if;\n  caller_id := pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(p_token,'UTF8')),'hex');\n  -- Lock only the caller's own existing membership, so a concurrent leave is safe.\n  perform 1 from public.gseb_quest_members_v1 m\n    where m.room_code=p_room and m.member_hash=caller_id for key share;\n  if not found then\n    raise exception 'Join the group before viewing rankings.';\n  end if;\n\n  if p_profile is null or p_profile = 'null'::jsonb then\n    delete from public.gseb_quest_profiles_v1 p\n      where p.room_code=p_room and p.member_hash=caller_id;\n  else\n    if pg_catalog.jsonb_typeof(p_profile) <> 'object'\n        or pg_catalog.octet_length(p_profile::text)>2048 then\n      raise exception 'Invalid trainer profile.';\n    end if;\n    if coalesce(p_profile->>'title','') not in ('default','seeker','scholar','champion','legend')\n        or coalesce(p_profile->>'frame','') not in ('default','silver','jade','gold','astral')\n        or coalesce(p_profile->>'accent','') not in ('default','amethyst','ocean','rose','sunrise')\n        or coalesce(p_profile->>'habitat','') not in ('default','grove','cosmos')\n        or coalesce(p_profile->>'orb_finish','') not in ('default','ivory','nocturne','aurora')\n        or coalesce(p_profile->>'stage','') !~ '^[0-5]$'\n        or coalesce(p_profile->>'orb_tier','') !~ '^[0-3]$'\n        or coalesce(p_profile->>'companion_id','') !~ '^(0|[1-9][0-9]{0,2})$'\n        or coalesce(p_profile->>'companion_shiny','') not in ('true','false')\n        or coalesce(pg_catalog.jsonb_typeof(p_profile->'companion_nickname'),'') <> 'string' then\n      raise exception 'Invalid trainer profile values.';\n    end if;\n    companion := (p_profile->>'companion_id')::integer;\n    companion_name := pg_catalog.btrim(p_profile->>'companion_nickname');\n    if companion > 151 or pg_catalog.char_length(companion_name)>24\n        or companion_name ~ '[[:cntrl:]]' then\n      raise exception 'Invalid companion.';\n    end if;\n    if companion>0 and not exists (\n      select 1 from public.gseb_quest_members_v1 m\n      where m.room_code=p_room and m.member_hash=caller_id and m.pokemon>0\n    ) then\n      raise exception 'Catch a companion before sharing it.';\n    end if;\n    -- Rebuild only the permitted public fields; never store arbitrary client data.\n    safe_profile := pg_catalog.jsonb_build_object(\n      'title',p_profile->>'title','frame',p_profile->>'frame',\n      'accent',p_profile->>'accent','habitat',p_profile->>'habitat',\n      'stage',(p_profile->>'stage')::integer,\n      'orb_tier',(p_profile->>'orb_tier')::integer,'orb_finish',p_profile->>'orb_finish',\n      'companion_id',companion,\n      'companion_shiny',companion>0 and (p_profile->>'companion_shiny')::boolean,\n      'companion_nickname',case when companion>0 then companion_name else '' end\n    );\n    insert into public.gseb_quest_profiles_v1(room_code,member_hash,profile)\n      values(p_room,caller_id,safe_profile)\n      on conflict(room_code,member_hash) do update set profile=excluded.profile\n      where gseb_quest_profiles_v1.profile is distinct from excluded.profile;\n  end if;\n\n  return query\n    select m.nickname,m.xp,m.max_xp,m.progress,m.pokemon,m.updated_at,\n      m.member_hash=caller_id,p.profile\n    from public.gseb_quest_members_v1 m\n    left join public.gseb_quest_profiles_v1 p\n      on p.room_code=m.room_code and p.member_hash=m.member_hash\n    where m.room_code=p_room;\nend $$;\n\nrevoke all on function public.gseb_quest_list_profiles_v1(text,text,jsonb) from public, anon, authenticated;\ngrant execute on function public.gseb_quest_list_profiles_v1(text,text,jsonb) to anon, authenticated;\ncommit;\n";
 const lbStorageKey="gsebBoardsLeaderboard2027_v1";
 const lbDraftKey="gsebBoardsLeaderboardRoomDraft_v1";
+let lbProfileSupport="unknown",lbProfileConfirmed=null;
 let lbConfig=null,lbRows=[],lbRankBy="score",lbBusy=false,lbPending=false,lbLastPublished="",lbLastFetch=null,lbTimer=null;
 const randomHex=bytes=>Array.from(crypto.getRandomValues(new Uint8Array(bytes)),b=>b.toString(16).padStart(2,"0")).join("");
 function lbCleanConfig(c){
@@ -713,7 +721,7 @@ function lbCleanConfig(c){
  return {url:url.origin,key,room};
 }
 function lbLoad(){
- try{const c=JSON.parse(localStorage.getItem(lbStorageKey)||"null");if(c){const clean=lbCleanConfig(c);if(!/^[a-f0-9]{64}$/.test(c.token)||typeof c.nickname!=="string"||!c.nickname.trim()||c.nickname.length>28)throw Error("Invalid local identity");lbConfig={...clean,token:c.token,nickname:c.nickname}}}catch(e){}
+ try{const c=JSON.parse(localStorage.getItem(lbStorageKey)||"null");if(c){const clean=lbCleanConfig(c);if(!/^[a-f0-9]{64}$/.test(c.token)||typeof c.nickname!=="string"||!c.nickname.trim()||c.nickname.length>28)throw Error("Invalid local identity");lbConfig={...clean,token:c.token,nickname:c.nickname,shareProfile:c.shareProfile===true}}}catch(e){}
 }
 function lbStore(){try{if(lbConfig)localStorage.setItem(lbStorageKey,JSON.stringify(lbConfig));else localStorage.removeItem(lbStorageKey);return true}catch(e){return false}}
 function lbStats(){
@@ -724,6 +732,26 @@ const lbClamp=n=>Math.max(0,Math.min(1,n));
 function lbScore(r){return Math.round((50*lbClamp(r.xp/Math.max(1,r.max_xp))+35*lbClamp(r.progress/100)+15*lbClamp(r.pokemon/dexSize))*10)/10}
 const lbMetric=(r,k)=>k==="score"?lbScore(r):r[k];
 function lbStatus(msg,error=false){$("lbStatus").textContent=msg;$("lbStatus").classList.toggle("lb-status-error",error)}
+const lbProfileEnums={title:["default","seeker","scholar","champion","legend"],frame:["default","silver","jade","gold","astral"],accent:["default","amethyst","ocean","rose","sunrise"],habitat:["default","grove","cosmos"],orb_finish:["default","ivory","nocturne","aurora"]};
+function lbSafeProfile(p){
+ if(!p||typeof p!=="object"||Array.isArray(p))return null;
+ const safe={};
+ for(const [k,values] of Object.entries(lbProfileEnums)){if(!values.includes(p[k]))return null;safe[k]=p[k]}
+ for(const [k,max] of [["stage",5],["orb_tier",3],["companion_id",151]]){
+  if(!Number.isInteger(p[k])||p[k]<0||p[k]>max)return null;safe[k]=p[k];
+ }
+ safe.companion_shiny=safe.companion_id>0&&p.companion_shiny===true;
+ safe.companion_nickname=safe.companion_id>0&&typeof p.companion_nickname==="string"?Array.from(p.companion_nickname.replace(/[\x00-\x1F\x7F]/g,"").trim()).slice(0,24).join(""):"";
+ return safe;
+}
+function lbPlayerMarkup(r){
+ const p=lbSafeProfile(r.trainer_profile),you=r.is_me?' <span class="tag">You</span>':"";
+ const date='<div class="small">'+esc(new Date(r.updated_at).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short"}))+'</div>';
+ if(!p)return '<span class="sq-lb-name" data-sq-tier="'+Math.min(5,Math.max(0,[10,25,50,75,100].filter(n=>r.pokemon+1>=n).length))+'"><span class="sq-lb-crest" aria-hidden="true">✦</span><b>'+esc(r.nickname)+'</b></span>'+you+date;
+ const art=window.StudyQuestCosmetics.profileArt(p),species=dexById.get(p.companion_id);
+ const companion=species?'<div class="sq-lb-companion"><img class="sq-lb-sprite" loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/'+(p.companion_shiny?"shiny/":"")+species.id+'.png" alt="'+esc((p.companion_shiny?"Shiny ":"")+species.name)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sq-lb-sprite-fallback" hidden aria-hidden="true">✦</span><div class="sq-lb-companion-text"><b>'+esc(p.companion_nickname||species.name)+'</b><small>'+esc((p.companion_shiny?"Shiny · ":"")+(p.companion_nickname?species.name+" · ":"")+"Companion")+'</small></div></div>':"";
+ return '<div class="sq-lb-profile"><div class="sq-lb-trainer"><span class="sq-lb-badge" data-frame="'+p.frame+'">'+art.crest+'</span><span class="sq-lb-trainer-copy"><b>'+esc(r.nickname)+'</b>'+you+'<span class="sq-lb-title">'+esc(art.title)+'</span></span><span class="sq-lb-orb" title="'+esc(art.orbName)+'" aria-label="'+esc(art.orbName)+'">'+art.orb+'</span></div>'+companion+'</div>'+date;
+}
 function leaderboardRender(){
  if(!state.profile)return;
  const s=lbStats();
@@ -733,11 +761,14 @@ function leaderboardRender(){
  $("lbSetup").hidden=!!lbConfig;$("lbConnected").hidden=!lbConfig;
  $("lbConnection").textContent=lbConfig?(lbBusy?"Syncing…":lbLastFetch?"Connected":"Ready to sync"):"Not connected";
  if(!lbConfig)return;
+ $("lbProfileShare").checked=lbConfig.shareProfile===true;
+ $("lbProfileShare").disabled=lbBusy;
+ $("lbProfileSyncState").textContent=lbProfileSupport==="missing"?"Scores work normally. Ask the group owner to run the profile upgrade below.":lbBusy?"Syncing trainer profiles…":lbProfileSupport==="ready"?(lbProfileConfirmed!==lbConfig.shareProfile?"Sharing change not confirmed. Sync now to retry.":lbConfig.shareProfile?"Your equipped profile is shared in this group.":"Your cosmetics are private."): "Trainer profiles will be checked on your next sync.";
  const sorted=[...lbRows].sort((a,b)=>lbMetric(b,lbRankBy)-lbMetric(a,lbRankBy)||b.xp-a.xp||b.progress-a.progress||b.pokemon-a.pokemon||a.nickname.localeCompare(b.nickname));
  let rankNo=0,previous;
  $("lbRows").innerHTML=sorted.length?sorted.map((r,i)=>{
   const metric=lbMetric(r,lbRankBy);if(i===0||metric!==previous)rankNo=i+1;previous=metric;
-  return `<tr class="${r.is_me?"lb-me":""}"><td>${rankNo===1?"🥇":rankNo===2?"🥈":rankNo===3?"🥉":rankNo}</td><td><b>${esc(r.nickname)}</b>${r.is_me?' <span class="tag">You</span>':""}<div class="small">${esc(new Date(r.updated_at).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short"}))}</div></td><td>${r.xp.toLocaleString("en-IN")}</td><td>${r.progress}%</td><td>${r.pokemon}</td><td>${lbScore(r).toFixed(1)}</td></tr>`;
+  return `<tr class="${r.is_me?"lb-me":""}"><td>${rankNo===1?"🥇":rankNo===2?"🥈":rankNo===3?"🥉":rankNo}</td><td class="sq-lb-namecell">${lbPlayerMarkup(r)}</td><td>${r.xp.toLocaleString("en-IN")}</td><td>${r.progress}%</td><td>${r.pokemon}</td><td>${lbScore(r).toFixed(1)}</td></tr>`;
  }).join(""):'<tr><td colspan="6" class="note">No rankings loaded yet. Sync now to fetch your group.</td></tr>';
  $("lbUpdated").textContent=lbLastFetch?("Last successful sync: "+lbLastFetch.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" IST · "+sorted.length+" player"+(sorted.length===1?"":"s")):"";
  document.querySelectorAll("[data-lb-sort]").forEach(b=>{b.classList.toggle("active",b.dataset.lbSort===lbRankBy);b.setAttribute("aria-pressed",String(b.dataset.lbSort===lbRankBy))});
@@ -749,26 +780,39 @@ async function lbRPC(conf,fn,body){
   const headers={"Content-Type":"application/json",apikey:conf.key};if(!conf.key.startsWith("sb_publishable_"))headers.Authorization="Bearer "+conf.key;
   const response=await fetch(conf.url+"/rest/v1/rpc/"+fn,{method:"POST",headers,body:JSON.stringify(body),signal:controller.signal,credentials:"omit",cache:"no-store"});
   const raw=await response.text();let data=null;try{if(raw)data=JSON.parse(raw)}catch(e){}
-  if(!response.ok)throw Error(data?.message?String(data.message).slice(0,220):"Database returned "+response.status+". Check your project URL, public key and setup SQL.");
+  if(!response.ok){const err=Error(data?.message?String(data.message).slice(0,220):"Database returned "+response.status+". Check your project URL, public key and setup SQL.");err.code=data?.code;err.status=response.status;throw err}
   return data;
  }catch(e){if(e.name==="AbortError")throw Error("Connection timed out. Check your internet and try again.");if(e instanceof TypeError)throw Error("Could not connect. Check your internet and Supabase project settings.");throw e}finally{clearTimeout(deadline)}
 }
 const lbIdentity=c=>({p_room:c.room,p_token:c.token});
-const lbSignature=s=>JSON.stringify(s);
+function lbProfilePayload(c){return c?.shareProfile===true?lbSafeProfile(window.StudyQuestCosmetics?.publicProfile()):null}
+const lbSignature=(s,c=lbConfig)=>JSON.stringify([s,c?.shareProfile===true,lbProfilePayload(c)]);
+async function lbFetchRows(c,force){
+ if(force||lbProfileSupport!=="missing"){
+  try{
+   const rows=lbSafeRows(await lbRPC(c,"gseb_quest_list_profiles_v1",{...lbIdentity(c),p_profile:lbProfilePayload(c)}));
+   lbProfileSupport="ready";lbProfileConfirmed=c.shareProfile===true;return rows;
+  }catch(e){
+   if(e.code!=="PGRST202"&&e.code!=="42883"&&e.status!==404)throw e;
+   lbProfileSupport="missing";lbProfileConfirmed=null;
+  }
+ }
+ return lbSafeRows(await lbRPC(c,"gseb_quest_list_v1",lbIdentity(c)));
+}
 function lbPublish(c,s){return lbRPC(c,"gseb_quest_publish_v1",{...lbIdentity(c),p_nickname:c.nickname,p_xp:s.xp,p_max_xp:s.max_xp,p_progress:s.progress,p_pokemon:s.pokemon})}
 function lbSafeRows(data){if(!Array.isArray(data))throw Error("Unexpected leaderboard response. Try running the setup SQL again.");return data.slice(0,50).filter(r=>r&&typeof r.nickname==="string"&&r.nickname.length<=28&&Number.isInteger(r.xp)&&Number.isInteger(r.max_xp)&&r.max_xp>0&&r.xp>=0&&r.xp<=r.max_xp&&Number.isInteger(r.progress)&&r.progress>=0&&r.progress<=100&&Number.isInteger(r.pokemon)&&r.pokemon>=0&&r.pokemon<=1000&&Number.isFinite(Date.parse(r.updated_at)))}
 async function leaderboardSync(force=false){
  if(!lbConfig||!state.profile||assessmentBlocked())return;
  if(lbBusy){lbPending=true;return}
- const conf=lbConfig,s=lbStats(),signature=lbSignature(s),changed=signature!==lbLastPublished;
+ const conf=lbConfig,s=lbStats(),signature=lbSignature(s,conf),changed=signature!==lbLastPublished;
  if(!force&&!changed)return;
  lbBusyUI(true);
  lbStatus("Syncing group scores…");
  try{
-  if(force||changed){await lbPublish(conf,s);lbLastPublished=signature}
-  lbRows=lbSafeRows(await lbRPC(conf,"gseb_quest_list_v1",lbIdentity(conf)));lbLastFetch=new Date();
-  lbStatus("Live group · your updated stats are shared with invited friends.");
- }catch(e){lbStatus("Sync failed: "+e.message+(lbLastFetch?" Showing the last successful rankings.":""),true)}
+  if(force||changed)await lbPublish(conf,s);
+  lbRows=await lbFetchRows(conf,force);lbLastFetch=new Date();lbLastPublished=signature;
+  lbStatus(lbProfileSupport==="ready"?"Live group · scores and opted-in trainer profiles are up to date.":"Live group · your updated stats are shared with invited friends.");
+ }catch(e){lbStatus("Sync failed: "+e.message+(lbLastFetch?" Showing the last successful rankings.":"")+" Your profile sharing change may not have reached the group yet. Please retry.",true)}
  finally{lbBusyUI(false);if(lbPending){lbPending=false;leaderboardSchedule()}}
 }
 function leaderboardSchedule(){
@@ -784,19 +828,20 @@ function lbSetSQL(){
   try{lbOwnerRoom=localStorage.getItem(lbDraftKey)||""}catch(e){}
   if(!/^[a-f0-9]{48}$/.test(lbOwnerRoom)){lbOwnerRoom=randomHex(24);try{localStorage.setItem(lbDraftKey,lbOwnerRoom)}catch(e){}}
  }
- $("lbSQL").value=lbSQLTemplate.replace("__ROOM__",lbOwnerRoom);
+ $("lbSQL").value=lbSQLTemplate.replace("__ROOM__",lbOwnerRoom)+"\n"+lbProfileSQL;
 }
 async function lbJoin(clean,nickname){
  if(lbBusy||lbConfig)return;
  nickname=nickname.trim();if(!nickname||nickname.length>28)throw Error("Choose a nickname of 1–28 characters.");
- const conf={...lbCleanConfig(clean),nickname,token:randomHex(32)};
+ const conf={...lbCleanConfig(clean),nickname,token:randomHex(32),shareProfile:false};
+ lbProfileSupport="unknown";lbProfileConfirmed=null;
  const s=lbStats();lbBusyUI(true);lbStatus("Connecting your leaderboard…");
  try{
   // Registration and first publish are a single scoped database call.
   await lbPublish(conf,s);
-  lbConfig=conf;const persisted=lbStore();lbLastPublished=lbSignature(s);lbRows=[];lbLastFetch=null;
+  lbConfig=conf;const persisted=lbStore();lbLastPublished="";lbRows=[];lbLastFetch=null;
   leaderboardRender();
-  try{lbRows=lbSafeRows(await lbRPC(conf,"gseb_quest_list_v1",lbIdentity(conf)));lbLastFetch=new Date()}catch(e){lbStatus("Joined successfully, but rankings could not be loaded yet. Tap Sync now.",true);return}
+  try{lbRows=await lbFetchRows(conf,true);lbLastFetch=new Date();lbLastPublished=lbSignature(s,conf)}catch(e){lbStatus("Joined successfully, but rankings could not be loaded yet. Tap Sync now.",true);return}
   lbStatus(persisted?"Connected! Your score is shared. Copy the invite for your friends.":"Connected for this session only: browser storage is unavailable. Leaving or closing the file can lose your group identity.",!persisted);
  }finally{lbBusyUI(false)}
 }
@@ -806,7 +851,15 @@ $("lbOwnerDetails").ontoggle=()=>{if($("lbOwnerDetails").open)try{lbSetSQL()}cat
 $("lbCopySQL").onclick=async()=>{try{lbSetSQL();const ok=await lbCopy($("lbSQL").value,$("lbSQL"));lbStatus(ok?"Setup SQL copied. Run it in your Supabase SQL Editor.":"Copy the selected SQL, then run it in your Supabase SQL Editor.")}catch(e){lbStatus("Could not generate setup SQL: "+e.message,true)}};
 $("lbInvite").onclick=async()=>{if(lbConfig){const ok=await lbCopy(lbMakeInvite(lbConfig));lbStatus(ok?"Invite copied. Send it privately to friends using this dashboard.":"Copy the friend invite manually.")}};
 $("lbRefresh").onclick=()=>leaderboardSync(true);
-$("lbLeave").onclick=async()=>{if(!lbConfig||lbBusy||!confirm("Leave this friends group and remove your leaderboard entry? Your local study progress stays."))return;lbBusyUI(true);try{await lbRPC(lbConfig,"gseb_quest_leave_v1",lbIdentity(lbConfig));lbConfig=null;lbStore();lbRows=[];lbLastFetch=null;lbLastPublished="";lbStatus("You left the group. Your study progress is unchanged.")}catch(e){lbStatus("Could not leave: "+e.message+". Your group identity is kept so you can retry.",true)}finally{lbBusyUI(false)}};
+$("lbProfileSQL").value=lbProfileSQL;
+$("lbCopyProfileSQL").onclick=async()=>{const ok=await lbCopy(lbProfileSQL,$("lbProfileSQL"));lbStatus(ok?"Profile upgrade SQL copied. Run it in the existing Supabase project.":"Copy the selected upgrade SQL and run it in the existing project.")};
+$("lbProfileShare").onchange=()=>{
+ if(!lbConfig||lbBusy)return;
+ lbConfig.shareProfile=$("lbProfileShare").checked;
+ if(!lbStore())lbStatus("Profile choice could not be saved locally; it applies to this session.",true);
+ leaderboardSync(true);
+};
+$("lbLeave").onclick=async()=>{if(!lbConfig||lbBusy||!confirm("Leave this friends group and remove your leaderboard entry? Your local study progress stays."))return;lbBusyUI(true);try{await lbRPC(lbConfig,"gseb_quest_leave_v1",lbIdentity(lbConfig));lbConfig=null;lbProfileSupport="unknown";lbProfileConfirmed=null;lbStore();lbRows=[];lbLastFetch=null;lbLastPublished="";lbStatus("You left the group. Your study progress is unchanged.")}catch(e){lbStatus("Could not leave: "+e.message+". Your group identity is kept so you can retry.",true)}finally{lbBusyUI(false)}};
 document.querySelectorAll("[data-lb-sort]").forEach(b=>b.onclick=()=>{lbRankBy=b.dataset.lbSort;leaderboardRender()});
 lbLoad();
 setInterval(()=>{if(lbConfig&&state.profile&&!document.hidden&&$("page-leaderboard").classList.contains("active"))leaderboardSync(true)},30000);

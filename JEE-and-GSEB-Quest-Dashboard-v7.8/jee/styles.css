@@ -426,3 +426,6 @@ main:has(#page-home.active)>.top .sub{color:#aebdd7}
 #page-home .game-stat:nth-child(3) .v{color:var(--yellow)}
 #page-home .game-stat .k{color:#b1bfdb}
 #page-home .actions button:first-child{background:#25416c;border-color:#527dbd;color:var(--text)}
+
+/* v7.12 — a custom coral capture-orb symbol for the collection. */
+.main-nav .nav-btn[data-page=pokemon] .capture-orb-icon,#page-pokemon .page-heading h2 .capture-orb-icon{color:#ff9b92}

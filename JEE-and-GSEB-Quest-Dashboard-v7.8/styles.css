@@ -28,3 +28,16 @@ body{height:100vh;height:100dvh;display:flex;flex-direction:column}
 #switch-boards svg{color:#86d4ac}
 :root[data-mode="boards"] #switch-jee svg{color:#416da2}
 :root[data-mode="boards"] #switch-boards svg{color:#477d52}
+.brand-mark svg{width:26px;height:26px}
+.brand-mark[data-stage="2"]{border-color:#8ab9a1;color:#8acfb4}
+.brand-mark[data-stage="3"]{border-color:#b7a0db;color:#c6afe8}
+.brand-mark[data-stage="4"]{border-color:#c8a85e;color:#edca7b}
+.brand-mark[data-stage="5"]{border-color:#bc9ae2;color:#c8a5ef}
+:root[data-mode=boards] .brand-mark[data-stage="2"]{color:#427759}
+:root[data-mode=boards] .brand-mark[data-stage="3"]{color:#795b9d}
+:root[data-mode=boards] .brand-mark[data-stage="4"]{color:#96712e}
+:root[data-mode=boards] .brand-mark[data-stage="5"]{color:#855caa}
+.brand-mark[data-frame=silver]{border:3px double #a8b8cf}
+.brand-mark[data-frame=jade]{border:3px double #87bc9b}
+.brand-mark[data-frame=gold]{border:3px double #caab60}
+.brand-mark[data-frame=astral]{border:3px double #b893e3}

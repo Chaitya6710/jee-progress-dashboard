@@ -458,3 +458,7 @@ select.status:not([multiple]):not([size]){padding-left:10px;padding-right:32px}
 #page-quests #challengeChapterPane .chapter-emblem{
  color:#25766b;
 }
+
+/* v7.12 — a warm capture-orb accent for the collection. */
+.main-nav .nav-btn[data-page=pokemon]{--nav-icon:#b35250;--nav-icon-active:#ffbdb2}
+#page-pokemon .page-heading h2 .capture-orb-icon{color:#b35250}
