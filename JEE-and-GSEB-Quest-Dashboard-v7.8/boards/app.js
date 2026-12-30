@@ -81,7 +81,7 @@ const entries=(mode="theory",ss=subjects())=>ss.flatMap(subject=>(mode!=="theory
 const videoCatalog={};
 const watch=(id,channel,views,kind="Chapter one-shot",t=0)=>({id,channel,views,kind,t});
 function mapVideos(subject,items,channel){videoCatalog[subject]={};items.forEach(([id,views,kind,t],i)=>{if(id&&syllabus[subject][i])videoCatalog[subject][syllabus[subject][i].name]=[watch(id,channel,views,kind,t)]})}
-const nt="Next Toppers · 12th Science", pw="NCERT Wallah", dear="Dear Sir", guj="PW Gujarat 11 & 12", flex="Flexy Teacher";
+const nt="Next Toppers · 12th Science", pw="NCERT Wallah", dear="Dear Sir", flex="Flexy Teacher";
 mapVideos("Chemistry",[
  ["wLE1BT_wDo4","4.7M"],["GuML-l3I7IQ","1.7M","Rapid revision"],["Sag2IkxobkA","1.1M","Rapid revision"],["KG5t1LDP63U","2.7M"],["HjW525Oqb_g","2.5M"],["CyC5v-5a1-4","3.7M"],["7yCbbjWrE6A","1.6M"],["tfM6-iEd6Ac","1.2M"],["wc0_IIyLqTc","844K"],["qew8jac0z7g","1.5M"]
 ],nt);
@@ -105,37 +105,59 @@ for(const c of syllabus["English FL"]){
  else if(c.name==="Writing Skills")videoCatalog["English FL"][c.name]=[watch("xEvIAificGc",dear,"3.2M","Writing formats · use GSEB prescribed formats only")];
 }
 videoCatalog["English SL"]={};
-for(const c of syllabus["English SL"]){
- if(c.group==="Main textbook")videoCatalog["English SL"][c.name]=[watch("2q4DHWNx8tE","Vidyakul Gujarati","38K","Full Gujarat-board English textbook revision")];
- if(c.name.startsWith("Unit 2 ·"))videoCatalog["English SL"][c.name].unshift(watch("0-vnDW1ESiY","Vidyakul Gujarati","24K","Unit 2 + functions one-shot"));
- if(c.name==="Lapwing · supplementary reader")videoCatalog["English SL"][c.name]=[watch("kCxXONXdFHk","Dacks Academy","816","Lapwing · Her Words His Vision (partial)")];
- if(c.group==="Grammar & Writing")videoCatalog["English SL"][c.name]=[watch("d5nf1qzFH-Y","Vidyakul Gujarati","231K","GSEB English full revision · find language-skills section")];
-}
 mapVideos("Computer",[
  ["d-nrZlthET0","2.3K","GSEB English-medium chapter"],["Bct0kCb95PU","667","GSEB English-medium chapter"],["93NQT-ipqWg","315","GSEB English-medium chapter"],["CdufnEqumCQ","930","GSEB English-medium chapter"],["kD_JN6S6o_Y","1K","GSEB English-medium chapter"],["w5AZiitvPgU","1.5K","GSEB English-medium chapter"],["XZ8fprOXCUo","1.5K","GSEB English-medium chapter"],["HVKrMFupDHg","248","GSEB English-medium chapter"],[null],["icbTgADfGFM","140","GSEB English-medium chapter"]
 ],flex);
-for(const c of syllabus.Computer.slice(0,3))videoCatalog.Computer[c.name].push(watch("CL4MJiosILY",guj,"20K","Ch 1–3 rapid revision · Gujarati"));
-videoCatalog.Computer["Working with Array and String"]=[watch("szG0sDhaLsU","Chemistry by NIMESHSIR","15K","GSEB chapter 9 exam revision"),watch("xUuMaFdlEC0","ikip","285","Chapter 9 MCQ practice")];
 videoCatalog.Sanskrit={};
-for(const c of syllabus.Sanskrit)videoCatalog.Sanskrit[c.name]=[watch("qmkbSN5P5dg",guj,"10K","GSEB Sanskrit full revision · Gujarati")];
-videoCatalog.Sanskrit["वेदामृतम्"].unshift(watch("E9BZLJtm6OM","Narayana Education Hub","5K","Lesson 1 · Gujarati explanation"));
-for(const n of ["अलंकार परिचय","छन्द परिचय"])videoCatalog.Sanskrit[n].unshift(watch("HjG2osb5QK8",guj,"9.5K","GSEB metre and figures of speech one-shot"));
 const fullMarathons={
  Chemistry:[watch("Oj52Aec5d38",nt,"577K","Full Chemistry board marathon")],
  Physics:[watch("bplDwHQXspQ",nt,"250K","Full Physics board marathon")],
  Mathematics:[watch("wzTWDunekwU",nt,"166K","Full Maths board marathon"),watch("nbruaXpyTjk",pw,"2M","Maths book 1 marathon"),watch("mgsOU4kHZK8",pw,"859K","Maths book 2 marathon")],
- Biology:[watch("EukMASapbQk",nt,"77K","Full Biology board marathon"),watch("GVGhQTpPn98","Unacademy · Seep Pahuja","571K","Complete board revision")]
+ Biology:[watch("EukMASapbQk",nt,"77K","Full Biology board marathon")]
 };
+// v8.6: two direct, chapter-matched science lecture providers; no Gujarati-medium routes.
+const scienceSubjects=new Set(["Chemistry","Physics","Mathematics","Biology"]);
+function addAlternatives(subject,channel,items){
+ items.forEach((entry,i)=>{
+  const [id,kind]=typeof entry==="string"?[entry,"Chapter one-shot"]:entry;
+  const chapter=syllabus[subject][i];
+  if(chapter&&id)(videoCatalog[subject][chapter.name]??=[]).push(watch(id,channel,"",kind));
+ });
+}
+addAlternatives("Chemistry",pw,[
+ "rAchBEU49SQ","94Gq-VdBoAY","C0ctzb1sQoo","atz_SW4Ovg8","RgEnbei373Q","2GT9GM7k9_k","Eb2fM6QRFzw","uxZlQlbrvmw","_ICiy7jCaCQ","kFxwfHcyY4M"
+]);
+addAlternatives("Physics",pw,[
+ "9nU2YZ2HVPA","2tG-hx2JHr8","vUCDSDWyX4c","lYqCUYI9D7Y","lWbUXCr3FOk","9rPnWjacpWY","U2jk7mvlnvI","u3xjIJeydZg","V3JXWwBXv-4","-xZ_CO3axoU","7naR68Z6xEs",["YuU3gaY34dI","Atoms & Nuclei one-shot"],["YuU3gaY34dI","Atoms & Nuclei one-shot"],"XGc2OCsjIdk"
+]);
+addAlternatives("Mathematics",nt,[
+ ["GuCCuLbcSho","Combined chapter revision"],["GuCCuLbcSho","Combined chapter revision"],"IGRkeEuYIdM","yh0_kxyBPNk","4QHCF6nUxEk","3czseEZaHss",["5CDjSgPpq60","Combined chapter revision"],["5CDjSgPpq60","Combined chapter revision"],"ridiz1JFyYM","GE2eugP2928","AxcLk3RA3-4","3C9k-tJRlzs","w5bwS2CDxv4"
+]);
+addAlternatives("Biology",nt,[
+ "Amu0xgVZqSk","eTdddRChf8k","pPUJa885Tqc","x3P5hUbKudw","SRrd2z1mfos","y0sM7NF7-nA","wWFXEWWxaiY","TOGM4upgEEU","VwmRRgHeeds","6fIkO93oq2g","zpleoOVh1sU","dggIrBKRuLQ","1UlDTgzjkBk"
+]);
 const videoUrl=v=>"https://www.youtube.com/watch?v="+v.id+(v.t?"&t="+v.t+"s":"");
-const videoLinks=videos=>videos.map(v=>`<a class="video-link" href="${esc(videoUrl(v))}" target="_blank" rel="noopener noreferrer"><b>▶ ${esc(v.kind)}</b> <span class="small">· ${esc(v.channel)} · ~${esc(v.views)} views</span></a>`).join("");
+const videoLinks=(videos,showChannel=true)=>videos.map(v=>`<a class="video-link" href="${esc(videoUrl(v))}" target="_blank" rel="noopener noreferrer"><b>▶ ${esc(v.kind)}</b> <span class="small">${showChannel?"· "+esc(v.channel):""}${v.views?" · ~"+esc(v.views)+" views":""}</span></a>`).join("");
+function lectureChoices(c){
+ const videos=videoCatalog[c.subject]?.[c.name]||[];
+ if(!scienceSubjects.has(c.subject))return videoLinks(videos);
+ return '<div class="lecture-choices">'+[[nt,"Next Toppers"],[pw,"PW · NCERT Wallah"]].map(([channel,label])=>{
+  const list=videos.filter(v=>v.channel===channel);
+  return list.length?'<div class="lecture-provider"><b>'+esc(label)+'</b>'+videoLinks(list,false)+'</div>':"";
+ }).join("")+'</div>';
+}
+function notebookButton(c){
+ const videos=(videoCatalog[c.subject]?.[c.name]||[]).map(v=>({label:v.channel+" · "+v.kind,url:videoUrl(v)}));
+ return window.SQNotebookNotes?.button("boards",c,videos)||"";
+}
 function recommendedVideos(c){
  const videos=videoCatalog[c.subject]?.[c.name]||[];
- return '<div class="video-recs"><b>Recommended videos</b>'+ (videos.length?videoLinks(videos)+'<div class="small">'+(c.subject==="Computer"||c.subject==="Sanskrit"||c.subject==="English SL"?"GSEB-aligned reference.":"NCERT/CBSE board explanation; follow your GSEB textbook and paper pattern.")+' · View counts last checked Dec 2026.</div>':'<div class="small">Feature not available yet</div>')+'</div>';
+ return '<div class="video-recs"><b>Recommended videos</b>'+ (videos.length?lectureChoices(c)+'<div class="small">'+(scienceSubjects.has(c.subject)?"Hindi/Hinglish NCERT-based board lectures. Follow your GSEB textbook and exam pattern.":c.subject==="Computer"?"GSEB English-medium reference.":"Board English reference; follow the prescribed GSEB text and writing formats.")+' · View counts, where shown, checked Dec 2026.</div>':'<div class="small">Feature not available yet</div>')+notebookButton(c)+'</div>';
 }
 function videoLibraryRender(){
  $("videoLibrary").innerHTML=subjects().map(subject=>{
   const items=entries("theory",[subject]).filter(c=>videoCatalog[subject]?.[c.name]?.length);
-  return `<details class="video-subject"><summary><b>${esc(name(subject))}</b><span class="count">${items.length} units with video links</span></summary><div class="video-subject-content">${(fullMarathons[subject]||[]).length?'<div class="video-recs"><b>Full syllabus revision</b>'+videoLinks(fullMarathons[subject])+'</div>':''}${items.map(c=>'<div class="video-library-row"><strong>'+esc(chapterTitle(c))+'</strong>'+videoLinks(videoCatalog[subject][c.name])+'</div>').join("")||'<p class="note">Feature not available yet</p>'}</div></details>`;
+  return `<details class="video-subject"><summary><b>${esc(name(subject))}</b><span class="count">${items.length} units with video resources</span></summary><div class="video-subject-content">${(fullMarathons[subject]||[]).length?'<div class="video-recs"><b>Full syllabus revision</b>'+videoLinks(fullMarathons[subject])+'</div>':''}${items.map(c=>'<div class="video-library-row"><strong>'+esc(chapterTitle(c))+'</strong>'+lectureChoices(c)+notebookButton(c)+'</div>').join("")||'<p class="note">Feature not available yet</p>'}</div></details>`;
  }).join("");
 }
 

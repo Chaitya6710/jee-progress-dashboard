@@ -409,6 +409,39 @@ const examPlans=[
 // syllabus-completion measure; all bonus claims are stored inside the existing backup.
 const challengeDate=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>p.find(x=>x.type===k).value).join("-")};
 const challengeDateLabel=d=>new Date(d+"T12:00:00+05:30").toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"});
+// NTA Paper 1 dates, Session 1, from the public notice of 30 Dec 2026.
+// Store only the personal selection, separately from the existing quest/progress keys.
+const session1Dates=["2027-01-20","2027-01-21","2027-01-22","2027-01-23","2027-01-24","2027-01-28"];
+const session1DateKey="jeeDashSession1ExamDate_v1";
+const session1ValidDate=d=>session1Dates.includes(d);
+let session1ExamDate="";
+try{const saved=localStorage.getItem(session1DateKey);if(session1ValidDate(saved))session1ExamDate=saved}catch(e){}
+function saveSession1Date(date){
+ if(date!==""&&!session1ValidDate(date))return false;
+ session1ExamDate=date;
+ try{if(date)localStorage.setItem(session1DateKey,date);else localStorage.removeItem(session1DateKey)}catch(e){}
+ return true;
+}
+function session1Target(today){
+ // Use the earliest Paper 1 date only as a clearly labelled provisional milestone.
+ const date=session1ExamDate||session1Dates[0];
+ if(today>date)return null;
+ return {date,label:session1ExamDate?"JEE Main · Session 1":"JEE Main · earliest official date",full:true};
+}
+const session1Days=(today,date)=>Math.max(0,Math.round((Date.parse(date)-Date.parse(today))/86400000));
+function renderSession1Countdown(today){
+ const select=document.getElementById("session1Date");
+ select.value=session1ExamDate;
+ const days=document.getElementById("days"),caption=document.getElementById("session1CountdownCaption");
+ days.textContent=session1ExamDate?(today>session1ExamDate?"—":session1Days(today,session1ExamDate)):"—";
+ caption.textContent=!session1ExamDate?"Choose the date from your NTA city slip.":today>session1ExamDate?"Your selected exam date has passed.":today===session1ExamDate?"Your exam is today.":challengeDateLabel(session1ExamDate)+" · Session 1";
+}
+function initSession1Date(){
+ const select=document.getElementById("session1Date");
+ select.innerHTML='<option value="">Select your exam date</option>'+session1Dates.map(date=>'<option value="'+date+'">'+challengeDateLabel(date)+'</option>').join("");
+ select.value=session1ExamDate;
+ select.addEventListener("change",()=>{if(saveSession1Date(select.value))render()});
+}
 const challengeEarned=n=>Number.isSafeInteger(n)&&n>=0?n:0;
 const challengeFresh=()=>({version:7,lastDay:"",daily:null,milestones:{},ever:{},dailyXP:0,milestoneXP:0});
 function challengeStore(owner){
@@ -596,9 +629,11 @@ function challengeInit(){
 function challengeContext(){
  const today=challengeDate(),items=all();
  const chapters=items.map(c=>({...c,id:c.subject+"::"+c.name,subjectLabel:c.subject,done:[0,1,2].filter(i=>questState[questKey(c,i)]===true).length}));
- const next=examPlans.find(e=>e.date>=today),target=next|| (today<="2027-01-20"?{date:"2027-01-20",label:"JEE target · tracker date",full:true}:null);
+ const next=examPlans.find(e=>e.date>=today),target=next||session1Target(today);
  const scope=target&&!target.full?chapters.filter(c=>(target.map[c.subject]||[]).includes(c.name)):chapters;
- const focus=target?{key:"jee:"+target.date,label:next?"ALLEN · "+target.label:target.label,date:target.date,chapters:scope,targetCount:3}:null;
+ // The Session 1 reward record keeps the legacy earliest-date key. Editing a date
+ // changes the deadline of the same milestone, not the tasks, XP or claim history.
+ const focus=target?{key:"jee:"+(next?target.date:session1Dates[0]),label:next?"ALLEN · "+target.label:target.label,date:target.date,chapters:scope,targetCount:3}:null;
  const base=chapters.reduce((n,c)=>n+c.done*chapterQuestXP(c)+(c.done===3?chapterCompletionBonus(c):0),0),max=chapters.reduce((n,c)=>n+3*chapterQuestXP(c)+chapterCompletionBonus(c),0);
  return {mode:"jee",today,chapters,dailyScope:scope,focus,owner:pokemonState,base,max,persist:savePokemon,escape:escapeHtml,refresh:render,open:id=>{
   showPage("quests");challengeTab("chapter");
@@ -613,8 +648,8 @@ function render(){
  document.getElementById("overall").textContent=percent+"%";document.getElementById("overallBar").style.width=percent+"%";
  document.getElementById("ready").textContent=items.filter(c=>["Strong","Just revision"].includes(c.status)).length;
  document.getElementById("attention").textContent=items.filter(c=>["Weak","Not started"].includes(c.status)).length;
- const now=new Date();const target=new Date("2027-01-20T00:00:00");document.getElementById("days").textContent=Math.max(0,Math.ceil((target-now)/86400000));
- document.getElementById("todayLabel").textContent="Tracker date · "+now.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+ const today=challengeDate();renderSession1Countdown(today);
+ document.getElementById("todayLabel").textContent="Tracker date · "+challengeDateLabel(today);
  document.getElementById("tabs").innerHTML=Object.keys(data).map(s=>`<button class="tab ${s===active?"active":""}" data-sub="${s}">${s}</button>`).join("");
  document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{active=b.dataset.sub;render()});
  let q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value,sort=document.getElementById("sort").value;
@@ -625,12 +660,11 @@ function render(){
  window.SQResearch.bind("jee",()=>all().map(c=>({...c,topics:chapterTopics[c.name]})));
  document.querySelectorAll("[data-index]").forEach(sel=>sel.onchange=()=>{window.StudyQuestCosmetics?.manualStatus(active+"::"+data[active][+sel.dataset.index].name);data[active][+sel.dataset.index].status=sel.value;save();render()});
 
- const today=challengeDate();
- const nextExam=examPlans.find(e=>e.date>=today);
+ const nextExam=examPlans.find(e=>e.date>=today),sessionTarget=session1Target(today);
  let targetChapters=(!nextExam||nextExam.full)?items:items.filter(c=>(nextExam.map[c.subject]||[]).includes(c.name));
- document.getElementById("questHeading").textContent=nextExam?"Next Allen test missions":"Full-syllabus revision missions";
+ document.getElementById("questHeading").textContent=nextExam?"Next Allen test missions":sessionTarget?"JEE Main · Full-syllabus missions":"Full-syllabus revision missions";
  document.getElementById("questScopeLabel").textContent=nextExam&&!nextExam.full?"Test syllabus only":"Full syllabus";
- document.getElementById("examFocus").innerHTML=nextExam?`<strong>${nextExam.label}</strong><br>${nextExam.topics}<br><span class="small">${targetChapters.length} tracker chapters included in this test scope</span>`:"Your listed Allen test checkpoints are complete. Full-syllabus revision quests are now assigned by chapter priority.";
+ document.getElementById("examFocus").innerHTML=nextExam?`<strong>${nextExam.label}</strong><br>${nextExam.topics}<br><span class="small">${targetChapters.length} tracker chapters included in this test scope</span>`:sessionTarget?(escapeHtml(sessionTarget.label)+" · "+escapeHtml(challengeDateLabel(sessionTarget.date))+"<br>Full-syllabus revision quests assigned by chapter priority."+(session1ExamDate?"":" Select your personal exam date on Home.")):"Your listed exam checkpoints are complete. Full-syllabus revision quests remain available.";
  if(targetChapters.some(c=>c.status==="Not assessed"||!statusOptions.includes(c.status)))document.getElementById("examFocus").innerHTML+='<br><span class="small">Unassessed chapters follow research-backed default priorities; readiness and test scope personalise the queue.</span>';
  const fullCleared=items.filter(c=>[0,1,2].every(j=>questState[questKey(c,j)]===true)).length;
  document.getElementById("examFocus").innerHTML+='<br><span class="sq-syllabus-tally"><b>'+fullCleared+' / '+items.length+' full-syllabus chapter sets cleared</b>'+(nextExam&&!nextExam.full?' · More chapters will be assigned as Allen tests change.':'')+' · All sets are required to fill the Pokédex.</span>';
@@ -649,7 +683,7 @@ function render(){
     ${questGoalMarkup(c,j=>taskDone(c,j),label)}
     <div class="quest-set-reward"><strong>${d===3?"Set bonus earned":"Complete the set for a bonus"} +${chapterCompletionBonus(c)} XP</strong><span>${total} XP total</span></div>
     ${d===3?`<button style="margin-top:8px" onclick="openArenaFor('${c.subject}','${c.name.replaceAll("'","\\'")}')">Enter Mastery Arena →</button>`:""}
-    <details class="video-recs"><summary class="small"><b>Recommended videos</b></summary>${videoRecommendations(c)}<div class="small">Links open matching YouTube searches. PW is prioritised.</div></details></div>`;
+    <details class="video-recs"><summary class="small"><b>Recommended videos</b></summary>${videoRecommendations(c)}<div class="small">Links open matching YouTube searches. PW is prioritised.</div>${window.SQNotebookNotes?.button("jee",{...c,topics:chapterTopics[c.name]})||""}</details></div>`;
  };
  const activeQuests=priorities.filter(c=>[0,1,2].some(j=>!taskDone(c,j)));
  const completedQuests=priorities.filter(c=>[0,1,2].every(j=>taskDone(c,j)));
@@ -674,9 +708,9 @@ function render(){
  if(document.getElementById("arenaSubject").options.length===0)setupArena();else updateArenaStatus();
 }
 ["search","filter","sort"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
-document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify({chapters:data,dailyLogs,questState,masteryState,customQuestions,seenQuestions,pokemonState,cosmetics:window.StudyQuestCosmetics?.backup()},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jee-progress-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify({chapters:data,dailyLogs,questState,masteryState,customQuestions,seenQuestions,pokemonState,session1ExamDate,cosmetics:window.StudyQuestCosmetics?.backup()},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jee-progress-backup.json";a.click();URL.revokeObjectURL(a.href)};
 document.getElementById("import").onclick=()=>document.getElementById("file").click();
-document.getElementById("file").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.chapters&&x.chapters.Physics&&x.chapters.Chemistry&&x.chapters.Mathematics){data=x.chapters;dailyLogs=Array.isArray(x.dailyLogs)?x.dailyLogs:dailyLogs;questState=x.questState&&typeof x.questState==="object"?x.questState:questState;masteryState=x.masteryState||masteryState;customQuestions=x.customQuestions||customQuestions;seenQuestions=x.seenQuestions||seenQuestions;pokemonState=x.pokemonState||pokemonState;window.StudyQuestCosmetics?.restore(x.cosmetics);saveSeen();savePokemon();saveMastery();saveCustom();save();saveLogs();saveQuests();render()}else if(x.Physics&&x.Chemistry&&x.Mathematics){data=x;save();render()}else alert("That file does not look like a JEE dashboard backup.")}catch(err){alert("Could not read that backup file.")}};r.readAsText(f)};
+document.getElementById("file").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.chapters&&x.chapters.Physics&&x.chapters.Chemistry&&x.chapters.Mathematics){data=x.chapters;dailyLogs=Array.isArray(x.dailyLogs)?x.dailyLogs:dailyLogs;questState=x.questState&&typeof x.questState==="object"?x.questState:questState;masteryState=x.masteryState||masteryState;customQuestions=x.customQuestions||customQuestions;seenQuestions=x.seenQuestions||seenQuestions;pokemonState=x.pokemonState||pokemonState;if(x.session1ExamDate===""||session1ValidDate(x.session1ExamDate))saveSession1Date(x.session1ExamDate);window.StudyQuestCosmetics?.restore(x.cosmetics);saveSeen();savePokemon();saveMastery();saveCustom();save();saveLogs();saveQuests();render()}else if(x.Physics&&x.Chemistry&&x.Mathematics){data=x;save();render()}else alert("That file does not look like a JEE dashboard backup.")}catch(err){alert("Could not read that backup file.")}};r.readAsText(f)};
 document.getElementById("addLog").onclick=()=>{let date=document.getElementById("logDate").value,text=document.getElementById("logText").value.trim();if(!date||!text){document.getElementById("logFeedback").textContent="Add a date and a short description first.";return}dailyLogs.push({id:Date.now(),date,text});saveLogs();document.getElementById("logText").value="";document.getElementById("logFeedback").textContent="Entry saved.";renderDailyLogs()};
 const localToday=new Date();document.getElementById("logDate").value=[localToday.getFullYear(),String(localToday.getMonth()+1).padStart(2,"0"),String(localToday.getDate()).padStart(2,"0")].join("-");
 document.getElementById("boostButton").onclick=()=>{boostIndex=(boostIndex+1)%boosts.length;document.getElementById("boostLine").textContent=boosts[boostIndex]};
@@ -684,5 +718,6 @@ document.getElementById("pokeFilter").onchange=renderPokemon;document.getElement
 document.getElementById("reset").onclick=()=>{if(confirm("Reset every chapter status? Export a backup first if you want to keep your progress.")){data=structuredClone(initial);window.StudyQuestCosmetics?.resetAuto();save();render()}};
 function showPage(name){if(assessmentBlocked())return;if(name==="arena"&&document.getElementById("arenaSubject").options.length===0)setupArena();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+initSession1Date();
 challengeInit();
 render();

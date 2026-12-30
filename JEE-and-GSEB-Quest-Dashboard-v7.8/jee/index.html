@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JEE Progress Dashboard</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../progression.css"><link rel="stylesheet" href="../research.css?v=8.4"><link rel="stylesheet" href="../updates.css?v=8.4"></head><body data-sq-mode="jee" class="assessment-locked"><main>
+<link rel="stylesheet" href="styles.css?v=8.8"><link rel="stylesheet" href="../progression.css"><link rel="stylesheet" href="../research.css?v=8.8"><link rel="stylesheet" href="../updates.css?v=8.8"><link rel="stylesheet" href="../notebook-notes.css?v=8.8"></head><body data-sq-mode="jee" class="assessment-locked"><main>
 <div class="top"><div><div class="pill">JEE MAIN · SESSION 1 · 2027</div><h1>Progress, <span class="hero-highlight">not a timetable.</span></h1><div class="sub">A flexible chapter tracker that turns your own status updates into clear next objectives. Track your PW JEE Wallah lessons and the notes you make while watching. Your progress stays saved in this browser.</div></div><div class="pill" id="todayLabel">As of 15 Dec 2026</div></div>
 <section id="assessment-gate" hidden aria-labelledby="assessment-title">
   <div class="assessment-intro">
@@ -54,7 +54,7 @@
 <section class="page active" id="page-home">
 <div class="page-heading"><h2>Your command centre</h2><p>A quick look at your preparation. Pick a mission and make today's progress count.</p></div>
 <section class="cards">
-<div class="card"><div class="k">Days until first official exam date</div><div class="v" id="days">—</div><div class="small">20 January 2027 · NTA schedule</div></div>
+<div class="card session1-countdown"><div class="k">Days until your JEE Main</div><div class="v" id="days" aria-live="polite">—</div><label for="session1Date" class="session1-date-label">Your exam date</label><select id="session1Date" aria-describedby="session1CountdownCaption"><option value="">Select your exam date</option></select><div class="small" id="session1CountdownCaption">Choose the date from your NTA city slip.</div></div>
 <div class="card"><div class="k">Overall progress</div><div class="v" id="overall">0%</div><div class="progress"><span id="overallBar"></span></div></div>
 <div class="card"><div class="k">Chapters ready</div><div class="v" id="ready">0</div><div class="small">Strong or quick revision</div></div>
 <div class="card"><div class="k">Need attention</div><div class="v" id="attention">0</div><div class="small">Weak or not started</div></div>
@@ -125,4 +125,4 @@
 </section>
 <div class="footer">Syllabus basis: JEE Main 2027 Paper 1 (B.E./B.Tech.) syllabus in your uploaded NTA PDF. This tracker is a planning aid, not a prediction of marks. Your notes are the ones you make while watching PW JEE Wallah; there is no separate summary-book task.</div>
 </main>
-<script src="../progression.js"></script><script src="../research-data.js?v=8.4"></script><script src="../research.js?v=8.4"></script><script src="../updates.js?v=8.4"></script><script src="app.js?v=8.4"></script></body></html>
+<script src="../progression.js"></script><script src="../research-data.js?v=8.8"></script><script src="../research.js?v=8.8"></script><script src="../updates.js?v=8.8"></script><script src="../notebook-notes.js?v=8.8"></script><script src="app.js?v=8.8"></script></body></html>

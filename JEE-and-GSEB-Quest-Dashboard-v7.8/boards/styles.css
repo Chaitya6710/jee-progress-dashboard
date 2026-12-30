@@ -462,3 +462,10 @@ select.status:not([multiple]):not([size]){padding-left:10px;padding-right:32px}
 /* v7.12 — a warm capture-orb accent for the collection. */
 .main-nav .nav-btn[data-page=pokemon]{--nav-icon:#b35250;--nav-icon-active:#ffbdb2}
 #page-pokemon .page-heading h2 .capture-orb-icon{color:#b35250}
+
+/* v8.6: two compact board lecture options. */
+.lecture-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.lecture-provider{min-width:0;padding:10px 12px;border:1px solid var(--line,#d2ddce);border-radius:10px;background:var(--card,#fbfcf8)}
+.lecture-provider>b{display:block;font-size:13px;margin-bottom:5px}
+.lecture-provider .video-link{overflow-wrap:anywhere}
+@media(max-width:520px){.lecture-choices{grid-template-columns:1fr}}

@@ -1,4 +1,24 @@
-# Study Quest — JEE + GSEB Boards Dashboard v8.4
+# Study Quest — JEE + GSEB Boards Dashboard v8.8
+
+## What's new in v8.8
+- JEE Home asks each student to select their personal Session 1 Paper 1 exam date: 20, 21, 22, 23, 24 or 28 January 2027, based on the [NTA public notice of 30 December 2026](https://nta.ac.in/Download/Notice/Notice_20261230203620.pdf). The setting is optional, editable and saved locally; it is also included in exported JEE backups. The countdown uses calendar days in IST.
+- Existing Allen test checkpoints are unchanged. The final Session 1 milestone uses the selected date (or the earliest official date as a provisional deadline); editing the date preserves its existing milestone record and claimed XP.
+- No changes to study progress, XP, catches, or GSEB's exam schedule. No new Supabase setup.
+
+## What's new in v8.7
+- Compact **NotebookLM notes** button inside chapter lecture sections in both dashboards and the Boards video library. Copy a selected direct lecture URL and open Google's notebook app in a new tab; JEE's existing recommendations are search links, so paste the specific chosen YouTube video URL first. Custom lecture links are accepted in both dashboards.
+- Copy a prompt tailored to the chapter, subject, syllabus scope and exam. English notes, with JEE Main problem patterns or GSEB board-style practice; prompts explicitly flag unsupported material. Paste the link into Add sources and the prompt into notebook chat after import. The website does not automatically submit either into another site. A manual-copy fallback is available if clipboard permission is blocked. No NotebookLM API or shared notebook setup is needed; students use their own Google account. Public captioned videos are supported by NotebookLM.
+- No progress or reward data is modified, and no new Supabase setup is required.
+
+## What's new in v8.6
+- Next Toppers and Physics Wallah (NCERT Wallah) Hindi/Hinglish lecture options for all 50 science syllabus units across Chemistry, Physics, Mathematics and Biology. The direct links are matched by published chapter/video metadata; spoken language and full content have not been individually audited. Some lectures combine chapters.
+- Removed Gujarati lecture recommendations and Gujarati channel search links. English FL and Computer retain their existing non-Gujarati specialist references where available. English SL, Sanskrit and Computer chapter 9 have no confirmed non-Gujarati recommendation at present.
+- No changes to study progress, XP, quests, catches, shinies, companions, leaderboard or its SQL.
+
+## What's new in v8.5 (historical)
+- Added optional PW Gujarat and NCERT Wallah (PW) lecture routes in Boards chapter quests and Study Material, keeping the existing recommended videos. Seven additional directly matched videos are included; where no exact link was verified, labelled chapter search links are offered.
+- Official PW Gujarat Class 12 collection: https://www.pw.live/gshseb/class-12. English FL/SL lesson-level coverage is not confirmed. Computer and Sanskrit retain the previous recommendations.
+- No changes to JEE study features, progress, rewards, or leaderboard SQL.
 
 ## What's new in v8.4
 - Research-backed difficulty and priority for all 55 JEE units and all GSEB subject options, including provisional labels where current authoritative marks are unavailable.
@@ -39,8 +59,8 @@
 1. Export progress from Vault (the former Rewards page) in both dashboards as a precaution.
 2. Extract this ZIP. The enclosed folder is intentionally still named `JEE-and-GSEB-Quest-Dashboard-v7.8` so the existing root redirect and website URL keep working.
 3. Copy **all contents** of the enclosed folder into the existing folder of the exact same name in your GitHub Desktop repository. Replace matching files and include the two shared files, `progression.js` and `progression.css`.
-4. Commit as "Update to v8.4" and Push origin normally. Do not force push. Keep the repository's root index.html redirect unchanged.
-5. Wait for GitHub Pages to deploy, then refresh the same website URL. The header reads v8.4.
+4. Commit as "Update to v8.8" and Push origin normally. Do not force push. Keep the repository's root index.html redirect unchanged.
+5. Wait for GitHub Pages to deploy, then refresh the same website URL. The header reads v8.8.
 
 The existing catch algorithm, progress storage keys and Boards leaderboard score schema are unchanged; started XP rewards are grandfathered; optional profiles are stored separately. Cosmetic unlocks use existing earned progress; no extra XP is granted or spent. Progress remains tied to your existing browser and website origin. Don't clear site data or change the origin. Equipped cosmetics remain local unless the user opts into profile sharing on the Boards leaderboard.
 
@@ -50,6 +70,7 @@ Run `python3 -m http.server 8000` from this folder and visit http://localhost:80
 ## Folder structure
 - `index.html`, `styles.css`, `app.js`: shell and switcher.
 - `research-data.js`, `research.js`, `research.css`: sourced research and on-demand comparison.
+- `notebook-notes.js`, `notebook-notes.css`: optional chapter-specific lecture notes helper.
 - `updates.js`, `updates.css`: one-time welcome and patch notes.
 - `RESEARCH.md`: source list and limitations.
 - `progression.js`, `progression.css`: shared cosmetics, Vault and chapter-readiness transition logic.

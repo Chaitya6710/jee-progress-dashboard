@@ -429,3 +429,9 @@ main:has(#page-home.active)>.top .sub{color:#aebdd7}
 
 /* v7.12 — a custom coral capture-orb symbol for the collection. */
 .main-nav .nav-btn[data-page=pokemon] .capture-orb-icon,#page-pokemon .page-heading h2 .capture-orb-icon{color:#ff9b92}
+
+/* v8.8: personal JEE date, inside the existing countdown card. */
+.session1-countdown .session1-date-label{display:block;color:var(--muted);font-weight:650;font-size:12px;margin:9px 0 4px}
+.session1-countdown #session1Date{box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;background-color:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 30px 8px 10px;font:inherit;font-size:13px}
+.session1-countdown #session1Date:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.session1-countdown #session1CountdownCaption{margin-top:7px;line-height:1.4}

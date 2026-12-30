@@ -2,12 +2,16 @@
 (()=>{
  'use strict';
  if(window.parent!==window)return; // Combined shell provides the UI; standalone pages support it too.
- const version='8.4';
+ const version='8.8';
  const GUIDE='studyQuestWelcomeSeen_v1',PATCH='studyQuestLastReleaseSeen_v1';
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
  const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
  const hadVisited=!!(read(GUIDE)||read('jeeBoardsDashboardMode_v1')||read('jeeDash2027')||read('gsebBoardsQuest2027_v1')||read('jeeDash2027AssessmentDismissed_v1')||read('gsebBoardsQuest2027AssessmentDismissed_v1'));
  const notes=[
+  {version:'8.8',title:'Your JEE exam date',items:['Choose your own January Paper 1 date on the JEE Home page. The countdown and final Session 1 milestone use your choice.','No changes to existing study progress or rewards.']},
+  {version:'8.7',title:'Lecture-to-notes helper',items:['Open NotebookLM from chapter video sections in JEE and Boards; copy the lecture URL and a chapter-specific exam prompt.','No new account setup inside Study Quest. Existing progress, XP and collections are unchanged.']},
+  {version:'8.6',title:'Hindi/Hinglish Boards lectures',items:['Choose Next Toppers or Physics Wallah (NCERT Wallah) for every science chapter. Gujarati lecture recommendations removed.','Study progress, XP and collections are unchanged.']},
+  {version:'8.5',title:'More Boards lecture choices',items:['PW Gujarat and NCERT Wallah alternatives in GSEB chapter videos and Study Material.','Existing video recommendations and progress remain unchanged.']},
   {version:'8.4',title:'Research & smarter quests',items:['Research-backed difficulty and priority ratings in both dashboards.','Open a chapter to see charts, sources and reasons; compare any two chapters.','A quick welcome guide and versioned updates. Existing chapter XP and collection entries are retained.']},
   {version:'8.3',title:'A simpler Vault',items:['Focused study milestones, achievements, themes, titles and companions.']},
   {version:'8.2',title:'Trainer profiles',items:['Opt-in companions and titles on the Boards leaderboard; full-syllabus progress tally.']},
@@ -43,7 +47,7 @@
   // Returning users get only a small, non-blocking notice. It is shown once per release.
   write(GUIDE,'1');write(PATCH,version);
   const toast=document.createElement('aside');toast.className='sq-u-toast';toast.setAttribute('role','status');
-  toast.innerHTML='<div><b>Updated to v'+version+'</b><span>Smarter quests & chapter insights.</span></div><button class="sq-u-toast-open" type="button">See changes</button><button class="sq-u-toast-dismiss" aria-label="Dismiss update notice" type="button">×</button>';
+  toast.innerHTML='<div><b>Updated to v'+version+'</b><span>Choose your JEE Main exam date.</span></div><button class="sq-u-toast-open" type="button">See changes</button><button class="sq-u-toast-dismiss" aria-label="Dismiss update notice" type="button">×</button>';
   document.body.append(toast);toast.querySelector('.sq-u-toast-open').onclick=()=>{toast.remove();patches()};toast.querySelector('.sq-u-toast-dismiss').onclick=()=>toast.remove();
   setTimeout(()=>toast.remove(),12000);
  }
