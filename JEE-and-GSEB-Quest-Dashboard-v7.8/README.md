@@ -1,4 +1,10 @@
-# Study Quest — JEE + GSEB Boards Dashboard v8.8
+# Study Quest — JEE + GSEB Boards Dashboard v8.9
+
+## What's new in v8.9
+- One personalised study order in each Chapter Map; completed sets appear at the bottom of that order. Easy first, syllabus and chapter name are alternate views. Exam value only appears in chapter analysis and comparison. The ranking uses readiness, the existing research rank and a small relative-ease boost, with equal scores in syllabus order. Actual JEE quests remain restricted by upcoming test scope.
+- Difficulty is relative to the exam and subject, not an official exam rating. Existing research numbers and rank order are unchanged; no new past-paper audit was conducted. The previous XP rate and task workload are retained for all units, including any grandfathered reward tiers already recorded. All progress and catch thresholds are unchanged.
+- Every chapter lecture link is paired with its own AI notes action. JEE YouTube searches still require selecting and pasting the specific video URL. Boards direct video links preselect the video. Link styling makes destinations easier to identify.
+- Boards can keep up to 10 private groups on one device. Existing membership and trainer profile-sharing settings migrate automatically. Join with another invite or generate and run the existing room setup SQL for a new room (reuse the same Supabase project). Only your selected room's rankings are shown. Shared aggregate scores sync to all saved groups while the dashboard is open, and profile sharing is independently opt-in for each. Group names are local, and a group invite remains private. Leaving one group does not affect the others. No schema upgrade required for existing rooms.
 
 ## What's new in v8.8
 - JEE Home asks each student to select their personal Session 1 Paper 1 exam date: 20, 21, 22, 23, 24 or 28 January 2027, based on the [NTA public notice of 30 December 2026](https://nta.ac.in/Download/Notice/Notice_20261230203620.pdf). The setting is optional, editable and saved locally; it is also included in exported JEE backups. The countdown uses calendar days in IST.
@@ -59,8 +65,8 @@
 1. Export progress from Vault (the former Rewards page) in both dashboards as a precaution.
 2. Extract this ZIP. The enclosed folder is intentionally still named `JEE-and-GSEB-Quest-Dashboard-v7.8` so the existing root redirect and website URL keep working.
 3. Copy **all contents** of the enclosed folder into the existing folder of the exact same name in your GitHub Desktop repository. Replace matching files and include the two shared files, `progression.js` and `progression.css`.
-4. Commit as "Update to v8.8" and Push origin normally. Do not force push. Keep the repository's root index.html redirect unchanged.
-5. Wait for GitHub Pages to deploy, then refresh the same website URL. The header reads v8.8.
+4. Commit as "Update to v8.9" and Push origin normally. Do not force push. Keep the repository's root index.html redirect unchanged.
+5. Wait for GitHub Pages to deploy, then refresh the same website URL. The header reads v8.9.
 
 The existing catch algorithm, progress storage keys and Boards leaderboard score schema are unchanged; started XP rewards are grandfathered; optional profiles are stored separately. Cosmetic unlocks use existing earned progress; no extra XP is granted or spent. Progress remains tied to your existing browser and website origin. Don't clear site data or change the origin. Equipped cosmetics remain local unless the user opts into profile sharing on the Boards leaderboard.
 

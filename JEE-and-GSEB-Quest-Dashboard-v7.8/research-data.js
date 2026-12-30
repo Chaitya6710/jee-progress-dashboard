@@ -1,4 +1,4 @@
-/* Study Quest v8.4: sourced reference values and editorial ratings. See RESEARCH.md. */
+/* Study Quest v8.9: relative effort and exam-value tiers; historical data unchanged. See RESEARCH.md. */
 window.SQResearchData = {
  "jee": {
   "Physics::Units and Measurements": {
@@ -12,7 +12,8 @@ window.SQResearchData = {
    "oldIIT": 9,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Physics::Kinematics": {
    "difficulty": "Medium",
@@ -25,11 +26,12 @@ window.SQResearchData = {
    "oldIIT": 4,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Physics::Laws of Motion": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 16,
    "totalRanks": 20,
    "why": "Free-body diagrams and friction are important prerequisites even when directly tested less often.",
@@ -38,11 +40,12 @@ window.SQResearchData = {
    "oldIIT": 12,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Physics::Work, Energy and Power": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 15,
    "totalRanks": 20,
    "why": "Energy and momentum methods transfer to collisions and rotational problems.",
@@ -51,7 +54,8 @@ window.SQResearchData = {
    "oldIIT": 19,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Physics::Rotational Motion": {
    "difficulty": "High",
@@ -64,11 +68,12 @@ window.SQResearchData = {
    "oldIIT": 23,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Physics::Gravitation": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 18,
    "totalRanks": 20,
    "why": "Orbital and gravitational formulas are useful, but the direct frequency is lower.",
@@ -77,7 +82,8 @@ window.SQResearchData = {
    "oldIIT": 8,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Physics::Properties of Solids and Liquids": {
    "difficulty": "High",
@@ -90,11 +96,12 @@ window.SQResearchData = {
    "oldIIT": 18,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Tagging caveat"
+   "confidence": "Tagging caveat",
+   "rewardDifficulty": "High"
   },
   "Physics::Thermodynamics": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 10,
    "totalRanks": 20,
    "why": "First-law processes and PV graphs recur, with useful classical problem patterns.",
@@ -103,11 +110,12 @@ window.SQResearchData = {
    "oldIIT": 22,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Physics::Kinetic Theory of Gases": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 20,
    "totalRanks": 20,
    "why": "Short kinetic theory formulas and interpretation; lower frequency but easy to revise.",
@@ -116,11 +124,12 @@ window.SQResearchData = {
    "oldIIT": 4,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Physics::Oscillations and Waves": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 12,
    "totalRanks": 20,
    "why": "SHM, waves and superposition require mixed conceptual and numerical practice.",
@@ -129,7 +138,8 @@ window.SQResearchData = {
    "oldIIT": 35,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Physics::Electrostatics": {
    "difficulty": "High",
@@ -142,7 +152,8 @@ window.SQResearchData = {
    "oldIIT": 34,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Physics::Current Electricity": {
    "difficulty": "Medium",
@@ -155,11 +166,12 @@ window.SQResearchData = {
    "oldIIT": 12,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Physics::Magnetic Effects of Current and Magnetism": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 9,
    "totalRanks": 20,
    "why": "Magnetic force, fields and current geometry require careful vector reasoning.",
@@ -168,11 +180,12 @@ window.SQResearchData = {
    "oldIIT": 14,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Physics::Electromagnetic Induction and Alternating Currents": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 8,
    "totalRanks": 20,
    "why": "Flux, induction, AC phasors and resonance are recurring multi-concept topics.",
@@ -181,11 +194,12 @@ window.SQResearchData = {
    "oldIIT": 19,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Physics::Electromagnetic Waves": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 17,
    "totalRanks": 20,
    "why": "Spectrum and wave properties have quick recall value despite lower direct frequency.",
@@ -194,7 +208,8 @@ window.SQResearchData = {
    "oldIIT": 1,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Physics::Optics": {
    "difficulty": "High",
@@ -207,11 +222,12 @@ window.SQResearchData = {
    "oldIIT": 29,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Physics::Dual Nature of Matter and Radiation": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 13,
    "totalRanks": 20,
    "why": "Photoelectric and matter-wave calculations are often compact and high return.",
@@ -220,7 +236,8 @@ window.SQResearchData = {
    "oldIIT": 12,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Physics::Atoms and Nuclei": {
    "difficulty": "Low",
@@ -233,11 +250,12 @@ window.SQResearchData = {
    "oldIIT": 21,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Physics::Electronic Devices": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 11,
    "totalRanks": 20,
    "why": "Current-syllabus diode and semiconductor principles are relatively quick to consolidate.",
@@ -246,11 +264,12 @@ window.SQResearchData = {
    "oldIIT": 0,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Physics::Experimental Skills": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 19,
    "totalRanks": 20,
    "why": "Measurement and experiments are frequently reclassified under other physics units; independent 2026 analysis found 12 questions across 19 shifts.",
@@ -259,11 +278,12 @@ window.SQResearchData = {
    "oldIIT": 1,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Inconsistent topic tagging"
+   "confidence": "Inconsistent topic tagging",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Some Basic Concepts in Chemistry (Mole Concept)": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 8,
    "totalRanks": 20,
    "why": "Stoichiometry and concentration calculations underpin most physical chemistry.",
@@ -272,11 +292,12 @@ window.SQResearchData = {
    "oldIIT": 5,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Atomic Structure": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 15,
    "totalRanks": 20,
    "why": "Quantum numbers, spectra and configurations are foundational but moderate in direct frequency.",
@@ -285,7 +306,8 @@ window.SQResearchData = {
    "oldIIT": 9,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Chemical Bonding and Molecular Structure": {
    "difficulty": "High",
@@ -298,7 +320,8 @@ window.SQResearchData = {
    "oldIIT": 9,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Chemistry::Chemical Thermodynamics": {
    "difficulty": "High",
@@ -311,7 +334,8 @@ window.SQResearchData = {
    "oldIIT": 17,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Chemistry::Solutions": {
    "difficulty": "Medium",
@@ -324,11 +348,12 @@ window.SQResearchData = {
    "oldIIT": 8,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Equilibrium (Chemical and Ionic)": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 9,
    "totalRanks": 20,
    "why": "Chemical and ionic equilibrium combine concepts, approximations and multi-step calculations.",
@@ -337,7 +362,8 @@ window.SQResearchData = {
    "oldIIT": 8,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Chemistry::Redox Reactions and Electrochemistry": {
    "difficulty": "High",
@@ -350,24 +376,26 @@ window.SQResearchData = {
    "oldIIT": 23,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Chemistry::Chemical Kinetics": {
-   "difficulty": "Medium",
+   "difficulty": "Low",
    "priority": "High",
    "rank": 7,
    "totalRanks": 20,
-   "why": "Rate laws, order and half-life follow repeatable numerical methods.",
+   "why": "Rate laws, order and half-life follow repeatable numerical methods. Rate laws, order, integrated equations and half-life have relatively repeatable calculation patterns.",
    "recent": 1.19,
    "historical": 1.11,
    "oldIIT": 15,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Classification of Elements and Periodicity": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 16,
    "totalRanks": 20,
    "why": "Periodic trends are compact and foundational; practise exceptions.",
@@ -376,20 +404,22 @@ window.SQResearchData = {
    "oldIIT": 1,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Chemistry::p-Block Elements": {
-   "difficulty": "Medium",
-   "priority": "Medium",
+   "difficulty": "Low",
+   "priority": "Low",
    "rank": 17,
    "totalRanks": 20,
-   "why": "Older frequency overstates the present, reduced p-block syllabus. Focus only on current NTA scope.",
+   "why": "Older frequency overstates the present, reduced p-block syllabus. Focus only on current NTA scope. The reduced current syllabus concentrates on group trends and selected properties; a manageable recall target, not a guarantee of easy MCQs.",
    "recent": 0.97,
    "historical": 1.49,
    "oldIIT": 27,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Tagging caveat"
+   "confidence": "Tagging caveat",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::d- and f-Block Elements": {
    "difficulty": "Low",
@@ -402,7 +432,8 @@ window.SQResearchData = {
    "oldIIT": 5,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Chemistry::Coordination Compounds": {
    "difficulty": "Medium",
@@ -415,20 +446,22 @@ window.SQResearchData = {
    "oldIIT": 22,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Purification and Characterisation of Organic Compounds": {
-   "difficulty": "Medium",
-   "priority": "Medium",
+   "difficulty": "Low",
+   "priority": "Low",
    "rank": 19,
    "totalRanks": 20,
-   "why": "Separation and analysis topics are useful; historical database tags are approximate.",
+   "why": "Separation and analysis topics are useful; historical database tags are approximate. Purification methods and elementary qualitative/quantitative analysis are a bounded textbook-based unit.",
    "recent": 0.78,
    "historical": 0.49,
    "oldIIT": 1,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Tagging caveat"
+   "confidence": "Tagging caveat",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Some Basic Principles of Organic Chemistry (GOC)": {
    "difficulty": "High",
@@ -441,11 +474,12 @@ window.SQResearchData = {
    "oldIIT": 21,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Chemistry::Hydrocarbons": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 11,
    "totalRanks": 20,
    "why": "Hydrocarbon mechanisms and aromatic reactions bridge GOC and functional-group chemistry.",
@@ -454,11 +488,12 @@ window.SQResearchData = {
    "oldIIT": 14,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Organic Compounds Containing Halogens": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 18,
    "totalRanks": 20,
    "why": "Substitution and elimination are necessary for conversions but direct frequency is lower.",
@@ -467,7 +502,8 @@ window.SQResearchData = {
    "oldIIT": 3,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Organic Compounds Containing Oxygen": {
    "difficulty": "High",
@@ -480,7 +516,8 @@ window.SQResearchData = {
    "oldIIT": 36,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Chemistry::Organic Compounds Containing Nitrogen": {
    "difficulty": "Medium",
@@ -493,11 +530,12 @@ window.SQResearchData = {
    "oldIIT": 12,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Chemistry::Biomolecules": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 10,
    "totalRanks": 20,
    "why": "A compact NCERT-based unit with strong recall-to-marks return.",
@@ -506,11 +544,12 @@ window.SQResearchData = {
    "oldIIT": 9,
    "legacy": "Low",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Low"
   },
   "Chemistry::Principles Related to Practical Chemistry": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 20,
    "totalRanks": 20,
    "why": "Qualitative tests and practical chemistry are important, but historical labels undercount cross-tagged questions.",
@@ -519,11 +558,12 @@ window.SQResearchData = {
    "oldIIT": 12,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Tagging caveat"
+   "confidence": "Tagging caveat",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Sets, Relations and Functions": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 8,
    "totalRanks": 15,
    "why": "Functions and relations recur and are prerequisites for calculus.",
@@ -532,7 +572,8 @@ window.SQResearchData = {
    "oldIIT": 9,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Complex Numbers and Quadratic Equations": {
    "difficulty": "High",
@@ -545,24 +586,26 @@ window.SQResearchData = {
    "oldIIT": 26,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Mathematics::Matrices and Determinants": {
-   "difficulty": "Medium",
+   "difficulty": "Low",
    "priority": "High",
    "rank": 3,
    "totalRanks": 15,
-   "why": "Matrix operations and determinants offer repeatable scoring patterns.",
+   "why": "Matrix operations and determinants offer repeatable scoring patterns. Standard matrix operations, determinant properties and linear-system methods make this a relatively accessible entry point compared with calculus and combinatorics.",
    "recent": 1.76,
    "historical": 1.9,
    "oldIIT": 23,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Permutations and Combinations": {
    "difficulty": "High",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 14,
    "totalRanks": 15,
    "why": "Counting cases is conceptually demanding and supports probability; direct frequency is lower.",
@@ -571,24 +614,26 @@ window.SQResearchData = {
    "oldIIT": 8,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Mathematics::Binomial Theorem": {
-   "difficulty": "Medium",
-   "priority": "Medium",
+   "difficulty": "Low",
+   "priority": "Low",
    "rank": 15,
    "totalRanks": 15,
-   "why": "Binomial coefficients and expansion follow bounded patterns; revise after higher-frequency units.",
+   "why": "Binomial coefficients and expansion follow bounded patterns; revise after higher-frequency units. The finite expansion, coefficient and general-term patterns give a bounded practice target; unusual coefficient problems can still be demanding.",
    "recent": 1.03,
    "historical": 1.27,
    "oldIIT": 1,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Sequence and Series": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Low",
    "rank": 11,
    "totalRanks": 15,
    "why": "Sequences, series and summations recur consistently and support algebra.",
@@ -597,7 +642,8 @@ window.SQResearchData = {
    "oldIIT": 14,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Limit, Continuity and Differentiability": {
    "difficulty": "High",
@@ -610,7 +656,8 @@ window.SQResearchData = {
    "oldIIT": 44,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Mathematics::Integral Calculus (Indefinite and Definite)": {
    "difficulty": "High",
@@ -623,11 +670,12 @@ window.SQResearchData = {
    "oldIIT": 30,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Mathematics::Differential Equations": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 12,
    "totalRanks": 15,
    "why": "Standard differential-equation methods are relatively predictable once integration is secure.",
@@ -636,11 +684,12 @@ window.SQResearchData = {
    "oldIIT": 10,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Coordinate Geometry (Straight Lines and Circles)": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 9,
    "totalRanks": 15,
    "why": "Lines and circles recur and provide coordinate-geometry fundamentals.",
@@ -649,11 +698,12 @@ window.SQResearchData = {
    "oldIIT": 26,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Conic Sections (Parabola, Ellipse and Hyperbola)": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 6,
    "totalRanks": 15,
    "why": "Parabola, ellipse and hyperbola have high recurrence; use current syllabus boundaries.",
@@ -662,7 +712,8 @@ window.SQResearchData = {
    "oldIIT": 33,
    "legacy": "High",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Mathematics::Three-Dimensional Geometry": {
    "difficulty": "Medium",
@@ -675,24 +726,26 @@ window.SQResearchData = {
    "oldIIT": 16,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Vector Algebra": {
-   "difficulty": "Medium",
-   "priority": "High",
+   "difficulty": "Low",
+   "priority": "Medium",
    "rank": 10,
    "totalRanks": 15,
-   "why": "Dot and cross products support 3D geometry and provide efficient scoring.",
+   "why": "Dot and cross products support 3D geometry and provide efficient scoring. Dot/cross products and projections are a comparatively compact starting point for 3D geometry.",
    "recent": 1.34,
    "historical": 1.2,
    "oldIIT": 17,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   },
   "Mathematics::Statistics and Probability": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 7,
    "totalRanks": 15,
    "why": "Statistics itself is low difficulty; probability is harder. The grouped rating reflects this variation.",
@@ -701,11 +754,12 @@ window.SQResearchData = {
    "oldIIT": 19,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "High"
   },
   "Mathematics::Trigonometry": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 13,
    "totalRanks": 15,
    "why": "Identities and inverse functions support calculus, even if the direct frequency is smaller.",
@@ -714,13 +768,14 @@ window.SQResearchData = {
    "oldIIT": 13,
    "legacy": "Medium",
    "type": "jee",
-   "confidence": "Historical estimate"
+   "confidence": "Historical estimate",
+   "rewardDifficulty": "Medium"
   }
  },
  "boards": {
   "theory::Chemistry::0": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 10,
    "totalRanks": 10,
    "mcq": 6,
@@ -729,7 +784,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Concentration and colligative-property numericals are structured and manageable.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Chemistry::1": {
    "difficulty": "High",
@@ -742,11 +798,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Twelve reference marks, including written electrolysis and cell calculations.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Chemistry::2": {
-   "difficulty": "Medium",
-   "priority": "High",
+   "difficulty": "Low",
+   "priority": "Medium",
    "rank": 5,
    "totalRanks": 10,
    "mcq": 5,
@@ -754,12 +811,13 @@ window.SQResearchData = {
    "marks": 10,
    "type": "board",
    "confidence": "2025–26 reference blueprint",
-   "why": "Rate laws and first-order derivations follow recurring methods.",
-   "legacy": "High"
+   "why": "Rate laws and first-order derivations follow recurring methods. The board rate-law and first-order question patterns provide a relatively structured starting point.",
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Chemistry::3": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 7,
    "totalRanks": 10,
    "mcq": 4,
@@ -768,7 +826,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Textbook trends, oxidation states and explanations reward accurate recall.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::Chemistry::4": {
    "difficulty": "Medium",
@@ -781,11 +840,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Nomenclature, isomerism and bonding patterns are dependable board practice.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Chemistry::5": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 9,
    "totalRanks": 10,
    "mcq": 3,
@@ -794,7 +854,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Conversions and substitution reactions establish useful organic foundations.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Chemistry::6": {
    "difficulty": "High",
@@ -807,7 +868,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "High organic allocation and multiple reaction pathways; practise equations and explanations.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "High"
   },
   "theory::Chemistry::7": {
    "difficulty": "High",
@@ -820,11 +882,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Carbonyl and acid reactions, conversions and identification tests are high-value written work.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Chemistry::8": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Low",
    "rank": 8,
    "totalRanks": 10,
    "mcq": 6,
@@ -833,11 +896,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Amines, basicity and diazonium reactions offer repeatable MCQ and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Chemistry::9": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 6,
    "totalRanks": 10,
    "mcq": 4,
@@ -846,7 +910,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Compact factual content gives strong scoring potential.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Physics::0": {
    "difficulty": "High",
@@ -859,11 +924,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Fields, flux and Gauss-law reasoning combine concept and derivations.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Physics::1": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 6,
    "totalRanks": 14,
    "mcq": 5,
@@ -872,7 +938,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Potential, capacitors and energy problems require multi-step understanding.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Physics::2": {
    "difficulty": "Medium",
@@ -885,7 +952,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Recurring circuit formulas and six reference written marks.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Physics::3": {
    "difficulty": "High",
@@ -898,11 +966,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Magnetic force and field geometry require vector reasoning.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Physics::4": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 13,
    "totalRanks": 14,
    "mcq": 1,
@@ -911,11 +980,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Short definitions and magnetic properties; lower reference allocation.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::Physics::5": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 11,
    "totalRanks": 14,
    "mcq": 4,
@@ -924,11 +994,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Faraday and Lenz law, induction formulas and derivations are bounded.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Physics::6": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 7,
    "totalRanks": 14,
    "mcq": 2,
@@ -937,7 +1008,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Phasors, impedance and resonance require careful written working.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Physics::7": {
    "difficulty": "Low",
@@ -950,7 +1022,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "A compact spectrum and displacement-current revision chapter.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Physics::8": {
    "difficulty": "High",
@@ -963,11 +1036,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Seven reference written marks; practise diagrams, lenses and optical instruments.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Physics::9": {
    "difficulty": "High",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 12,
    "totalRanks": 14,
    "mcq": 2,
@@ -976,11 +1050,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Interference, diffraction and derivations require careful diagrams.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Physics::10": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 9,
    "totalRanks": 14,
    "mcq": 5,
@@ -989,7 +1064,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Photoelectric-effect formulas and graphs are compact and scoring.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::Physics::11": {
    "difficulty": "Low",
@@ -1002,7 +1078,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Nine reference marks; Bohr model and spectra offer efficient practice.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Physics::12": {
    "difficulty": "Medium",
@@ -1015,11 +1092,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Binding energy, mass defect and nuclear equations recur in standard forms.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Physics::13": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 8,
    "totalRanks": 14,
    "mcq": 5,
@@ -1028,11 +1106,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Diodes, energy bands and circuits reward concise textbook revision.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::Mathematics::0": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 13,
    "totalRanks": 13,
    "mcq": 3,
@@ -1041,11 +1120,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Functions and equivalence relations are foundational but limited in direct marks.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Mathematics::1": {
-   "difficulty": "Medium",
-   "priority": "Medium",
+   "difficulty": "Low",
+   "priority": "Low",
    "rank": 12,
    "totalRanks": 13,
    "mcq": 4,
@@ -1053,8 +1133,9 @@ window.SQResearchData = {
    "marks": 6,
    "type": "board",
    "confidence": "2025–26 reference blueprint",
-   "why": "Principal ranges and identities are compact; accuracy matters.",
-   "legacy": "Medium"
+   "why": "Principal ranges and identities are compact; accuracy matters. Principal branches and standard identities offer a compact starting practice target.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Mathematics::2": {
    "difficulty": "Low",
@@ -1067,7 +1148,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Matrix operations have repeatable textbook steps and strong scoring value.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::Mathematics::3": {
    "difficulty": "Medium",
@@ -1080,7 +1162,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Determinants and inverses recur in structured calculations.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Mathematics::4": {
    "difficulty": "High",
@@ -1093,7 +1176,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Core differentiation techniques support all calculus units.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Mathematics::5": {
    "difficulty": "High",
@@ -1106,7 +1190,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Monotonicity, extrema and rate questions reward full written methods.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Mathematics::6": {
    "difficulty": "High",
@@ -1119,11 +1204,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Fourteen reference marks; multiple integration techniques make this vital.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Mathematics::7": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Low",
    "rank": 10,
    "totalRanks": 13,
    "mcq": 3,
@@ -1132,11 +1218,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Area problems follow known methods after integration is solid.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Mathematics::8": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 8,
    "totalRanks": 13,
    "mcq": 4,
@@ -1145,11 +1232,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Recognise standard equations and show clear solution steps.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Mathematics::9": {
-   "difficulty": "Medium",
-   "priority": "High",
+   "difficulty": "Low",
+   "priority": "Medium",
    "rank": 6,
    "totalRanks": 13,
    "mcq": 6,
@@ -1157,12 +1245,13 @@ window.SQResearchData = {
    "marks": 8,
    "type": "board",
    "confidence": "2025–26 reference blueprint",
-   "why": "Vector operations offer reliable methods and support 3D.",
-   "legacy": "Medium"
+   "why": "Vector operations offer reliable methods and support 3D. Vector operations, scalar and vector products are more bounded than the longer calculus units.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Mathematics::10": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 7,
    "totalRanks": 13,
    "mcq": 3,
@@ -1171,11 +1260,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Line equations, distances and angles offer predictable written procedures.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "Medium"
   },
   "theory::Mathematics::11": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 11,
    "totalRanks": 13,
    "mcq": 2,
@@ -1184,7 +1274,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Graphical feasible regions provide quick marks with careful labelling.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Mathematics::12": {
    "difficulty": "High",
@@ -1197,7 +1288,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Conditional probability and Bayes require careful case interpretation.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Biology::0": {
    "difficulty": "Medium",
@@ -1210,7 +1302,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Labelled diagrams and fertilisation processes recur in textbook questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Biology::1": {
    "difficulty": "Medium",
@@ -1223,11 +1316,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Seven reference written marks; practise labelled diagrams and stages.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Biology::2": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 8,
    "totalRanks": 13,
    "mcq": 5,
@@ -1236,7 +1330,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Compact factual questions offer efficient marks.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Biology::3": {
    "difficulty": "High",
@@ -1249,7 +1344,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Genetic crosses, linkage and inheritance reasoning require practice.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Biology::4": {
    "difficulty": "High",
@@ -1262,11 +1358,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Molecular processes and regulatory mechanisms require precise sequencing.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Biology::5": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 9,
    "totalRanks": 13,
    "mcq": 5,
@@ -1275,11 +1372,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Evolution concepts and Hardy–Weinberg applications combine recall and reasoning.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Biology::6": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 6,
    "totalRanks": 13,
    "mcq": 2,
@@ -1288,11 +1386,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Immunity, diseases and mechanisms have strong written-answer value.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Biology::7": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 10,
    "totalRanks": 13,
    "mcq": 4,
@@ -1301,7 +1400,8 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Organism uses and processes reward concise recall.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Biology::8": {
    "difficulty": "High",
@@ -1314,11 +1414,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Recombinant DNA, enzymes and PCR require accurate process explanations.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Biology::9": {
-   "difficulty": "Medium",
-   "priority": "High",
+   "difficulty": "Low",
+   "priority": "Medium",
    "rank": 7,
    "totalRanks": 13,
    "mcq": 5,
@@ -1326,12 +1427,13 @@ window.SQResearchData = {
    "marks": 8,
    "type": "board",
    "confidence": "2025–26 reference blueprint",
-   "why": "Applications and ethical concepts reward textbook examples.",
-   "legacy": "Medium"
+   "why": "Applications and ethical concepts reward textbook examples. Prescribed examples and applications are relatively accessible compared with inheritance and molecular mechanisms.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Biology::10": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 13,
    "totalRanks": 13,
    "mcq": 4,
@@ -1340,11 +1442,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Population curves and interactions deserve definitions and graphs.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Biology::11": {
-   "difficulty": "Medium",
-   "priority": "Medium",
+   "difficulty": "Low",
+   "priority": "Low",
    "rank": 12,
    "totalRanks": 13,
    "mcq": 4,
@@ -1352,12 +1455,13 @@ window.SQResearchData = {
    "marks": 6,
    "type": "board",
    "confidence": "2025–26 reference blueprint",
-   "why": "Ecological pyramids, energy flow and productivity are standard concepts.",
-   "legacy": "Medium"
+   "why": "Ecological pyramids, energy flow and productivity are standard concepts. Standard ecosystem definitions, energy-flow diagrams and pyramids offer a manageable initial revision target.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Biology::12": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 11,
    "totalRanks": 13,
    "mcq": 3,
@@ -1366,11 +1470,12 @@ window.SQResearchData = {
    "type": "board",
    "confidence": "2025–26 reference blueprint",
    "why": "Compact conservation concepts and examples offer easy revision.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Computer::0": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 8,
    "totalRanks": 10,
    "mcq": 10,
@@ -1379,7 +1484,8 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "HTML form controls and KompoZer options require factual and syntax recall.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Computer::1": {
    "difficulty": "High",
@@ -1392,11 +1498,12 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "The joint-highest theory allocation; CSS and JavaScript involve rules and code interpretation.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Computer::2": {
-   "difficulty": "Medium",
-   "priority": "Medium",
+   "difficulty": "Low",
+   "priority": "Low",
    "rank": 9,
    "totalRanks": 10,
    "mcq": 10,
@@ -1404,12 +1511,13 @@ window.SQResearchData = {
    "marks": 10,
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
-   "why": "Website structure and editor workflows are repeatable factual questions.",
-   "legacy": "Medium"
+   "why": "Website structure and editor workflows are repeatable factual questions. Editor workflows and website-structure questions are more direct than Java code tracing.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Computer::3": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 7,
    "totalRanks": 10,
    "mcq": 10,
@@ -1418,7 +1526,8 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "Business models and payment concepts offer efficient marks.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Computer::4": {
    "difficulty": "Low",
@@ -1431,11 +1540,12 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "Joint-highest allocation with relatively short concept and application recall.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::Computer::5": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 6,
    "totalRanks": 10,
    "mcq": 10,
@@ -1444,7 +1554,8 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "OOP concepts underpin the Java chapters.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Computer::6": {
    "difficulty": "High",
@@ -1457,7 +1568,8 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "Java syntax, types, operators and control flow require code-tracing practice.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Computer::7": {
    "difficulty": "High",
@@ -1470,11 +1582,12 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "Constructors, classes and methods need precise code interpretation.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Computer::8": {
    "difficulty": "High",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 5,
    "totalRanks": 10,
    "mcq": 10,
@@ -1483,11 +1596,12 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "Arrays and strings combine indexing, operations and syntax.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Computer::12": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 10,
    "totalRanks": 10,
    "mcq": 6,
@@ -1496,11 +1610,12 @@ window.SQResearchData = {
    "type": "computer",
    "confidence": "2025–26 reference blueprint",
    "why": "A shorter tools-and-services chapter; verify the three excluded topics with school.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::English FL::0": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1509,11 +1624,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::English FL::1": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1522,11 +1638,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::2": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1535,11 +1652,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::English FL::3": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1548,11 +1666,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::4": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1561,11 +1680,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::5": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1574,11 +1694,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::6": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1587,11 +1708,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::7": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1600,11 +1722,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prose section carries 22 marks collectively. Prepare events, character motivation, themes and textual answers.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::8": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1613,11 +1736,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Poetry collectively carries 22 marks; practise interpretation, imagery and extracts.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::English FL::9": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1626,11 +1750,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Poetry collectively carries 22 marks; practise interpretation, imagery and extracts.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::10": {
    "difficulty": "Low",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1639,11 +1764,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Poetry collectively carries 22 marks; practise interpretation, imagery and extracts.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Low"
   },
   "theory::English FL::11": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1652,11 +1778,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Poetry collectively carries 22 marks; practise interpretation, imagery and extracts.",
-   "legacy": "Low"
+   "legacy": "Low",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::12": {
-   "difficulty": "Medium",
-   "priority": "High",
+   "difficulty": "Low",
+   "priority": "Medium",
    "rank": 2,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1664,12 +1791,13 @@ window.SQResearchData = {
    "groupLabel": "Poetry",
    "type": "english",
    "confidence": "Official section-level blueprint",
-   "why": "Poetry collectively carries 22 marks; practise interpretation, imagery and extracts.",
-   "legacy": "Low"
+   "why": "Poetry collectively carries 22 marks; practise interpretation, imagery and extracts. The short poem gives a bounded interpretation and literary-device practice target; individual questions can still require nuance.",
+   "legacy": "Low",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::13": {
-   "difficulty": "Medium",
-   "priority": "Medium",
+   "difficulty": "Low",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1677,12 +1805,13 @@ window.SQResearchData = {
    "groupLabel": "Vistas",
    "type": "english",
    "confidence": "Official section-level blueprint",
-   "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found. A manageable initial prose-revision target: plot, characters and themes; no individual chapter mark allocation is implied.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::14": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1691,11 +1820,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::English FL::15": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1704,11 +1834,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::16": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1717,11 +1848,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::17": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1730,11 +1862,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::18": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1743,11 +1876,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::19": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1756,11 +1890,12 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::20": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 3,
    "totalRanks": 3,
    "rankLabel": "Section tier",
@@ -1769,7 +1904,8 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "Prepare themes, characters and textual comprehension. No official individual lesson marks were found.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::21": {
    "difficulty": "Medium",
@@ -1782,7 +1918,8 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "The 43-mark language and writing group includes grammar, composition and data interpretation/paraphrasing; practise actual formats.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::22": {
    "difficulty": "Medium",
@@ -1795,7 +1932,8 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "The 43-mark language and writing group includes grammar, composition and data interpretation/paraphrasing; practise actual formats.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English FL::23": {
    "difficulty": "High",
@@ -1808,7 +1946,8 @@ window.SQResearchData = {
    "type": "english",
    "confidence": "Official section-level blueprint",
    "why": "The 43-mark language and writing group includes grammar, composition and data interpretation/paraphrasing; practise actual formats.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::English SL::0": {
    "difficulty": "Medium",
@@ -1819,7 +1958,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::1": {
    "difficulty": "Medium",
@@ -1830,7 +1970,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::2": {
    "difficulty": "Medium",
@@ -1841,7 +1982,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::3": {
    "difficulty": "Medium",
@@ -1852,7 +1994,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::4": {
    "difficulty": "Medium",
@@ -1863,18 +2006,20 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::5": {
-   "difficulty": "Medium",
+   "difficulty": "Low",
    "priority": "Medium",
    "rank": 2,
    "totalRanks": 2,
    "rankLabel": "Section tier",
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
-   "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified. Provisional starting target for a single-text reading-comprehension exercise rather than the broader writing and grammar work.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::6": {
    "difficulty": "Medium",
@@ -1885,7 +2030,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::7": {
    "difficulty": "Medium",
@@ -1896,29 +2042,32 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::8": {
-   "difficulty": "Medium",
+   "difficulty": "Low",
    "priority": "Medium",
    "rank": 2,
    "totalRanks": 2,
    "rankLabel": "Section tier",
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
-   "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified. Provisional starting target for vocabulary and comprehension practice.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::9": {
-   "difficulty": "Medium",
+   "difficulty": "Low",
    "priority": "Medium",
    "rank": 2,
    "totalRanks": 2,
    "rankLabel": "Section tier",
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
-   "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified. Provisional starting target for reading comprehension and key ideas.",
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::10": {
    "difficulty": "Medium",
@@ -1929,7 +2078,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Prepare textbook vocabulary and comprehension; current annual lesson-specific marks are not verified.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::11": {
    "difficulty": "Medium",
@@ -1940,7 +2090,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Practise writing, summary, grammar and comprehension with the official first-term question bank.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::English SL::12": {
    "difficulty": "High",
@@ -1951,7 +2102,8 @@ window.SQResearchData = {
    "type": "englishSL",
    "confidence": "Provisional · chapter marks unavailable",
    "why": "Practise writing, summary, grammar and comprehension with the official first-term question bank.",
-   "legacy": "High"
+   "legacy": "High",
+   "rewardDifficulty": "High"
   },
   "theory::Sanskrit::0": {
    "difficulty": "Medium",
@@ -1962,7 +2114,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::1": {
    "difficulty": "Medium",
@@ -1973,7 +2126,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Learn the required verse completion, meaning and translation.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::2": {
    "difficulty": "Medium",
@@ -1984,7 +2138,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::3": {
    "difficulty": "Medium",
@@ -1995,7 +2150,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::4": {
    "difficulty": "Medium",
@@ -2006,7 +2162,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::5": {
    "difficulty": "Medium",
@@ -2017,7 +2174,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::6": {
    "difficulty": "Medium",
@@ -2028,18 +2186,20 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::7": {
    "difficulty": "Medium",
-   "priority": "High",
+   "priority": "Medium",
    "rank": 10,
    "totalRanks": 25,
    "marks": 4,
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise meaning expansion, translation and prescribed text.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::8": {
    "difficulty": "Medium",
@@ -2050,7 +2210,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::9": {
    "difficulty": "Medium",
@@ -2061,7 +2222,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::10": {
    "difficulty": "Medium",
@@ -2072,7 +2234,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::11": {
    "difficulty": "Medium",
@@ -2083,7 +2246,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::12": {
    "difficulty": "Medium",
@@ -2094,7 +2258,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::13": {
    "difficulty": "Medium",
@@ -2105,7 +2270,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::14": {
    "difficulty": "Medium",
@@ -2116,7 +2282,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::15": {
    "difficulty": "Medium",
@@ -2127,7 +2294,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::16": {
    "difficulty": "Medium",
@@ -2138,7 +2306,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::17": {
    "difficulty": "Medium",
@@ -2149,7 +2318,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::18": {
    "difficulty": "Medium",
@@ -2160,7 +2330,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::19": {
    "difficulty": "Medium",
@@ -2171,40 +2342,44 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise prescribed text, translation, meanings and written questions.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::20": {
    "difficulty": "Low",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 18,
    "totalRanks": 25,
    "marks": 3,
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise the prescribed language/literature skills using the current textbook.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Low"
   },
   "theory::Sanskrit::21": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 19,
    "totalRanks": 25,
    "marks": 3,
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise the prescribed language/literature skills using the current textbook.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::22": {
    "difficulty": "Medium",
-   "priority": "Medium",
+   "priority": "Low",
    "rank": 20,
    "totalRanks": 25,
    "marks": 3,
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise the prescribed language/literature skills using the current textbook.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::23": {
    "difficulty": "Medium",
@@ -2215,7 +2390,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise literary history and introductions; high allocation in the older blueprint.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   },
   "theory::Sanskrit::24": {
    "difficulty": "Medium",
@@ -2226,7 +2402,8 @@ window.SQResearchData = {
    "type": "sanskrit",
    "confidence": "Provisional · 2023–24 science blueprint",
    "why": "Practise the prescribed language/literature skills using the current textbook.",
-   "legacy": "Medium"
+   "legacy": "Medium",
+   "rewardDifficulty": "Medium"
   }
  }
 };

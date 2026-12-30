@@ -23,7 +23,12 @@
  const get=(mode,c)=>DB?.[mode]?.[key(mode,c)];
  const weight=r=>r?1+(r.totalRanks-r.rank)/Math.max(1,r.totalRanks-1):1.5;
  const tag=(label,kind)=>'<span class="sq-r-tag sq-r-'+escape(kind.toLowerCase())+'">'+escape(label)+'</span>';
- const priorityTag=r=>r?'<span class="sq-r-priority">'+tag(r.priority+' priority',r.priority)+'</span>':'';
+ const difficultyLabel=d=>({Low:'Easy',Medium:'Medium',High:'Hard'}[d]||d);
+ const studyWeight=r=>weight(r)*(r?.difficulty==='Low'?1.12:r?.difficulty==='Medium'?1.04:1);
+ const rewardDifficulty=(mode,c)=>get(mode,c)?.rewardDifficulty||c.difficulty;
+ const studyRank=(rank,cleared)=>cleared?'<span class="sq-study-rank cleared" title="All three chapter objectives completed">✓ Set cleared</span>':'<span class="sq-study-rank" title="Personal study order: '+rank+'">#'+rank+'</span>';
+ const mobileDifficulty=d=>'<span class="sq-mobile-difficulty">'+tag(difficultyLabel(d),d)+'</span>';
+ const examValue=r=>r.priority==='Low'?'Lower exam value':r.priority+' exam value';
  const button=(mode,c)=>get(mode,c)?'<button type="button" class="sq-r-open" data-sq-research="'+escape(key(mode,c))+'">Chapter analysis <span aria-hidden="true">↗</span></button>':'';
  const number=n=>Number(n).toFixed(1).replace(/\.0$/,'');
  const palette=['var(--sq-r-chart1)','var(--sq-r-chart2)','var(--sq-r-rest)'];
@@ -45,9 +50,9 @@
  }
  function sourceLinks(r){
   let keys=r.type==='jee'?['nta','main','advanced','old','check','pdf']:r.type==='english'?['eng','gseb']:r.type==='englishSL'?['sl','gseb']:r.type==='sanskrit'?['sans','gseb']:r.type==='computer'?['comp']:['blueprint','science','gseb','papers'];
-  return '<details class="sq-r-sources"><summary>Sources & methodology</summary><p>'+(r.type==='jee'?'172 JEE Main papers (2016–26) from a published tagged database; 58 recent and 114 earlier. Old IIT-JEE frequency uses 13 papers (2006–12). Selected originals were inspected, not independently solved or classified in full. Some tags overlap. Priority is an editorial rank balancing recurrence, return on effort and prerequisites, with old-IIT transfer as a small consideration.':'Priority is an editorial ranking, informed by available board allocations, standard question patterns and effort. The 2025–26 annual blueprint is a reference, not a guaranteed 2027 chapter allocation; older or incomplete sources are marked.')+'</p><ul>'+keys.map(k=>'<li><a target="_blank" rel="noopener noreferrer" href="'+escape(sources[k][1])+'">'+escape(sources[k][0])+' ↗</a></li>').join('')+'</ul></details>';
+  return '<details class="sq-r-sources"><summary>Sources & methodology</summary><p>'+(r.type==='jee'?'172 JEE Main papers (2016–26) from a published tagged database; 58 recent and 114 earlier. Old IIT-JEE frequency uses 13 papers (2006–12). Selected originals were inspected, not independently solved or classified in full. Some tags overlap. Exam value is a relative editorial tier within each subject, balancing recurrence, return on effort and prerequisites, with old-IIT transfer as a small consideration. Difficulty estimates compare typical study effort within the exam, not official ratings.':'Exam value is a relative editorial tier within the subject, informed by available board allocations, standard question patterns and effort. Difficulty estimates compare typical study effort, not official ratings. The 2025–26 annual blueprint is a reference, not a guaranteed 2027 chapter allocation; older or incomplete sources are marked.')+'</p><ul>'+keys.map(k=>'<li><a target="_blank" rel="noopener noreferrer" href="'+escape(sources[k][1])+'">'+escape(sources[k][0])+' ↗</a></li>').join('')+'</ul></details>';
  }
- function baseRank(r){return r.rankLabel?r.rankLabel+' '+r.rank:'Rank '+r.rank+' of '+r.totalRanks+' in subject'}
+ 
  function metric(r){
   if(r.type==='jee')return r.recent===null?'Frequency uncertain':number(r.recent)+' / 25 recent';
   if(r.type==='english')return r.groupMarks+' section marks';
@@ -61,7 +66,7 @@
   return r.priority==='High'?'Good return on study time':'Balanced effort';
  }
  function rankCard(c,r,small){
-  return '<article class="sq-r-analysis-card"><div class="sq-r-card-head"><div class="sq-r-label">'+escape(c.subject)+'</div><h3>'+escape(c.title||c.name)+'</h3><div class="sq-r-badges">'+tag(r.difficulty+' difficulty',r.difficulty)+tag(r.priority+' priority',r.priority)+'</div><div class="sq-r-rank">'+escape(baseRank(r))+' · '+escape(r.confidence)+'</div><div class="sq-r-rank"><b>Scoring potential:</b> '+escape(scoring(r))+' <span title="Qualitative estimate based on difficulty and research priority, not predicted marks.">(estimated)</span></div></div>'+chart(r)+'<div class="sq-r-reason"><h4>Why this rating?</h4><p>'+escape(r.why)+'</p></div>'+(r.type==='jee'?'<div class="sq-r-iit"><span>Historical IIT-JEE tags · 2006–12</span><strong>'+r.oldIIT+'</strong><p>Historical question count, not a prediction of repeated questions.</p></div>':'')+(!small&&c.topics?'<details class="sq-r-sources"><summary>Chapter syllabus & topics</summary><p>'+escape(c.topics)+'</p></details>':'')+sourceLinks(r)+'</article>';
+  return '<article class="sq-r-analysis-card"><div class="sq-r-card-head"><div class="sq-r-label">'+escape(c.subject)+'</div><h3>'+escape(c.title||c.name)+'</h3><div class="sq-r-badges">'+tag(difficultyLabel(r.difficulty),r.difficulty)+tag(examValue(r),r.priority)+'</div><div class="sq-r-rank">'+escape(r.confidence)+' · Relative to this subject'+'</div><div class="sq-r-rank"><b>Scoring potential:</b> '+escape(scoring(r))+' <span title="Qualitative estimate based on difficulty and research exam value, not predicted marks.">(estimated)</span></div></div>'+chart(r)+'<div class="sq-r-reason"><h4>Why this rating?</h4><p>'+escape(r.why)+'</p></div>'+(r.type==='jee'?'<div class="sq-r-iit"><span>Historical IIT-JEE tags · 2006–12</span><strong>'+r.oldIIT+'</strong><p>Historical question count, not a prediction of repeated questions.</p></div>':'')+(!small&&c.topics?'<details class="sq-r-sources"><summary>Chapter syllabus & topics</summary><p>'+escape(c.topics)+'</p></details>':'')+sourceLinks(r)+'</article>';
  }
  let cfg,dialog,body,returnFocus;
  function ensure(){
@@ -93,13 +98,13 @@
   if(byId.has(first))a.value=first;
   function update(){
    const x=byId.get(a.value),y=byId.get(b.value);
-   if(!x||!y){out.innerHTML='<div class="sq-r-empty">Select two chapters to compare their difficulty, priority and research.</div>';return}
+   if(!x||!y){out.innerHTML='<div class="sq-r-empty">Select two chapters to compare their difficulty, exam value and research.</div>';return}
    if(a.value===b.value){out.innerHTML='<div class="sq-r-empty">Choose a different second chapter.</div>';return}
    const r=get(cfg.mode,x),s=get(cfg.mode,y);
    let answer;
-   if(x.subject===y.subject){answer=r.rank===s.rank?'Both have the same research-priority tier. Choose based on your readiness.':(r.rank<s.rank?(x.title||x.name):(y.title||y.name))+' has the higher default study priority. Your readiness can change the next assigned quest.'}
-   else{answer='Priorities are ranked within each subject. '+(r.priority===s.priority?'Both have the same priority tier.':'Compare priority tiers, not ranks across different subjects.')+' Your preparation status determines which one to tackle first.'}
-   out.innerHTML='<div class="sq-r-verdict"><b>Priority comparison</b><p>'+escape(answer)+'</p><div class="sq-r-mini-grid">'+[r,s].map(t=>'<div><span>'+escape(t.difficulty)+' difficulty</span><strong>'+escape(metric(t))+'</strong></div>').join('')+'</div></div><div class="sq-r-compare-grid">'+rankCard(x,r,true)+rankCard(y,s,true)+'</div>';
+   if(x.subject===y.subject){answer=r.rank===s.rank?'Both have the same research-based exam value ranking. Choose based on your readiness.':(r.rank<s.rank?(x.title||x.name):(y.title||y.name))+' has the higher research-based exam value ranking. Your personal study order also depends on readiness and effort.'}
+   else{answer='Exam value tiers are relative to each subject. '+(r.priority===s.priority?'Both have the same exam-value tier.':'Numerical rankings cannot be compared across different subjects.')+' Your preparation status determines which one to tackle first.'}
+   out.innerHTML='<div class="sq-r-verdict"><b>Exam value comparison</b><p>'+escape(answer)+'</p><div class="sq-r-mini-grid">'+[r,s].map(t=>'<div><span>'+escape(difficultyLabel(t.difficulty))+' difficulty</span><strong>'+escape(metric(t))+'</strong></div>').join('')+'</div></div><div class="sq-r-compare-grid">'+rankCard(x,r,true)+rankCard(y,s,true)+'</div>';
   }
   a.onchange=b.onchange=update;update();
  }
@@ -112,5 +117,5 @@
    document.addEventListener('click',e=>{const el=e.target.closest?.('[data-sq-research]');if(el){e.preventDefault();openChapter(el.dataset.sqResearch)}});
   }
  }
- window.SQResearch={get,key,weight,priorityTag,button,bind};
+ window.SQResearch={get,key,weight,studyWeight,rewardDifficulty,studyRank,mobileDifficulty,difficultyLabel,button,bind};
 })();

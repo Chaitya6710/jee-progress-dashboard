@@ -33,7 +33,7 @@ function questGoalMarkup(c,isDone,renderGoal){
 }
 function tasks(c){
  const variant=(slot,...options)=>questVariant(c,slot,options);
- const n={Low:6,Medium:9,High:12}[c.difficulty]||9,language=c.subject.startsWith("English")||c.subject==="Sanskrit",writing=/grammar|writing|language skills|functions/i.test(c.group||"")||/writing|grammar/i.test(c.name);
+ const n={Low:6,Medium:9,High:12}[window.SQResearch.rewardDifficulty("boards",c)]||9,language=c.subject.startsWith("English")||c.subject==="Sanskrit",writing=/grammar|writing|language skills|functions/i.test(c.group||"")||/writing|grammar/i.test(c.name);
  if(c.mode==="mock")return ["Review the experiment aim, apparatus and procedure.","Rehearse the assigned experiment or program; record observations.","Check precautions, calculations, journal and viva questions."];
  if(c.mode==="practical")return ["Correct your mock practical mistakes.","Rehearse the assigned experiment or program independently.","Final-check your journal, results and viva preparation."];
  if(isQuickQuest(c)){
@@ -137,13 +137,13 @@ addAlternatives("Biology",nt,[
  "Amu0xgVZqSk","eTdddRChf8k","pPUJa885Tqc","x3P5hUbKudw","SRrd2z1mfos","y0sM7NF7-nA","wWFXEWWxaiY","TOGM4upgEEU","VwmRRgHeeds","6fIkO93oq2g","zpleoOVh1sU","dggIrBKRuLQ","1UlDTgzjkBk"
 ]);
 const videoUrl=v=>"https://www.youtube.com/watch?v="+v.id+(v.t?"&t="+v.t+"s":"");
-const videoLinks=(videos,showChannel=true)=>videos.map(v=>`<a class="video-link" href="${esc(videoUrl(v))}" target="_blank" rel="noopener noreferrer"><b>▶ ${esc(v.kind)}</b> <span class="small">${showChannel?"· "+esc(v.channel):""}${v.views?" · ~"+esc(v.views)+" views":""}</span></a>`).join("");
+const videoLinks=(videos,showChannel=true,c=null)=>videos.map(v=>`<div class="sq-lecture-row"><a class="video-link" href="${esc(videoUrl(v))}" target="_blank" rel="noopener noreferrer"><b>▶ ${esc(v.kind)} ↗</b> <span class="small">${showChannel?"· "+esc(v.channel):""}${v.views?" · ~"+esc(v.views)+" views":""}</span></a>${c?(window.SQNotebookNotes?.button("boards",c,[{label:v.channel+" · "+v.kind,url:videoUrl(v)}],{compact:true,sourceLabel:v.channel+" · "+v.kind})||""):""}</div>`).join("");
 function lectureChoices(c){
  const videos=videoCatalog[c.subject]?.[c.name]||[];
- if(!scienceSubjects.has(c.subject))return videoLinks(videos);
+ if(!scienceSubjects.has(c.subject))return videoLinks(videos,true,c);
  return '<div class="lecture-choices">'+[[nt,"Next Toppers"],[pw,"PW · NCERT Wallah"]].map(([channel,label])=>{
   const list=videos.filter(v=>v.channel===channel);
-  return list.length?'<div class="lecture-provider"><b>'+esc(label)+'</b>'+videoLinks(list,false)+'</div>':"";
+  return list.length?'<div class="lecture-provider"><b>'+esc(label)+'</b>'+videoLinks(list,false,c)+'</div>':"";
  }).join("")+'</div>';
 }
 function notebookButton(c){
@@ -152,12 +152,12 @@ function notebookButton(c){
 }
 function recommendedVideos(c){
  const videos=videoCatalog[c.subject]?.[c.name]||[];
- return '<div class="video-recs"><b>Recommended videos</b>'+ (videos.length?lectureChoices(c)+'<div class="small">'+(scienceSubjects.has(c.subject)?"Hindi/Hinglish NCERT-based board lectures. Follow your GSEB textbook and exam pattern.":c.subject==="Computer"?"GSEB English-medium reference.":"Board English reference; follow the prescribed GSEB text and writing formats.")+' · View counts, where shown, checked Dec 2026.</div>':'<div class="small">Feature not available yet</div>')+notebookButton(c)+'</div>';
+ return '<div class="video-recs"><b>Lectures &amp; AI notes</b>'+ (videos.length?lectureChoices(c)+'<div class="small">'+(scienceSubjects.has(c.subject)?"Hindi/Hinglish NCERT-based board lectures. Follow your GSEB textbook and exam pattern.":c.subject==="Computer"?"GSEB English-medium reference.":"Board English reference; follow the prescribed GSEB text and writing formats.")+' · View counts, where shown, checked Dec 2026.</div>':'<div class="small">Feature not available yet</div>')+(videos.length?"":notebookButton(c))+'</div>';
 }
 function videoLibraryRender(){
  $("videoLibrary").innerHTML=subjects().map(subject=>{
   const items=entries("theory",[subject]).filter(c=>videoCatalog[subject]?.[c.name]?.length);
-  return `<details class="video-subject"><summary><b>${esc(name(subject))}</b><span class="count">${items.length} units with video resources</span></summary><div class="video-subject-content">${(fullMarathons[subject]||[]).length?'<div class="video-recs"><b>Full syllabus revision</b>'+videoLinks(fullMarathons[subject])+'</div>':''}${items.map(c=>'<div class="video-library-row"><strong>'+esc(chapterTitle(c))+'</strong>'+lectureChoices(c)+notebookButton(c)+'</div>').join("")||'<p class="note">Feature not available yet</p>'}</div></details>`;
+  return `<details class="video-subject"><summary><b>${esc(name(subject))}</b><span class="count">${items.length} units with video resources</span></summary><div class="video-subject-content">${(fullMarathons[subject]||[]).length?'<div class="video-recs"><b>Full syllabus revision</b>'+videoLinks(fullMarathons[subject])+'</div>':''}${items.map(c=>'<div class="video-library-row"><strong>'+esc(chapterTitle(c))+'</strong>'+lectureChoices(c)+'</div>').join("")||'<p class="note">Feature not available yet</p>'}</div></details>`;
  }).join("");
 }
 
@@ -182,7 +182,7 @@ const all=()=>entries("theory");
 const pct=c=>values[c.status]??0;
 const mean=arr=>arr.length?Math.round(arr.reduce((a,c)=>a+pct(c),0)/arr.length):0;
 // A skipped assessment leaves a common baseline factor, so unassessed chapters are assigned by difficulty and syllabus order.
-const score=c=>(priorities[c.status]??priorities["Not assessed"])*window.SQResearch.weight(window.SQResearch.get("boards",c));
+const score=c=>(priorities[c.status]??priorities["Not assessed"])*window.SQResearch.studyWeight(window.SQResearch.get("boards",c));
 const goalKey=(c,i)=>c.id+"::"+i;
 const done=c=>[0,1,2].filter(i=>state.quests[goalKey(c,i)]===true).length;
 function migrateResearchRewards(){
@@ -194,7 +194,7 @@ function migrateResearchRewards(){
  });
  state.researchRates=rates;state.researchRewardsVersion=1;save();
 }
-const xpPer=c=>{const old=state.researchRates?.[c.id];return [5,10,20].includes(old)?old:({Low:5,Medium:10,High:20}[c.difficulty]??10)};
+const xpPer=c=>{const old=state.researchRates?.[c.id];return [5,10,20].includes(old)?old:({Low:5,Medium:10,High:20}[window.SQResearch.rewardDifficulty("boards",c)]??10)};
 function lockResearchRate(c){if(c&&state.researchRates&&![5,10,20].includes(state.researchRates[c.id])){state.researchRates[c.id]=xpPer(c);save()}}
 
 const missionBonus=c=>xpPer(c)*9;
@@ -256,12 +256,16 @@ function mapRender(){
  $("tabs").innerHTML=ss.map(s=>`<button class="tab ${s===active?"active":""}" data-sub="${esc(s)}">${esc(name(s))}</button>`).join("");
  document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{active=b.dataset.sub;mapRender()});
  renderEnglishTabs("englishMapTabs",active);
- let list=entries(mode,[active]).filter(c=>!active.startsWith("English")||c.group===englishSection(active)),arr=list.filter(c=>chapterTitle(c).toLowerCase().includes($("search").value.toLowerCase())&&($("filter").value==="all"||c.status===$("filter").value));
- const sort=$("sort").value;if(sort==="priority")arr.sort((a,b)=>score(b)-score(a));else if(sort==="name")arr.sort((a,b)=>a.name.localeCompare(b.name));else if(sort==="difficulty")arr.sort((a,b)=>diff[b.difficulty]-diff[a.difficulty]);
+ let list=entries(mode,[active]).filter(c=>!active.startsWith("English")||c.group===englishSection(active));
+ const ordered=[...list].sort((a,b)=>Number(done(a)===3)-Number(done(b)===3)||score(b)-score(a));
+ const ranks=new Map(ordered.filter(c=>done(c)!==3).map((c,i)=>[c.id,i+1]));
+ const sort=$("sort").value;
+ let arr=(sort==="syllabus"?list:ordered).filter(c=>chapterTitle(c).toLowerCase().includes($("search").value.toLowerCase())&&($("filter").value==="all"||c.status===$("filter").value));
+ if(sort==="name")arr.sort((a,b)=>a.name.localeCompare(b.name));else if(sort==="difficulty")arr.sort((a,b)=>diff[a.difficulty]-diff[b.difficulty]);
  $("mapTitle").textContent=mode!=="theory"?(mode==="mock"?"Mock practical checklist":"Board practical checklist"):"Chapter checklist";
  $("chapterCount").textContent=`${list.length} ${mode!=="theory"?"preparation objectives":"syllabus units"} · ${list.filter(c=>pct(c)>=90).length} ready`;
  $("chapterCaveat").innerHTML=mode!=="theory"?(list.length?'<div class="warning">Practical topics are preparation prompts, not a verified exhaustive GSEB practical list. Match them to your prescribed school journal and ask your teacher about missing experiments.</div>':""):(active!=="Computer"&&!active.startsWith("English")&&caveats[active])?`<div class="warning">${esc(caveats[active])}</div>`:"";
- const chapterRow=c=>`<tr><td><div class="chapter">${esc(chapterTitle(c))}</div><div class="small">${esc(c.group)}</div>${window.SQResearch.button("boards",c)} ${window.SQResearch.priorityTag(window.SQResearch.get("boards",c))}<div class="actions"><button style="padding:5px 8px;font-size:12px" data-openquest="${esc(c.id)}">View quest</button></div></td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></td><td><select class="status" aria-label="Readiness for ${esc(c.name)}" data-status="${esc(c.id)}">${statusOptions.map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`;
+ const chapterRow=c=>`<tr><td><div class="chapter sq-ranked-name">${window.SQResearch.studyRank(ranks.get(c.id),done(c)===3)}<span>${esc(chapterTitle(c))}</span></div><div class="small">${esc(c.group)}</div>${window.SQResearch.button("boards",c)} ${window.SQResearch.mobileDifficulty(c.difficulty)}<div class="actions"><button style="padding:5px 8px;font-size:12px" data-openquest="${esc(c.id)}">View quest</button></div></td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${window.SQResearch.difficultyLabel(c.difficulty)}</span></td><td><select class="status" aria-label="Readiness for ${esc(c.name)}" data-status="${esc(c.id)}">${statusOptions.map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`;
  window.SQResearch.bind("boards",()=>all().map(c=>({...c,title:chapterTitle(c),topics:c.detail})));
  $("rows").innerHTML=arr.length?arr.map(chapterRow).join(""):`<tr><td colspan="3" class="note">No matching objectives.</td></tr>`;
  document.querySelectorAll("[data-status]").forEach(sel=>sel.onchange=()=>{window.StudyQuestCosmetics?.manualStatus(sel.dataset.status);state.status[sel.dataset.status]=sel.value;save();render()});
@@ -495,9 +499,9 @@ function questRender(){
  const visible=buckets.reduce((n,g)=>n+Math.min(QUESTS_PER_SUBJECT,g.active.length),0);
  const selected=questRequestedId?list.find(c=>c.id===questRequestedId):null;
  if(!selected)questRequestedId=null;
- $("questBoardTitle").textContent=selected?"Selected quest":"Your priority quests";
+ $("questBoardTitle").textContent=selected?"Selected quest":"Your assigned quests";
  $("questCount").textContent=selected?name(selected.subject):`${visible} shown · ${activeList.length-visible} queued`;
- $("examFocus").innerHTML=selected?"Opened from the Chapter Map. Return to the priority queue whenever you like.":focus;
+ $("examFocus").innerHTML=selected?"Opened from the Chapter Map. Return to the assigned quest queue whenever you like.":focus;
  const fullTheory=all(),fullCleared=fullTheory.filter(c=>done(c)===3).length;
  $("examFocus").innerHTML+='<br><span class="sq-syllabus-tally"><b>'+fullCleared+' / '+fullTheory.length+' full-syllabus theory sets cleared</b> · All sets are required to fill the Pokédex.</span>';
  $("questFilters").hidden=!!selected;
@@ -508,13 +512,13 @@ function questRender(){
    const d=done(c),ts=tasks(c),id="quest-"+c.id.replaceAll("::","-"),quick=isQuickQuest(c);
    const subjectLine=[includeSubject?name(c.subject):"",c.subject.startsWith("English")?englishSectionLabel(c.group):"",c.status].filter(Boolean).join(" · ");
    return `<article id="${esc(id)}" class="quest-card ${d===3?"complete":""}" data-quest-card="${esc(c.id)}">
-     <div class="quest-card-top"><div class="quest-card-title"><h4><svg class="ui-icon chapter-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg>${esc(chapterTitle(c))}${d===3?" · ✓":""}</h4><small>${esc(subjectLine)}</small></div><div><span class="tag ${c.difficulty.toLowerCase()}">${esc(c.difficulty)} difficulty</span> ${window.SQResearch.priorityTag(window.SQResearch.get("boards",c))}</div></div>
+     <div class="quest-card-top"><div class="quest-card-title"><h4><svg class="ui-icon chapter-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg>${esc(chapterTitle(c))}${d===3?" · ✓":""}</h4><small>${esc(subjectLine)}</small></div><div><span class="tag ${c.difficulty.toLowerCase()}">${esc(window.SQResearch.difficultyLabel(c.difficulty))}</span></div></div>
      <div class="quest-card-meta"><span>${quick?"Quick revision · ":""}${d}/3 ${quick?"objectives":"goals"}</span><span class="quest-earned">${missionXP(c)} / ${maxMissionXP(c)} XP</span></div>
      <div class="quest-card-meter" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<d?"filled":""}"></i>`).join("")}</div>
      ${quick&&d<3?`<div class="quest-quick-tag">Solo revision quest · ${d+1}/3</div>`:""}
      <div class="quest-goals">${questGoalMarkup(c,i=>state.quests[goalKey(c,i)]===true,i=>`<label class="quest-check ${state.quests[goalKey(c,i)]?"done":""}"><input type="checkbox" data-goal="${esc(goalKey(c,i))}" ${state.quests[goalKey(c,i)]?"checked":""}><span class="quest-task">${esc(ts[i])}</span><span class="xp-chip">+${xpPer(c)} XP</span></label>`)}</div>
      <div class="quest-card-bottom"><span class="quest-bonus">${d===3?"Set bonus earned":"Full set bonus"} +${missionBonus(c)} XP</span><span>${maxMissionXP(c)} XP total</span></div>
-     <details class="quest-card-resources" data-quest-detail="${esc(c.id)}" ${expanded.has(c.id)?"open":""}><summary>Chapter topics &amp; recommended videos</summary><div class="detail-text">${esc(c.detail)}</div>${recommendedVideos(c)}</details>
+     <details class="quest-card-resources" data-quest-detail="${esc(c.id)}" ${expanded.has(c.id)?"open":""}><summary>Chapter topics, lectures &amp; AI notes</summary><div class="detail-text">${esc(c.detail)}</div>${recommendedVideos(c)}</details>
    </article>`;
  }
  if(selected){
@@ -744,6 +748,11 @@ const lbSQLTemplate="-- GSEB Boards Quest - private leaderboard. Run only in you
 const lbProfileSQL="-- Study Quest v8.2: optional trainer profiles for existing private groups.\n-- Run once in the SAME Supabase project as the existing leaderboard.\n-- Additive migration: no scores, rooms, member identities, or old RPCs are changed.\nbegin;\ncreate table if not exists public.gseb_quest_profiles_v1 (\n  room_code text not null,\n  member_hash text not null,\n  profile jsonb not null,\n  primary key(room_code, member_hash),\n  foreign key(room_code, member_hash)\n    references public.gseb_quest_members_v1(room_code, member_hash) on delete cascade\n);\nalter table public.gseb_quest_profiles_v1 enable row level security;\nrevoke all on table public.gseb_quest_profiles_v1 from public, anon, authenticated;\n\ncreate or replace function public.gseb_quest_list_profiles_v1(\n  p_room text, p_token text, p_profile jsonb\n)\nreturns table(\n  nickname text, xp integer, max_xp integer, progress integer, pokemon integer,\n  updated_at timestamptz, is_me boolean, trainer_profile jsonb\n)\nlanguage plpgsql security definer set search_path = '' as $$\ndeclare\n  caller_id text;\n  companion integer;\n  companion_name text;\n  safe_profile jsonb;\nbegin\n  if p_room is null or p_room !~ '^[a-f0-9]{48}$'\n      or p_token is null or p_token !~ '^[a-f0-9]{64}$' then\n    raise exception 'Invalid player identity.';\n  end if;\n  caller_id := pg_catalog.encode(pg_catalog.sha256(pg_catalog.convert_to(p_token,'UTF8')),'hex');\n  -- Lock only the caller's own existing membership, so a concurrent leave is safe.\n  perform 1 from public.gseb_quest_members_v1 m\n    where m.room_code=p_room and m.member_hash=caller_id for key share;\n  if not found then\n    raise exception 'Join the group before viewing rankings.';\n  end if;\n\n  if p_profile is null or p_profile = 'null'::jsonb then\n    delete from public.gseb_quest_profiles_v1 p\n      where p.room_code=p_room and p.member_hash=caller_id;\n  else\n    if pg_catalog.jsonb_typeof(p_profile) <> 'object'\n        or pg_catalog.octet_length(p_profile::text)>2048 then\n      raise exception 'Invalid trainer profile.';\n    end if;\n    if coalesce(p_profile->>'title','') not in ('default','seeker','scholar','champion','legend')\n        or coalesce(p_profile->>'frame','') not in ('default','silver','jade','gold','astral')\n        or coalesce(p_profile->>'accent','') not in ('default','amethyst','ocean','rose','sunrise')\n        or coalesce(p_profile->>'habitat','') not in ('default','grove','cosmos')\n        or coalesce(p_profile->>'orb_finish','') not in ('default','ivory','nocturne','aurora')\n        or coalesce(p_profile->>'stage','') !~ '^[0-5]$'\n        or coalesce(p_profile->>'orb_tier','') !~ '^[0-3]$'\n        or coalesce(p_profile->>'companion_id','') !~ '^(0|[1-9][0-9]{0,2})$'\n        or coalesce(p_profile->>'companion_shiny','') not in ('true','false')\n        or coalesce(pg_catalog.jsonb_typeof(p_profile->'companion_nickname'),'') <> 'string' then\n      raise exception 'Invalid trainer profile values.';\n    end if;\n    companion := (p_profile->>'companion_id')::integer;\n    companion_name := pg_catalog.btrim(p_profile->>'companion_nickname');\n    if companion > 151 or pg_catalog.char_length(companion_name)>24\n        or companion_name ~ '[[:cntrl:]]' then\n      raise exception 'Invalid companion.';\n    end if;\n    if companion>0 and not exists (\n      select 1 from public.gseb_quest_members_v1 m\n      where m.room_code=p_room and m.member_hash=caller_id and m.pokemon>0\n    ) then\n      raise exception 'Catch a companion before sharing it.';\n    end if;\n    -- Rebuild only the permitted public fields; never store arbitrary client data.\n    safe_profile := pg_catalog.jsonb_build_object(\n      'title',p_profile->>'title','frame',p_profile->>'frame',\n      'accent',p_profile->>'accent','habitat',p_profile->>'habitat',\n      'stage',(p_profile->>'stage')::integer,\n      'orb_tier',(p_profile->>'orb_tier')::integer,'orb_finish',p_profile->>'orb_finish',\n      'companion_id',companion,\n      'companion_shiny',companion>0 and (p_profile->>'companion_shiny')::boolean,\n      'companion_nickname',case when companion>0 then companion_name else '' end\n    );\n    insert into public.gseb_quest_profiles_v1(room_code,member_hash,profile)\n      values(p_room,caller_id,safe_profile)\n      on conflict(room_code,member_hash) do update set profile=excluded.profile\n      where gseb_quest_profiles_v1.profile is distinct from excluded.profile;\n  end if;\n\n  return query\n    select m.nickname,m.xp,m.max_xp,m.progress,m.pokemon,m.updated_at,\n      m.member_hash=caller_id,p.profile\n    from public.gseb_quest_members_v1 m\n    left join public.gseb_quest_profiles_v1 p\n      on p.room_code=m.room_code and p.member_hash=m.member_hash\n    where m.room_code=p_room;\nend $$;\n\nrevoke all on function public.gseb_quest_list_profiles_v1(text,text,jsonb) from public, anon, authenticated;\ngrant execute on function public.gseb_quest_list_profiles_v1(text,text,jsonb) to anon, authenticated;\ncommit;\n";
 const lbStorageKey="gsebBoardsLeaderboard2027_v1";
 const lbDraftKey="gsebBoardsLeaderboardRoomDraft_v1";
+const lbGroupsKey="gsebBoardsLeaderboardGroups_v1";
+let lbGroups=[],lbAdding=false;
+const lbGroupKey=c=>c.url+"|"+c.room;
+const lbGroupSignatures=new Map(),lbGroupFailures=new Set();
+const lbLabel=c=>c.label||"Friends group";
 let lbProfileSupport="unknown",lbProfileConfirmed=null;
 let lbConfig=null,lbRows=[],lbRankBy="score",lbBusy=false,lbPending=false,lbLastPublished="",lbLastFetch=null,lbTimer=null;
 const randomHex=bytes=>Array.from(crypto.getRandomValues(new Uint8Array(bytes)),b=>b.toString(16).padStart(2,"0")).join("");
@@ -757,10 +766,35 @@ function lbCleanConfig(c){
  const room=c.room.trim();if(!/^[a-f0-9]{48}$/.test(room))throw Error("Invalid room code.");
  return {url:url.origin,key,room};
 }
-function lbLoad(){
- try{const c=JSON.parse(localStorage.getItem(lbStorageKey)||"null");if(c){const clean=lbCleanConfig(c);if(!/^[a-f0-9]{64}$/.test(c.token)||typeof c.nickname!=="string"||!c.nickname.trim()||c.nickname.length>28)throw Error("Invalid local identity");lbConfig={...clean,token:c.token,nickname:c.nickname,shareProfile:c.shareProfile===true}}}catch(e){}
+function lbSavedConfig(c){
+ const clean=lbCleanConfig(c);
+ if(!/^[a-f0-9]{64}$/.test(c.token)||typeof c.nickname!=="string"||!c.nickname.trim()||c.nickname.length>28)throw Error("Invalid local identity");
+ return {...clean,token:c.token,nickname:c.nickname,shareProfile:c.shareProfile===true,label:typeof c.label==="string"?c.label.trim().slice(0,40):"Friends group"};
 }
-function lbStore(){try{if(lbConfig)localStorage.setItem(lbStorageKey,JSON.stringify(lbConfig));else localStorage.removeItem(lbStorageKey);return true}catch(e){return false}}
+function lbLoad(){
+ try{
+  const saved=localStorage.getItem(lbGroupsKey);
+  if(saved!==null){
+   const pack=JSON.parse(saved);
+   for(const raw of pack.groups||[]){try{const c=lbSavedConfig(raw);if(!lbGroups.some(g=>lbGroupKey(g)===lbGroupKey(c)))lbGroups.push(c)}catch(e){}}
+   lbConfig=lbGroups.find(g=>lbGroupKey(g)===pack.active)||lbGroups[0]||null;
+   if(lbGroups.length||!pack.groups?.length)return;
+  }
+ }catch(e){}
+ // Preserve the original identity, nickname and profile sharing preference during migration.
+ try{const c=JSON.parse(localStorage.getItem(lbStorageKey)||"null");if(c){lbConfig=lbSavedConfig(c);lbGroups=[lbConfig];lbStore()}}catch(e){}
+}
+function lbStore(){
+ try{
+  localStorage.setItem(lbGroupsKey,JSON.stringify({groups:lbGroups,active:lbConfig?lbGroupKey(lbConfig):null}));
+  // Retain the legacy active-group entry for older clients.
+  if(lbConfig)localStorage.setItem(lbStorageKey,JSON.stringify(lbConfig));else localStorage.removeItem(lbStorageKey);
+  return true;
+ }catch(e){return false}
+}
+function lbActivate(conf){
+ lbConfig=conf;lbAdding=false;lbRows=[];lbLastFetch=null;lbLastPublished="";lbProfileSupport="unknown";lbProfileConfirmed=null;
+}
 function lbStats(){
  const a=all(),xp=a.reduce((n,c)=>n+missionXP(c),0),max_xp=a.reduce((n,c)=>n+maxMissionXP(c),0);
  return {xp:challengeXP(state,xp,max_xp).eligible,max_xp,progress:mean(a),pokemon:ownedSpecies(state.catches).size};
@@ -795,9 +829,14 @@ function leaderboardRender(){
  $("lbMyXP").textContent=s.xp.toLocaleString("en-IN");$("lbMyXPMax").textContent="of "+s.max_xp.toLocaleString("en-IN")+" available XP";
  $("lbMyProgress").textContent=s.progress+"%";$("lbMyProgressBar").style.width=s.progress+"%";
  $("lbMyPokemon").textContent=s.pokemon;$("lbMyScore").textContent=lbScore(s).toFixed(1);
- $("lbSetup").hidden=!!lbConfig;$("lbConnected").hidden=!lbConfig;
- $("lbConnection").textContent=lbConfig?(lbBusy?"Syncing…":lbLastFetch?"Connected":"Ready to sync"):"Not connected";
- if(!lbConfig)return;
+ $("lbSetup").hidden=!!lbConfig&&!lbAdding;$("lbConnected").hidden=!lbConfig||lbAdding;
+ $("lbGroupSwitch").hidden=!lbGroups.length;
+ $("lbGroupSelect").innerHTML=lbGroups.map((g,i)=>'<option value="'+i+'" '+(g===lbConfig?'selected':'')+'>'+esc(lbLabel(g))+'</option>').join("");
+ $("lbGroupSelect").disabled=lbBusy;$("lbAddGroup").disabled=lbBusy;$("lbRenameGroup").disabled=lbBusy||!lbConfig;$("lbCancelAdd").disabled=lbBusy;
+ $("lbAddGroup").hidden=lbAdding;$("lbRenameGroup").hidden=lbAdding;$("lbCancelAdd").hidden=!lbAdding;
+ $("lbGroupsSync").textContent=lbGroups.length>1?(lbGroupFailures.size?lbGroupFailures.size+" group(s) need a sync retry.":"Your study stats sync to all joined groups; each group has its own profile-sharing choice."):"";
+ $("lbConnection").textContent=lbConfig?(lbBusy?"Syncing…":lbAdding?"Add a group":lbLastFetch?"Connected":"Ready to sync"):"Not connected";
+ if(!lbConfig||lbAdding)return;
  $("lbProfileShare").checked=lbConfig.shareProfile===true;
  $("lbProfileShare").disabled=lbBusy;
  $("lbProfileSyncState").textContent=lbProfileSupport==="missing"?"Scores work normally. Ask the group owner to run the profile upgrade below.":lbBusy?"Syncing trainer profiles…":lbProfileSupport==="ready"?(lbProfileConfirmed!==lbConfig.shareProfile?"Sharing change not confirmed. Sync now to retry.":lbConfig.shareProfile?"Your equipped profile is shared in this group.":"Your cosmetics are private."): "Trainer profiles will be checked on your next sync.";
@@ -838,18 +877,33 @@ async function lbFetchRows(c,force){
 }
 function lbPublish(c,s){return lbRPC(c,"gseb_quest_publish_v1",{...lbIdentity(c),p_nickname:c.nickname,p_xp:s.xp,p_max_xp:s.max_xp,p_progress:s.progress,p_pokemon:s.pokemon})}
 function lbSafeRows(data){if(!Array.isArray(data))throw Error("Unexpected leaderboard response. Try running the setup SQL again.");return data.slice(0,50).filter(r=>r&&typeof r.nickname==="string"&&r.nickname.length<=28&&Number.isInteger(r.xp)&&Number.isInteger(r.max_xp)&&r.max_xp>0&&r.xp>=0&&r.xp<=r.max_xp&&Number.isInteger(r.progress)&&r.progress>=0&&r.progress<=100&&Number.isInteger(r.pokemon)&&r.pokemon>=0&&r.pokemon<=1000&&Number.isFinite(Date.parse(r.updated_at)))}
+async function lbSyncOther(c,s,force){
+ const k=lbGroupKey(c),signature=lbSignature(s,c);
+ if(!force&&lbGroupSignatures.get(k)===signature)return;
+ try{
+  await lbPublish(c,s);
+  try{await lbRPC(c,"gseb_quest_list_profiles_v1",{...lbIdentity(c),p_profile:lbProfilePayload(c)})}catch(e){if(e.code!=="PGRST202"&&e.code!=="42883"&&e.status!==404)throw e}
+  lbGroupSignatures.set(k,signature);lbGroupFailures.delete(k);
+ }catch(e){lbGroupFailures.add(k)}
+}
 async function leaderboardSync(force=false){
  if(!lbConfig||!state.profile||assessmentBlocked())return;
  if(lbBusy){lbPending=true;return}
  const conf=lbConfig,s=lbStats(),signature=lbSignature(s,conf),changed=signature!==lbLastPublished;
- if(!force&&!changed)return;
+ const others=lbGroups.filter(g=>g!==conf&&(force||lbGroupSignatures.get(lbGroupKey(g))!==lbSignature(s,g)));
+ if(!force&&!changed&&!others.length)return;
  lbBusyUI(true);
- lbStatus("Syncing group scores…");
- try{
-  if(force||changed)await lbPublish(conf,s);
-  lbRows=await lbFetchRows(conf,force);lbLastFetch=new Date();lbLastPublished=signature;
-  lbStatus(lbProfileSupport==="ready"?"Live group · scores and opted-in trainer profiles are up to date.":"Live group · your updated stats are shared with invited friends.");
- }catch(e){lbStatus("Sync failed: "+e.message+(lbLastFetch?" Showing the last successful rankings.":"")+" Your profile sharing change may not have reached the group yet. Please retry.",true)}
+ if(!lbAdding)lbStatus("Syncing group scores…");
+ const current=(async()=>{
+  if(!force&&!changed)return;
+  try{
+   await lbPublish(conf,s);
+   lbRows=await lbFetchRows(conf,force);lbLastFetch=new Date();lbLastPublished=signature;
+   lbGroupSignatures.set(lbGroupKey(conf),signature);lbGroupFailures.delete(lbGroupKey(conf));
+   if(!lbAdding)lbStatus(lbProfileSupport==="ready"?"Live group · scores and opted-in trainer profiles are up to date.":"Live group · your updated stats are shared with invited friends.");
+  }catch(e){lbGroupFailures.add(lbGroupKey(conf));if(!lbAdding)lbStatus("Sync failed: "+e.message+(lbLastFetch?" Showing the last successful rankings.":"")+" Your profile sharing change may not have reached the group yet. Please retry.",true)}
+ })();
+ try{await Promise.all([current,...others.map(c=>lbSyncOther(c,s,force))])}
  finally{lbBusyUI(false);if(lbPending){lbPending=false;leaderboardSchedule()}}
 }
 function leaderboardSchedule(){
@@ -867,27 +921,46 @@ function lbSetSQL(){
  }
  $("lbSQL").value=lbSQLTemplate.replace("__ROOM__",lbOwnerRoom)+"\n"+lbProfileSQL;
 }
-async function lbJoin(clean,nickname){
- if(lbBusy||lbConfig)return;
+async function lbJoin(clean,nickname,label){
+ if(lbBusy)return;
+ const valid=lbCleanConfig(clean),existing=lbGroups.find(g=>lbGroupKey(g)===lbGroupKey(valid));
+ if(existing){lbActivate(existing);lbStore();leaderboardRender();leaderboardSync(true);return}
+ if(lbGroups.length>=10)throw Error("You can save up to 10 private groups on this device.");
  nickname=nickname.trim();if(!nickname||nickname.length>28)throw Error("Choose a nickname of 1–28 characters.");
- const conf={...lbCleanConfig(clean),nickname,token:randomHex(32),shareProfile:false};
- lbProfileSupport="unknown";lbProfileConfirmed=null;
+ const conf={...valid,nickname,token:randomHex(32),shareProfile:false,label:label.trim().slice(0,40)||("Friends group "+(lbGroups.length+1))};
  const s=lbStats();lbBusyUI(true);lbStatus("Connecting your leaderboard…");
  try{
   // Registration and first publish are a single scoped database call.
   await lbPublish(conf,s);
-  lbConfig=conf;const persisted=lbStore();lbLastPublished="";lbRows=[];lbLastFetch=null;
+  lbGroups.push(conf);lbActivate(conf);const persisted=lbStore();
+  if(conf.room===lbOwnerRoom){lbOwnerRoom="";try{localStorage.removeItem(lbDraftKey)}catch(e){}$("lbOwnerDetails").open=false}
+  $("lbJoinGroupName").value="";$("lbInviteInput").value="";$("lbOwnerGroupName").value="";
   leaderboardRender();
-  try{lbRows=await lbFetchRows(conf,true);lbLastFetch=new Date();lbLastPublished=lbSignature(s,conf)}catch(e){lbStatus("Joined successfully, but rankings could not be loaded yet. Tap Sync now.",true);return}
+  try{lbRows=await lbFetchRows(conf,true);lbLastFetch=new Date();lbLastPublished=lbSignature(s,conf);lbGroupSignatures.set(lbGroupKey(conf),lbLastPublished)}catch(e){lbStatus("Joined successfully, but rankings could not be loaded yet. Tap Sync now.",true);return}
   lbStatus(persisted?"Connected! Your score is shared. Copy the invite for your friends.":"Connected for this session only: browser storage is unavailable. Leaving or closing the file can lose your group identity.",!persisted);
  }finally{lbBusyUI(false)}
 }
-$("lbJoinForm").onsubmit=async e=>{e.preventDefault();try{await lbJoin(lbDecodeInvite($("lbInviteInput").value),$("lbJoinName").value)}catch(err){lbStatus("Could not join: "+err.message,true)}};
-$("lbOwnerForm").onsubmit=async e=>{e.preventDefault();try{lbSetSQL();await lbJoin({url:$("lbProjectURL").value,key:$("lbPublicKey").value,room:lbOwnerRoom},$("lbOwnerName").value)}catch(err){lbStatus("Could not connect: "+err.message,true)}};
+$("lbJoinForm").onsubmit=async e=>{e.preventDefault();try{await lbJoin(lbDecodeInvite($("lbInviteInput").value),$("lbJoinName").value,$("lbJoinGroupName").value)}catch(err){lbStatus("Could not join: "+err.message,true)}};
+$("lbOwnerForm").onsubmit=async e=>{e.preventDefault();try{lbSetSQL();await lbJoin({url:$("lbProjectURL").value,key:$("lbPublicKey").value,room:lbOwnerRoom},$("lbOwnerName").value,$("lbOwnerGroupName").value)}catch(err){lbStatus("Could not connect: "+err.message,true)}};
 $("lbOwnerDetails").ontoggle=()=>{if($("lbOwnerDetails").open)try{lbSetSQL()}catch(e){lbStatus("This browser could not generate a secure room code.",true)}};
 $("lbCopySQL").onclick=async()=>{try{lbSetSQL();const ok=await lbCopy($("lbSQL").value,$("lbSQL"));lbStatus(ok?"Setup SQL copied. Run it in your Supabase SQL Editor.":"Copy the selected SQL, then run it in your Supabase SQL Editor.")}catch(e){lbStatus("Could not generate setup SQL: "+e.message,true)}};
 $("lbInvite").onclick=async()=>{if(lbConfig){const ok=await lbCopy(lbMakeInvite(lbConfig));lbStatus(ok?"Invite copied. Send it privately to friends using this dashboard.":"Copy the friend invite manually.")}};
 $("lbRefresh").onclick=()=>leaderboardSync(true);
+$("lbGroupSelect").onchange=()=>{
+ if(lbBusy)return;const next=lbGroups[Number($("lbGroupSelect").value)];if(!next)return;
+ lbActivate(next);lbStore();leaderboardRender();leaderboardSync(true);
+};
+$("lbAddGroup").onclick=()=>{
+ if(lbBusy)return;lbAdding=true;
+ if(lbConfig){$("lbProjectURL").value=lbConfig.url;$("lbPublicKey").value=lbConfig.key;$("lbOwnerName").value=lbConfig.nickname;$("lbJoinName").value=lbConfig.nickname}
+ lbStatus("Join with a new invite or create a separate private room in the same Supabase project.");
+ leaderboardRender();
+};
+$("lbCancelAdd").onclick=()=>{if(lbBusy)return;lbAdding=false;leaderboardRender();leaderboardSync(true)};
+$("lbRenameGroup").onclick=()=>{
+ if(lbBusy||!lbConfig)return;const label=prompt("Group name on this device:",lbLabel(lbConfig));
+ if(label===null||!label.trim())return;lbConfig.label=label.trim().slice(0,40);lbStore();leaderboardRender();
+};
 $("lbProfileSQL").value=lbProfileSQL;
 $("lbCopyProfileSQL").onclick=async()=>{const ok=await lbCopy(lbProfileSQL,$("lbProfileSQL"));lbStatus(ok?"Profile upgrade SQL copied. Run it in the existing Supabase project.":"Copy the selected upgrade SQL and run it in the existing project.")};
 $("lbProfileShare").onchange=()=>{
@@ -896,7 +969,7 @@ $("lbProfileShare").onchange=()=>{
  if(!lbStore())lbStatus("Profile choice could not be saved locally; it applies to this session.",true);
  leaderboardSync(true);
 };
-$("lbLeave").onclick=async()=>{if(!lbConfig||lbBusy||!confirm("Leave this friends group and remove your leaderboard entry? Your local study progress stays."))return;lbBusyUI(true);try{await lbRPC(lbConfig,"gseb_quest_leave_v1",lbIdentity(lbConfig));lbConfig=null;lbProfileSupport="unknown";lbProfileConfirmed=null;lbStore();lbRows=[];lbLastFetch=null;lbLastPublished="";lbStatus("You left the group. Your study progress is unchanged.")}catch(e){lbStatus("Could not leave: "+e.message+". Your group identity is kept so you can retry.",true)}finally{lbBusyUI(false)}};
+$("lbLeave").onclick=async()=>{if(!lbConfig||lbBusy||!confirm("Leave this friends group and remove your leaderboard entry? Your local study progress stays."))return;lbBusyUI(true);try{await lbRPC(lbConfig,"gseb_quest_leave_v1",lbIdentity(lbConfig));const leaving=lbGroupKey(lbConfig);lbGroups=lbGroups.filter(g=>lbGroupKey(g)!==leaving);lbGroupSignatures.delete(leaving);lbGroupFailures.delete(leaving);lbActivate(lbGroups[0]||null);lbStore();lbStatus("You left only that group. Your other groups and study progress are unchanged.");if(lbConfig)lbPending=true}catch(e){lbStatus("Could not leave: "+e.message+". Your group identity is kept so you can retry.",true)}finally{lbBusyUI(false)}};
 document.querySelectorAll("[data-lb-sort]").forEach(b=>b.onclick=()=>{lbRankBy=b.dataset.lbSort;leaderboardRender()});
 lbLoad();
 setInterval(()=>{if(lbConfig&&state.profile&&!document.hidden&&$("page-leaderboard").classList.contains("active"))leaderboardSync(true)},30000);

@@ -55,10 +55,10 @@
   lines.push('','Use source citations for claims and keep notes concise enough to revise. Clearly label generated practice questions. If the transcript does not cover an item, diagram, derivation or syllabus section, flag it as missing or uncertain instead of guessing. Do not invent citations, timestamps, exact PYQs or exam weightage. Finish with what I should verify in the official syllabus/textbook if the source is incomplete.');
   return lines.join('\n');
  }
- function button(mode,c,videos=[]){
+ function button(mode,c,videos=[],options={}){
   const direct=videos.map(v=>({label:String(v.label||'Lecture'),url:videoLink(v.url)})).filter(v=>v.url);
-  const payload={mode,chapter:{subject:c.subject,name:c.name,group:c.group||'',topics:c.topics||c.detail||''},videos:direct};
-  return '<button type="button" class="sq-note-trigger" data-sq-notes="'+safe(JSON.stringify(payload))+'">'+icon+'<span>NotebookLM notes</span><span aria-hidden="true" class="sq-note-arrow">↗</span></button>';
+  const payload={mode,chapter:{subject:c.subject,name:c.name,group:c.group||'',topics:c.topics||c.detail||''},videos:direct,sourceLabel:options.sourceLabel||""};
+  return '<button type="button" class="sq-note-trigger'+(options.compact?' sq-note-compact':'')+'" title="NotebookLM study prompt and lecture" data-sq-notes="'+safe(JSON.stringify(payload))+'">'+icon+'<span>'+ (options.compact?'AI notes':'NotebookLM notes') +'</span><span aria-hidden="true" class="sq-note-arrow">↗</span></button>';
  }
  let dialog=null,returnFocus=null;
  function ensureDialog(){
@@ -84,17 +84,17 @@
   return fallbackCopy(value);
  }
  function show(payload,trigger){
-  const {mode,chapter,videos}=payload;
+  const {mode,chapter,videos,sourceLabel}=payload;
   if(!chapter?.name||!['jee','boards'].includes(mode))return;
   const d=ensureDialog();returnFocus=trigger;
   const unique=videos.filter((v,i)=>videos.findIndex(x=>x.url===v.url)===i);
   d.innerHTML='<div class="sq-note-head"><div><div class="sq-note-kicker">'+icon+' AI revision notes</div><h2 id="sq-note-title">'+safe(chapter.name)+'</h2><p>'+safe(mode==='jee'?'JEE Main · '+chapter.subject:'GSEB Boards · '+chapter.subject)+'</p></div><button class="sq-note-close" type="button" aria-label="Close notes">×</button></div>'+
    '<div class="sq-note-content">'+
-   (unique.length?'<label class="sq-note-label" for="sq-note-video">Lecture</label><select id="sq-note-video">'+unique.map(v=>'<option value="'+safe(v.url)+'">'+safe(v.label)+'</option>').join('')+'<option value="custom">Use another YouTube lecture</option></select>':'<p class="sq-note-hint">Choose a video from YouTube first, then paste its link below.</p>')+
+   (unique.length?'<label class="sq-note-label" for="sq-note-video">Lecture</label><select id="sq-note-video">'+unique.map(v=>'<option value="'+safe(v.url)+'">'+safe(v.label)+'</option>').join('')+'<option value="custom">Use another YouTube lecture</option></select>':'<p class="sq-note-hint">Choose a video from YouTube'+(sourceLabel?' ('+safe(sourceLabel)+')':'')+', then paste its link below.</p>')+
    '<div class="sq-note-custom" '+(unique.length?'hidden':'')+'><label class="sq-note-label" for="sq-note-custom-url">YouTube video URL</label><input type="url" id="sq-note-custom-url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false"></div>'+
-   '<button type="button" class="sq-note-primary">Copy lecture &amp; open NotebookLM ↗</button>'+
+   '<button type="button" class="sq-note-primary">1. Copy lecture &amp; open NotebookLM ↗</button>'+
    '<p class="sq-note-hint">Paste the copied link into Add sources. Then return here and copy the study prompt into the notebook chat.</p>'+
-   '<div class="sq-note-actions"><button type="button" class="sq-note-copy-prompt">Copy study prompt</button><a href="'+notebookUrl+'" target="_blank" rel="noopener noreferrer">Open NotebookLM ↗</a></div>'+
+   '<div class="sq-note-actions"><button type="button" class="sq-note-copy-prompt">2. Copy study prompt</button><a href="'+notebookUrl+'" target="_blank" rel="noopener noreferrer">Open NotebookLM ↗</a></div>'+
    '<details class="sq-note-preview"><summary>View study prompt</summary><textarea class="sq-note-prompt" readonly aria-label="Chapter-specific study prompt"></textarea></details>'+
    '<p class="sq-note-status" role="status" aria-live="polite" hidden></p><textarea class="sq-note-fallback" aria-label="Text to copy manually" readonly hidden></textarea>'+
    '<p class="sq-note-caption">Public captioned videos are supported. Check AI notes and equations against your textbook or lecture.</p></div>';

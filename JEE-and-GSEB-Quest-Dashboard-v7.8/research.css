@@ -33,3 +33,14 @@ body[data-sq-mode="boards"] .sq-r-high{background:#f5e3e2;color:#8e4350}body[dat
 .sq-r-verdict,.sq-r-empty{background:var(--sq-r-inner);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:15px}
 .sq-r-empty p{margin:5px 0 0;color:var(--muted);font-size:13px}.sq-r-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}.sq-r-mini-grid div{display:flex;flex-direction:column;color:var(--muted);font-size:12px}.sq-r-mini-grid strong{color:var(--text);font-size:14px}
 @media(max-width:720px){.sq-r-dialog{width:calc(100% - 16px);max-height:calc(100% - 18px)}.sq-r-dialog>header{padding:14px 16px}.sq-r-body{padding:14px;max-height:calc(100dvh - 91px)}.sq-r-analysis-card{padding:14px}.sq-r-compare-grid{grid-template-columns:1fr}.sq-r-charts.two{grid-template-columns:1fr}.sq-r-selects{grid-template-columns:1fr;gap:9px}.sq-r-priority{margin-left:0}.sq-r-open{font-size:12px!important}#sq-r-compare{margin-left:0}}
+
+/* A single personalised study rank; exam value lives in the analysis dialog. */
+.sq-ranked-name{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.sq-study-rank{display:inline-flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--accent);border-radius:7px;font-size:12px;line-height:1.2;min-width:27px;padding:3px 6px;font-weight:750;font-variant-numeric:tabular-nums}
+.sq-study-rank.cleared{color:var(--muted);font-weight:600}
+.sq-study-explain{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 13px}
+.sq-mobile-difficulty{display:none}
+@media(max-width:520px){.sq-mobile-difficulty{display:inline-flex;margin-left:6px}}
+/* Inline links are discernible even before hover. */
+main a[href]:not(.tab):not(.nav-btn){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a[href]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

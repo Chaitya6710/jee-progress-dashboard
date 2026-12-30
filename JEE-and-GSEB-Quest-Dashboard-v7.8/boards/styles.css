@@ -469,3 +469,10 @@ select.status:not([multiple]):not([size]){padding-left:10px;padding-right:32px}
 .lecture-provider>b{display:block;font-size:13px;margin-bottom:5px}
 .lecture-provider .video-link{overflow-wrap:anywhere}
 @media(max-width:520px){.lecture-choices{grid-template-columns:1fr}}
+
+.lb-group-switch{margin:14px 0 18px;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:13px 15px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.lb-group-switch[hidden],.lb-group-switch [hidden]{display:none!important}
+.lb-group-switch>label{font-size:12px;color:var(--muted);font-weight:700;flex:1 1 180px;max-width:290px}
+.lb-group-switch select{display:block;width:100%;margin-top:5px;min-width:0}
+.lb-group-switch>.actions{margin:0;gap:8px;flex:1 1 auto}
+.lb-group-switch>.small{flex-basis:100%}

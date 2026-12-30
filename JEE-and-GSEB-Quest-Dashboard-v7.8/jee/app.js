@@ -129,7 +129,7 @@ function migrateResearchRewards(){
  }
  pokemonState.researchRates=rates;pokemonState.researchRewardsVersion=1;savePokemon();
 }
-function chapterQuestXP(c){const old=pokemonState.researchRates?.[c.subject+"::"+c.name];return [5,10,20].includes(old)?old:({Low:5,Medium:10,High:20}[c.difficulty]??10)}
+function chapterQuestXP(c){const old=pokemonState.researchRates?.[c.subject+"::"+c.name];return [5,10,20].includes(old)?old:({Low:5,Medium:10,High:20}[window.SQResearch.rewardDifficulty("jee",c)]??10)}
 function lockResearchRate(c){if(c&&pokemonState.researchRates){const id=c.subject+"::"+c.name;if(![5,10,20].includes(pokemonState.researchRates[id])){pokemonState.researchRates[id]=chapterQuestXP(c);savePokemon()}}}
 
 function chapterCompletionBonus(c){return chapterQuestXP(c)*9}
@@ -148,7 +148,7 @@ function questGoalMarkup(c,isDone,renderGoal){
 }
 function jeeTasks(c){
  const variant=(slot,...options)=>questVariant(c,slot,options);
- const n={Low:8,Medium:12,High:16}[c.difficulty]||12;
+ const n={Low:8,Medium:12,High:16}[window.SQResearch.rewardDifficulty("jee",c)]||12;
  if(isQuickQuest(c)){
   if(c.subject==="Physics")return [variant(0,"Solve 5 timed JEE Main PYQs without referring to formulas.","Attempt 5 recent PYQs; note any units or sign errors."),variant(1,"Try 5 different PYQs covering conceptual and numerical cases.","Choose 5 new questions and explain the principle behind each answer."),variant(2,"Redo missed questions from both rounds, then solve 3 fresh PYQs.","Recall key relations from memory and attempt 3 mixed PYQs.")];
   if(c.subject==="Chemistry")return [variant(0,"Attempt 5 recent JEE Main PYQs without notes.","Solve 5 timed PYQs and flag any uncertain reaction, fact or calculation."),variant(1,"Solve 5 new PYQs from a different subtopic.","Answer 5 more MCQs; justify your choice before checking."),variant(2,"Rework missed questions and finish 3 fresh PYQs without help.","Recall the key facts, formulas or reactions, then solve 3 mixed PYQs.")];
@@ -188,7 +188,7 @@ function renderGame(){
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function renderDailyLogs(){let box=document.getElementById("dailyEntries");document.getElementById("logCount").textContent=dailyLogs.length+ (dailyLogs.length===1?" entry":" entries");let sorted=[...dailyLogs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);box.innerHTML=sorted.length?sorted.map(e=>`<div class="daily-entry"><div class="daily-entry-head"><strong>${new Date(e.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</strong><button class="delete-entry" data-delete-log="${e.id}">Delete</button></div><p>${escapeHtml(e.text)}</p></div>`).join(""):`<p class="note">No entries yet. Add what you worked on today above.</p>`;document.querySelectorAll("[data-delete-log]").forEach(b=>b.onclick=()=>{dailyLogs=dailyLogs.filter(e=>e.id!==Number(b.dataset.deleteLog));saveLogs();renderDailyLogs()})}
 // Unassessed chapters receive the same baseline readiness factor; difficulty and question frequency determine their relative priority.
-function chapterPriority(c){return (statusValue[c.status]??statusValue["Not assessed"])*window.SQResearch.weight(window.SQResearch.get("jee",c))}
+function chapterPriority(c){return (statusValue[c.status]??statusValue["Not assessed"])*window.SQResearch.studyWeight(window.SQResearch.get("jee",c))}
 function ratedChapter(c,subject){const x={...c,subject};const r=window.SQResearch.get("jee",x);if(r){x.difficulty=r.difficulty;x.weight=r.priority}x.score=chapterPriority(x);return x}
 function all(){return Object.entries(data).flatMap(([s,arr])=>arr.map(c=>ratedChapter(c,s)))}
 function pct(c){return ({ "Not assessed":0,"Not started":0,"Weak":20,"Moderate":50,"Mostly done":75,"Just revision":90,"Strong":100})[c.status]||0}
@@ -271,7 +271,7 @@ function videoRecommendations(c){
   picks=[{label:revise?"PW one-shot · revision and selected questions":"PW Manzil · detailed theory + varied problem solving",query:`PW ${revise?"JEE Main revision one shot":"Manzil Tarun Khandelwal OR Sachin Jakhar OR Ashish Agarwal"} ${c.name}`}];
   if(revise)picks.push({label:"Optional: PYQ/problem-solving session",query:`JEE Main ${c.name} chapterwise PYQ solutions`});
  }
- return picks.map(x=>`<a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.query)}">▶ ${x.label}</a>`).join("");
+ return picks.map(x=>`<div class="sq-lecture-row"><a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.query)}">▶ ${x.label} ↗</a>${window.SQNotebookNotes?.button("jee",{...c,topics:chapterTopics[c.name]},[],{compact:true,sourceLabel:x.label})||""}</div>`).join("");
 }
 /* Optional assessment uses existing chapter statuses directly. */
 const assessmentEl=id=>document.getElementById(id);
@@ -653,10 +653,13 @@ function render(){
  document.getElementById("tabs").innerHTML=Object.keys(data).map(s=>`<button class="tab ${s===active?"active":""}" data-sub="${s}">${s}</button>`).join("");
  document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{active=b.dataset.sub;render()});
  let q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value,sort=document.getElementById("sort").value;
- let arr=data[active].map((c,i)=>({...ratedChapter(c,active),index:i})).filter(c=>c.name.toLowerCase().includes(q)&&(f==="all"||c.status===f));
- arr.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="difficulty"?difficultyValue[b.difficulty]-difficultyValue[a.difficulty]:b.score-a.score);
+ const cleared=c=>[0,1,2].every(i=>questState[questKey(c,i)]===true);
+ const ordered=data[active].map((c,i)=>({...ratedChapter(c,active),index:i})).sort((a,b)=>Number(cleared(a))-Number(cleared(b))||b.score-a.score||a.index-b.index);
+ const ranks=new Map(ordered.filter(c=>!cleared(c)).map((c,i)=>[c.index,i+1]));
+ let arr=ordered.filter(c=>c.name.toLowerCase().includes(q)&&(f==="all"||c.status===f));
+ if(sort==="name")arr.sort((a,b)=>a.name.localeCompare(b.name));else if(sort==="difficulty")arr.sort((a,b)=>difficultyValue[a.difficulty]-difficultyValue[b.difficulty]);else if(sort==="syllabus")arr.sort((a,b)=>a.index-b.index);
  document.getElementById("chapterCount").textContent=`${data[active].length} syllabus units · ${data[active].filter(c=>c.status==="Strong"||c.status==="Just revision").length} ready`;
- document.getElementById("rows").innerHTML=arr.map(c=>`<tr><td><div class="chapter">${c.name}</div>${window.SQResearch.button("jee",c)} ${window.SQResearch.priorityTag(window.SQResearch.get("jee",c))}</td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></td><td><select class="status" data-index="${c.index}">${statusOptions.map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="3" class="note">No chapters match this filter.</td></tr>`;
+ document.getElementById("rows").innerHTML=arr.map(c=>`<tr><td><div class="chapter sq-ranked-name">${window.SQResearch.studyRank(ranks.get(c.index),cleared(c))}<span>${c.name}</span></div>${window.SQResearch.button("jee",c)} ${window.SQResearch.mobileDifficulty(c.difficulty)}</td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${window.SQResearch.difficultyLabel(c.difficulty)}</span></td><td><select class="status" data-index="${c.index}">${statusOptions.map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="3" class="note">No chapters match this filter.</td></tr>`;
  window.SQResearch.bind("jee",()=>all().map(c=>({...c,topics:chapterTopics[c.name]})));
  document.querySelectorAll("[data-index]").forEach(sel=>sel.onchange=()=>{window.StudyQuestCosmetics?.manualStatus(active+"::"+data[active][+sel.dataset.index].name);data[active][+sel.dataset.index].status=sel.value;save();render()});
 
@@ -664,8 +667,8 @@ function render(){
  let targetChapters=(!nextExam||nextExam.full)?items:items.filter(c=>(nextExam.map[c.subject]||[]).includes(c.name));
  document.getElementById("questHeading").textContent=nextExam?"Next Allen test missions":sessionTarget?"JEE Main · Full-syllabus missions":"Full-syllabus revision missions";
  document.getElementById("questScopeLabel").textContent=nextExam&&!nextExam.full?"Test syllabus only":"Full syllabus";
- document.getElementById("examFocus").innerHTML=nextExam?`<strong>${nextExam.label}</strong><br>${nextExam.topics}<br><span class="small">${targetChapters.length} tracker chapters included in this test scope</span>`:sessionTarget?(escapeHtml(sessionTarget.label)+" · "+escapeHtml(challengeDateLabel(sessionTarget.date))+"<br>Full-syllabus revision quests assigned by chapter priority."+(session1ExamDate?"":" Select your personal exam date on Home.")):"Your listed exam checkpoints are complete. Full-syllabus revision quests remain available.";
- if(targetChapters.some(c=>c.status==="Not assessed"||!statusOptions.includes(c.status)))document.getElementById("examFocus").innerHTML+='<br><span class="small">Unassessed chapters follow research-backed default priorities; readiness and test scope personalise the queue.</span>';
+ document.getElementById("examFocus").innerHTML=nextExam?`<strong>${nextExam.label}</strong><br>${nextExam.topics}<br><span class="small">${targetChapters.length} tracker chapters included in this test scope</span>`:sessionTarget?(escapeHtml(sessionTarget.label)+" · "+escapeHtml(challengeDateLabel(sessionTarget.date))+"<br>Full-syllabus revision quests follow your study order."+(session1ExamDate?"":" Select your personal exam date on Home.")):"Your listed exam checkpoints are complete. Full-syllabus revision quests remain available.";
+ if(targetChapters.some(c=>c.status==="Not assessed"||!statusOptions.includes(c.status)))document.getElementById("examFocus").innerHTML+='<br><span class="small">Unassessed chapters use exam value and relative effort; readiness and test scope personalise the queue.</span>';
  const fullCleared=items.filter(c=>[0,1,2].every(j=>questState[questKey(c,j)]===true)).length;
  document.getElementById("examFocus").innerHTML+='<br><span class="sq-syllabus-tally"><b>'+fullCleared+' / '+items.length+' full-syllabus chapter sets cleared</b>'+(nextExam&&!nextExam.full?' · More chapters will be assigned as Allen tests change.':'')+' · All sets are required to fill the Pokédex.</span>';
  const priorities=targetChapters.sort((a,b)=>b.score-a.score);
@@ -678,12 +681,12 @@ function render(){
     <strong><svg class="ui-icon chapter-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg>${i+1}. ${escapeHtml(c.subject)} · ${escapeHtml(c.name)} ${d===3?"🏅":""}</strong>
     ${c.mastered?'<span class="mastery-badge">Mastery validated</span>':""}
     <div class="quest-progress">${quick?"Quick revision · ":""}${d}/3 ${quick?"revision objectives":"goals"} complete · <b>${earned} / ${total} XP</b></div>
-    <div><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty} difficulty</span> <span class="tag">${escapeHtml(c.status)}</span> ${window.SQResearch.priorityTag(window.SQResearch.get("jee",c))}</div>
+    <div><span class="tag ${c.difficulty.toLowerCase()}">${window.SQResearch.difficultyLabel(c.difficulty)}</span> <span class="tag">${escapeHtml(c.status)}</span></div>
     ${quick&&d<3?'<div class="quest-quick-tag">Solo revision quest · '+(d+1)+'/3</div>':""}
     ${questGoalMarkup(c,j=>taskDone(c,j),label)}
     <div class="quest-set-reward"><strong>${d===3?"Set bonus earned":"Complete the set for a bonus"} +${chapterCompletionBonus(c)} XP</strong><span>${total} XP total</span></div>
     ${d===3?`<button style="margin-top:8px" onclick="openArenaFor('${c.subject}','${c.name.replaceAll("'","\\'")}')">Enter Mastery Arena →</button>`:""}
-    <details class="video-recs"><summary class="small"><b>Recommended videos</b></summary>${videoRecommendations(c)}<div class="small">Links open matching YouTube searches. PW is prioritised.</div>${window.SQNotebookNotes?.button("jee",{...c,topics:chapterTopics[c.name]})||""}</details></div>`;
+    <details class="video-recs"><summary class="small"><b>Lectures &amp; AI notes</b></summary>${videoRecommendations(c)}<div class="small">Links open YouTube searches; select a lecture, then use Notes to generate a chapter-specific prompt.</div></details></div>`;
  };
  const activeQuests=priorities.filter(c=>[0,1,2].some(j=>!taskDone(c,j)));
  const completedQuests=priorities.filter(c=>[0,1,2].every(j=>taskDone(c,j)));

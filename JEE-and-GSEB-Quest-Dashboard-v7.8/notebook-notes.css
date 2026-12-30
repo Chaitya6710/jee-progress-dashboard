@@ -29,3 +29,9 @@
 .sq-note-status{font-size:13px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);margin:0}
 .sq-note-caption{border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:400px){.sq-note-head{padding:15px}.sq-note-content{padding:15px}.sq-note-actions{align-items:flex-start;gap:8px;flex-direction:column}}
+
+.sq-lecture-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 0}
+.sq-lecture-row+.sq-lecture-row{border-top:1px solid var(--line)}
+.sq-lecture-row>.video-link{flex:1 1 140px;min-width:0;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px;color:var(--accent);font-weight:650}
+.sq-note-trigger.sq-note-compact{margin:0;padding:6px 8px;font-size:12px;flex:0 0 auto;white-space:nowrap;border-color:var(--accent);background:var(--panel)}
+.sq-note-compact svg{width:14px;height:14px}
