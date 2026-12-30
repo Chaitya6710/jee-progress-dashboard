@@ -120,7 +120,18 @@ function renderRewardMilestone(getEl,store,xp,maxXP,levelName){
  getEl("rewardIcon").textContent=progress.complete?"🏆":level>=7?"👑":level>=4?"🏆":level>=2?"🚀":"🎯";
 }
 
-function chapterQuestXP(c){return ({Low:5,Medium:10,High:20}[c.difficulty]??10)}
+// Grandfather the reward tier of every already-started chapter. Existing goal IDs and XP remain intact.
+function migrateResearchRewards(){
+ if(pokemonState.researchRewardsVersion===1 && pokemonState.researchRates && typeof pokemonState.researchRates==="object")return;
+ const rates={};
+ for(const [subject,chapters] of Object.entries(data))for(const c of chapters){
+  const item={...c,subject};if([0,1,2].some(i=>questState[questKey(item,i)]===true))rates[subject+"::"+c.name]=({Low:5,Medium:10,High:20}[c.difficulty]??10);
+ }
+ pokemonState.researchRates=rates;pokemonState.researchRewardsVersion=1;savePokemon();
+}
+function chapterQuestXP(c){const old=pokemonState.researchRates?.[c.subject+"::"+c.name];return [5,10,20].includes(old)?old:({Low:5,Medium:10,High:20}[c.difficulty]??10)}
+function lockResearchRate(c){if(c&&pokemonState.researchRates){const id=c.subject+"::"+c.name;if(![5,10,20].includes(pokemonState.researchRates[id])){pokemonState.researchRates[id]=chapterQuestXP(c);savePokemon()}}}
+
 function chapterCompletionBonus(c){return chapterQuestXP(c)*9}
 // Stable, readiness-aware assignments. The same 3 saved goal IDs apply to both routes.
 // Changing readiness only changes future instructions; it never creates extra XP-bearing goals.
@@ -177,8 +188,9 @@ function renderGame(){
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function renderDailyLogs(){let box=document.getElementById("dailyEntries");document.getElementById("logCount").textContent=dailyLogs.length+ (dailyLogs.length===1?" entry":" entries");let sorted=[...dailyLogs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);box.innerHTML=sorted.length?sorted.map(e=>`<div class="daily-entry"><div class="daily-entry-head"><strong>${new Date(e.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</strong><button class="delete-entry" data-delete-log="${e.id}">Delete</button></div><p>${escapeHtml(e.text)}</p></div>`).join(""):`<p class="note">No entries yet. Add what you worked on today above.</p>`;document.querySelectorAll("[data-delete-log]").forEach(b=>b.onclick=()=>{dailyLogs=dailyLogs.filter(e=>e.id!==Number(b.dataset.deleteLog));saveLogs();renderDailyLogs()})}
 // Unassessed chapters receive the same baseline readiness factor; difficulty and question frequency determine their relative priority.
-function chapterPriority(c){return (statusValue[c.status]??statusValue["Not assessed"])*(.8+(difficultyValue[c.difficulty]??2)*.35+(weightValue[c.weight]??2)*.3)}
-function all(){return Object.entries(data).flatMap(([s,arr])=>arr.map(c=>({...c,subject:s,score:chapterPriority(c)})))}
+function chapterPriority(c){return (statusValue[c.status]??statusValue["Not assessed"])*window.SQResearch.weight(window.SQResearch.get("jee",c))}
+function ratedChapter(c,subject){const x={...c,subject};const r=window.SQResearch.get("jee",x);if(r){x.difficulty=r.difficulty;x.weight=r.priority}x.score=chapterPriority(x);return x}
+function all(){return Object.entries(data).flatMap(([s,arr])=>arr.map(c=>ratedChapter(c,s)))}
 function pct(c){return ({ "Not assessed":0,"Not started":0,"Weak":20,"Moderate":50,"Mostly done":75,"Just revision":90,"Strong":100})[c.status]||0}
 const starterQuestions={
 "Mathematics::Sequence and Series":[
@@ -595,6 +607,7 @@ function challengeContext(){
 }
 
 function render(){
+ migrateResearchRewards();
  if(assessmentGate())return;
  const items=all(),n=items.length,percent=Math.round(items.reduce((a,c)=>a+pct(c),0)/n);
  document.getElementById("overall").textContent=percent+"%";document.getElementById("overallBar").style.width=percent+"%";
@@ -605,10 +618,11 @@ function render(){
  document.getElementById("tabs").innerHTML=Object.keys(data).map(s=>`<button class="tab ${s===active?"active":""}" data-sub="${s}">${s}</button>`).join("");
  document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{active=b.dataset.sub;render()});
  let q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value,sort=document.getElementById("sort").value;
- let arr=data[active].map((c,i)=>({...c,index:i,score:chapterPriority(c)})).filter(c=>c.name.toLowerCase().includes(q)&&(f==="all"||c.status===f));
+ let arr=data[active].map((c,i)=>({...ratedChapter(c,active),index:i})).filter(c=>c.name.toLowerCase().includes(q)&&(f==="all"||c.status===f));
  arr.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="difficulty"?difficultyValue[b.difficulty]-difficultyValue[a.difficulty]:b.score-a.score);
  document.getElementById("chapterCount").textContent=`${data[active].length} syllabus units · ${data[active].filter(c=>c.status==="Strong"||c.status==="Just revision").length} ready`;
- document.getElementById("rows").innerHTML=arr.map(c=>`<tr><td><div class="chapter">${c.name}</div><details class="syllabus-details"><summary>View chapter syllabus</summary><div class="syllabus-text">${chapterTopics[c.name]||"Refer to the corresponding NTA JEE Main 2027 unit. This chapter heading groups one or more syllabus topics."}</div></details><div class="small">${c.weight} recent question-frequency indicator</div></td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></td><td><select class="status" data-index="${c.index}">${statusOptions.map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="3" class="note">No chapters match this filter.</td></tr>`;
+ document.getElementById("rows").innerHTML=arr.map(c=>`<tr><td><div class="chapter">${c.name}</div>${window.SQResearch.button("jee",c)} ${window.SQResearch.priorityTag(window.SQResearch.get("jee",c))}</td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></td><td><select class="status" data-index="${c.index}">${statusOptions.map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")||`<tr><td colspan="3" class="note">No chapters match this filter.</td></tr>`;
+ window.SQResearch.bind("jee",()=>all().map(c=>({...c,topics:chapterTopics[c.name]})));
  document.querySelectorAll("[data-index]").forEach(sel=>sel.onchange=()=>{window.StudyQuestCosmetics?.manualStatus(active+"::"+data[active][+sel.dataset.index].name);data[active][+sel.dataset.index].status=sel.value;save();render()});
 
  const today=challengeDate();
@@ -617,7 +631,7 @@ function render(){
  document.getElementById("questHeading").textContent=nextExam?"Next Allen test missions":"Full-syllabus revision missions";
  document.getElementById("questScopeLabel").textContent=nextExam&&!nextExam.full?"Test syllabus only":"Full syllabus";
  document.getElementById("examFocus").innerHTML=nextExam?`<strong>${nextExam.label}</strong><br>${nextExam.topics}<br><span class="small">${targetChapters.length} tracker chapters included in this test scope</span>`:"Your listed Allen test checkpoints are complete. Full-syllabus revision quests are now assigned by chapter priority.";
- if(targetChapters.some(c=>c.status==="Not assessed"||!statusOptions.includes(c.status)))document.getElementById("examFocus").innerHTML+='<br><span class="small">Unassessed chapters are ranked by difficulty and recent question-frequency indicator.</span>';
+ if(targetChapters.some(c=>c.status==="Not assessed"||!statusOptions.includes(c.status)))document.getElementById("examFocus").innerHTML+='<br><span class="small">Unassessed chapters follow research-backed default priorities; readiness and test scope personalise the queue.</span>';
  const fullCleared=items.filter(c=>[0,1,2].every(j=>questState[questKey(c,j)]===true)).length;
  document.getElementById("examFocus").innerHTML+='<br><span class="sq-syllabus-tally"><b>'+fullCleared+' / '+items.length+' full-syllabus chapter sets cleared</b>'+(nextExam&&!nextExam.full?' · More chapters will be assigned as Allen tests change.':'')+' · All sets are required to fill the Pokédex.</span>';
  const priorities=targetChapters.sort((a,b)=>b.score-a.score);
@@ -630,7 +644,7 @@ function render(){
     <strong><svg class="ui-icon chapter-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg>${i+1}. ${escapeHtml(c.subject)} · ${escapeHtml(c.name)} ${d===3?"🏅":""}</strong>
     ${c.mastered?'<span class="mastery-badge">Mastery validated</span>':""}
     <div class="quest-progress">${quick?"Quick revision · ":""}${d}/3 ${quick?"revision objectives":"goals"} complete · <b>${earned} / ${total} XP</b></div>
-    <div><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty} difficulty</span> <span class="tag">${escapeHtml(c.status)}</span></div>
+    <div><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty} difficulty</span> <span class="tag">${escapeHtml(c.status)}</span> ${window.SQResearch.priorityTag(window.SQResearch.get("jee",c))}</div>
     ${quick&&d<3?'<div class="quest-quick-tag">Solo revision quest · '+(d+1)+'/3</div>':""}
     ${questGoalMarkup(c,j=>taskDone(c,j),label)}
     <div class="quest-set-reward"><strong>${d===3?"Set bonus earned":"Complete the set for a bonus"} +${chapterCompletionBonus(c)} XP</strong><span>${total} XP total</span></div>
@@ -645,7 +659,7 @@ function render(){
  document.querySelectorAll("[data-quest]").forEach(box=>box.onchange=()=>{
     const key=box.dataset.quest,checked=box.checked,c=priorities.find(c=>[0,1,2].some(j=>questKey(c,j)===key));
     const wasComplete=!!c&&[0,1,2].every(j=>taskDone(c,j));
-    questState[key]=checked;saveQuests();const clear=!!c&&[0,1,2].every(j=>taskDone(c,j));
+    if(checked&&c)lockResearchRate(c);questState[key]=checked;saveQuests();const clear=!!c&&[0,1,2].every(j=>taskDone(c,j));
     if(c){const chapter=getChapter(c.subject,c.name);if(chapter){const next=window.StudyQuestCosmetics?.autoStatus(c.subject+"::"+c.name,chapter.status,wasComplete,clear)??chapter.status;if(next!==chapter.status){chapter.status=next;save()}}}render();
     const update=document.getElementById("questUpdate");
     if(checked&&c){update.textContent=clear?`Set cleared: ${c.name} · +${chapterQuestXP(c)+chapterCompletionBonus(c)} XP including bonus · Chapter marked Strong`:`Objective cleared · +${chapterQuestXP(c)} XP${isQuickQuest(c)?" · Your next solo revision objective is ready.":""}`;update.hidden=false}else update.hidden=true;

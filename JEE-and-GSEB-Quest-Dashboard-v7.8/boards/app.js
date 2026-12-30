@@ -72,7 +72,10 @@ function tasks(c){
   variant(1,`Attempt ${n} board MCQs and short or descriptive questions as relevant.`,`Solve ${n} chapter questions from textbook exercises and past board papers.`),
   variant(2,"Correct all mistakes and rewrite 3 answers using the required equations or keywords.","Check reaction conditions, units or marking points; retry the missed questions.")];
 }
-const entries=(mode="theory",ss=subjects())=>ss.flatMap(subject=>(mode!=="theory"?practicals[subject]||[]:syllabus[subject]||[]).map((c,i)=>{const index=c.originalIndex??i,id=mode+"::"+subject+"::"+index;return {...c,subject,mode,index,id,status:state.status[id]||"Not assessed"}}));
+const entries=(mode="theory",ss=subjects())=>ss.flatMap(subject=>(mode!=="theory"?practicals[subject]||[]:syllabus[subject]||[]).map((c,i)=>{
+ const index=c.originalIndex??i,id=mode+"::"+subject+"::"+index,item={...c,subject,mode,index,id,status:state.status[id]||"Not assessed"};
+ const r=mode==="theory"?window.SQResearch.get("boards",item):null;if(r){item.difficulty=r.difficulty;item.priority=r.priority}return item;
+}));
 // Direct YouTube links checked against public video titles/descriptions in December 2026.
 // View counts are rounded snapshots, not a live YouTube feed.
 const videoCatalog={};
@@ -157,10 +160,21 @@ const all=()=>entries("theory");
 const pct=c=>values[c.status]??0;
 const mean=arr=>arr.length?Math.round(arr.reduce((a,c)=>a+pct(c),0)/arr.length):0;
 // A skipped assessment leaves a common baseline factor, so unassessed chapters are assigned by difficulty and syllabus order.
-const score=c=>(priorities[c.status]??priorities["Not assessed"])*(1+(diff[c.difficulty]||2)*.35);
+const score=c=>(priorities[c.status]??priorities["Not assessed"])*window.SQResearch.weight(window.SQResearch.get("boards",c));
 const goalKey=(c,i)=>c.id+"::"+i;
 const done=c=>[0,1,2].filter(i=>state.quests[goalKey(c,i)]===true).length;
-const xpPer=c=>({Low:5,Medium:10,High:20}[c.difficulty]??10);
+function migrateResearchRewards(){
+ if(state.researchRewardsVersion===1 && state.researchRates && typeof state.researchRates==="object")return;
+ const rates={};
+ for(const [subject,chapters] of Object.entries(syllabus))chapters.forEach((c,i)=>{
+  const id="theory::"+subject+"::"+(c.originalIndex??i);
+  if([0,1,2].some(j=>state.quests[id+"::"+j]===true))rates[id]=({Low:5,Medium:10,High:20}[c.difficulty]??10);
+ });
+ state.researchRates=rates;state.researchRewardsVersion=1;save();
+}
+const xpPer=c=>{const old=state.researchRates?.[c.id];return [5,10,20].includes(old)?old:({Low:5,Medium:10,High:20}[c.difficulty]??10)};
+function lockResearchRate(c){if(c&&state.researchRates&&![5,10,20].includes(state.researchRates[c.id])){state.researchRates[c.id]=xpPer(c);save()}}
+
 const missionBonus=c=>xpPer(c)*9;
 const maxMissionXP=c=>xpPer(c)*3+missionBonus(c);
 const missionXP=c=>done(c)*xpPer(c)+(done(c)===3?missionBonus(c):0);
@@ -211,7 +225,7 @@ function showPage(page){if(!state.profile||assessmentBlocked())return;document.q
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{if(b.dataset.page==="quests"){resetQuestView();questRender()}showPage(b.dataset.page)});
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{if(b.dataset.jump==="quests"){resetQuestView();questRender()}showPage(b.dataset.jump)});
 function openSetup(){document.body.classList.remove("assessment-locked");assessmentVisible=false;const p=state.profile;$("dashboard").hidden=true;$("setup").hidden=false;$("settingsBtn").hidden=true;$("cancelSetup").hidden=!p;for(const r of $("setupForm").querySelectorAll("input"))r.checked=p?.[r.name]===r.value}
-function openDashboard(){if(!state.profile){openSetup();return}$("setup").hidden=true;$("dashboard").hidden=false;$("settingsBtn").hidden=false;if(!subjects().includes(active))active="Chemistry";$("questSubject").innerHTML='<option value="all">All selected subjects</option>'+subjects().map(s=>`<option value="${esc(s)}">${esc(name(s))}</option>`).join("");render()}
+function openDashboard(){if(!state.profile){openSetup();return}migrateResearchRewards();$("setup").hidden=true;$("dashboard").hidden=false;$("settingsBtn").hidden=false;if(!subjects().includes(active))active="Chemistry";$("questSubject").innerHTML='<option value="all">All selected subjects</option>'+subjects().map(s=>`<option value="${esc(s)}">${esc(name(s))}</option>`).join("");render()}
 $("settingsBtn").onclick=openSetup;$("cancelSetup").onclick=openDashboard;
 $("setupForm").onsubmit=e=>{e.preventDefault();const p=Object.fromEntries(new FormData(e.target));if(!validProfile(p))return;state.profile=p;save();active="Chemistry";openDashboard();showPage("home")};
 $("filter").innerHTML='<option value="all">All statuses</option>'+statusOptions.map(s=>`<option>${s}</option>`).join("");
@@ -225,7 +239,8 @@ function mapRender(){
  $("mapTitle").textContent=mode!=="theory"?(mode==="mock"?"Mock practical checklist":"Board practical checklist"):"Chapter checklist";
  $("chapterCount").textContent=`${list.length} ${mode!=="theory"?"preparation objectives":"syllabus units"} · ${list.filter(c=>pct(c)>=90).length} ready`;
  $("chapterCaveat").innerHTML=mode!=="theory"?(list.length?'<div class="warning">Practical topics are preparation prompts, not a verified exhaustive GSEB practical list. Match them to your prescribed school journal and ask your teacher about missing experiments.</div>':""):(active!=="Computer"&&!active.startsWith("English")&&caveats[active])?`<div class="warning">${esc(caveats[active])}</div>`:"";
- const chapterRow=c=>`<tr><td><div class="chapter">${esc(chapterTitle(c))}</div><div class="small">${esc(c.group)}</div><details class="syllabus-details"><summary>View ${mode!=="theory"?"preparation scope":"chapter topics"}</summary><div class="syllabus-text">${esc(c.detail)}</div></details><div class="actions"><button style="padding:5px 8px;font-size:12px" data-openquest="${esc(c.id)}">View quest</button></div></td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></td><td><select class="status" aria-label="Readiness for ${esc(c.name)}" data-status="${esc(c.id)}">${statusOptions.map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`;
+ const chapterRow=c=>`<tr><td><div class="chapter">${esc(chapterTitle(c))}</div><div class="small">${esc(c.group)}</div>${window.SQResearch.button("boards",c)} ${window.SQResearch.priorityTag(window.SQResearch.get("boards",c))}<div class="actions"><button style="padding:5px 8px;font-size:12px" data-openquest="${esc(c.id)}">View quest</button></div></td><td class="difficulty-col"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></td><td><select class="status" aria-label="Readiness for ${esc(c.name)}" data-status="${esc(c.id)}">${statusOptions.map(s=>`<option ${s===c.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`;
+ window.SQResearch.bind("boards",()=>all().map(c=>({...c,title:chapterTitle(c),topics:c.detail})));
  $("rows").innerHTML=arr.length?arr.map(chapterRow).join(""):`<tr><td colspan="3" class="note">No matching objectives.</td></tr>`;
  document.querySelectorAll("[data-status]").forEach(sel=>sel.onchange=()=>{window.StudyQuestCosmetics?.manualStatus(sel.dataset.status);state.status[sel.dataset.status]=sel.value;save();render()});
  document.querySelectorAll("[data-openquest]").forEach(b=>b.onclick=()=>openSpecificQuest(list.find(c=>c.id===b.dataset.openquest)));
@@ -444,14 +459,14 @@ function questRender(){
  if(scope==="auto"&&next){
    const phase=next.phase;
    ss=ss.filter(s=>exams().some(e=>e.phase===phase&&e.subject===s&&(!e.date||days(e.date)>=0)));
-   focus=`<strong>Next: ${esc(examLabel(next))} · ${esc(examDescription(next))}</strong><br>Priority is based on your readiness and the estimated chapter workload.`;
+   focus=`<strong>Next: ${esc(examLabel(next))} · ${esc(examDescription(next))}</strong><br>Priority uses board research and your readiness.`;
  }else if(scope==="auto")focus="All dated theory exams have passed. Showing full-syllabus revision priorities.";
  else focus=scope==="alltheory"?"Priorities across the full theory syllabus.":`${esc(phaseNames[scope])} · full theory syllabus.`;
  const subjectFilter=$("questSubject").value;
  if(subjectFilter!=="all")ss=ss.filter(s=>s===subjectFilter);
  // All English sections compete together in the same subject queue.
  const list=entries("theory",ss),byPriority=(a,b)=>score(b)-score(a)||a.index-b.index;
- if(list.some(c=>c.status==="Not assessed"||!statusOptions.includes(c.status)))focus+="<br>Unassessed chapters are ranked by difficulty, then syllabus order.";
+ if(list.some(c=>c.status==="Not assessed"||!statusOptions.includes(c.status)))focus+="<br>Unassessed chapters follow board-research priorities.";
  const activeList=list.filter(c=>done(c)<3);
  const completed=ss.flatMap(s=>list.filter(c=>c.subject===s&&done(c)===3).sort(byPriority));
  const buckets=ss.map(s=>({subject:s,active:activeList.filter(c=>c.subject===s).sort(byPriority)})).filter(g=>g.active.length);
@@ -471,7 +486,7 @@ function questRender(){
    const d=done(c),ts=tasks(c),id="quest-"+c.id.replaceAll("::","-"),quick=isQuickQuest(c);
    const subjectLine=[includeSubject?name(c.subject):"",c.subject.startsWith("English")?englishSectionLabel(c.group):"",c.status].filter(Boolean).join(" · ");
    return `<article id="${esc(id)}" class="quest-card ${d===3?"complete":""}" data-quest-card="${esc(c.id)}">
-     <div class="quest-card-top"><div class="quest-card-title"><h4><svg class="ui-icon chapter-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg>${esc(chapterTitle(c))}${d===3?" · ✓":""}</h4><small>${esc(subjectLine)}</small></div><span class="tag ${c.difficulty.toLowerCase()}">${esc(c.difficulty)} difficulty</span></div>
+     <div class="quest-card-top"><div class="quest-card-title"><h4><svg class="ui-icon chapter-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"/></svg>${esc(chapterTitle(c))}${d===3?" · ✓":""}</h4><small>${esc(subjectLine)}</small></div><div><span class="tag ${c.difficulty.toLowerCase()}">${esc(c.difficulty)} difficulty</span> ${window.SQResearch.priorityTag(window.SQResearch.get("boards",c))}</div></div>
      <div class="quest-card-meta"><span>${quick?"Quick revision · ":""}${d}/3 ${quick?"objectives":"goals"}</span><span class="quest-earned">${missionXP(c)} / ${maxMissionXP(c)} XP</span></div>
      <div class="quest-card-meter" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<d?"filled":""}"></i>`).join("")}</div>
      ${quick&&d<3?`<div class="quest-quick-tag">Solo revision quest · ${d+1}/3</div>`:""}
@@ -499,7 +514,7 @@ function questRender(){
  document.querySelectorAll("#page-quests [data-goal]").forEach(b=>b.onchange=()=>{
    const before=state.catches.length,chapterId=b.dataset.goal.split("::").slice(0,-1).join("::"),c=list.find(x=>x.id===chapterId);
    const wasComplete=!!c&&done(c)===3;
-   state.quests[b.dataset.goal]=b.checked;
+   if(b.checked&&c)lockResearchRate(c);state.quests[b.dataset.goal]=b.checked;
    const cleared=!!c&&done(c)===3&&b.checked;
    if(c&&c.mode==="theory"){const next=window.StudyQuestCosmetics?.autoStatus(c.id,c.status,wasComplete,done(c)===3)??c.status;if(next!==c.status)state.status[c.id]=next}
    save();
@@ -695,7 +710,7 @@ assessmentEl("assessment-import").onclick=()=>assessmentEl("import").click();
 assessmentEl("assessment-export").onclick=()=>assessmentEl("export").click();
 assessmentEl("assessment-settings").onclick=()=>openSetup();
 
-function render(){if(!state.profile)return;if(assessmentGate())return;$("todayLabel").textContent="Tracker date · "+fmt(todayISO());homeRender();examList();mapRender();questRender();gameRender();radarRender();logsRender();materialsRender();practicalRender();videoLibraryRender();leaderboardRender();leaderboardSchedule()}
+function render(){if(!state.profile)return;migrateResearchRewards();if(assessmentGate())return;$("todayLabel").textContent="Tracker date · "+fmt(todayISO());homeRender();examList();mapRender();questRender();gameRender();radarRender();logsRender();materialsRender();practicalRender();videoLibraryRender();leaderboardRender();leaderboardSchedule()}
 ["search","filter","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",mapRender));["questScope","questSubject"].forEach(id=>$(id).onchange=()=>{resetQuestView();questRender()});$("questBackToQueue").onclick=()=>{resetQuestView();questRender()};$("questArchivePrev").onclick=()=>{questArchivePage--;questRender()};$("questArchiveNext").onclick=()=>{questArchivePage++;questRender()};["pokeFilter","pokeSort"].forEach(id=>$(id).onchange=pokemonRender);
 const boosts=["Every corrected mistake is a mark you can earn next time.","You do not need a perfect day. You need one honest win, then another.","Write the answer, check the method, collect the lesson.","A difficult chapter is a quest waiting to be cleared.","One well-prepared practical is one less thing to worry about.","Choose a mission. Finish it. Then choose another."];
 $("boostButton").onclick=()=>{$("boostLine").textContent=boosts[++boostIndex%boosts.length]};

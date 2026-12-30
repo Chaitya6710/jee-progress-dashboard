@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JEE Progress Dashboard</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../progression.css"></head><body data-sq-mode="jee" class="assessment-locked"><main>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../progression.css"><link rel="stylesheet" href="../research.css?v=8.4"><link rel="stylesheet" href="../updates.css?v=8.4"></head><body data-sq-mode="jee" class="assessment-locked"><main>
 <div class="top"><div><div class="pill">JEE MAIN · SESSION 1 · 2027</div><h1>Progress, <span class="hero-highlight">not a timetable.</span></h1><div class="sub">A flexible chapter tracker that turns your own status updates into clear next objectives. Track your PW JEE Wallah lessons and the notes you make while watching. Your progress stays saved in this browser.</div></div><div class="pill" id="todayLabel">As of 15 Dec 2026</div></div>
 <section id="assessment-gate" hidden aria-labelledby="assessment-title">
   <div class="assessment-intro">
@@ -68,13 +68,13 @@
 <div class="panel"><div class="subjecthead"><h2>Subject progress</h2><span class="count">Your overall chapter status</span></div><div id="subjectProgress"></div><div class="actions"><button onclick="showPage('quests')">Go to my quests →</button><button onclick="showPage('chapters')">Open chapter map →</button></div></div>
 </section>
 <section class="page" id="page-chapters">
-<div class="page-heading"><h2>Chapter Map 🗺️</h2><p>Explore the syllabus, rate difficulty and update your preparation status.</p><div class="assessment-review-action"><button id="assessment-review" class="assessment-action assessment-next" type="button">Review assessment</button><span id="assessment-review-count"></span></div></div>
+<div class="page-heading"><h2>Chapter Map 🗺️</h2><p>Explore chapter research and update your preparation status.</p><div class="assessment-review-action"><button id="assessment-review" class="assessment-action assessment-next" type="button">Review assessment</button><span id="assessment-review-count"></span></div></div>
 <section class="panel">
 <div class="subjecthead"><h2>Chapter checklist</h2><span class="count" id="chapterCount"></span></div>
 <div class="tabs" id="tabs"></div>
-<div class="toolbar"><input id="search" placeholder="Find a chapter…" aria-label="Search chapters"><select id="filter"><option value="all">All statuses</option><option>Not assessed</option><option>Not started</option><option>Weak</option><option>Moderate</option><option>Mostly done</option><option>Just revision</option><option>Strong</option></select><select id="sort"><option value="priority">Sort: priority</option><option value="name">Sort: chapter name</option><option value="difficulty">Sort: difficulty</option></select></div>
+<div class="toolbar"><input id="search" placeholder="Find a chapter…" aria-label="Search chapters"><select id="filter"><option value="all">All statuses</option><option>Not assessed</option><option>Not started</option><option>Weak</option><option>Moderate</option><option>Mostly done</option><option>Just revision</option><option>Strong</option></select><select id="sort"><option value="priority">Sort: priority</option><option value="name">Sort: chapter name</option><option value="difficulty">Sort: difficulty</option></select><button type="button" id="sq-r-compare">Compare chapters ↔</button></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Chapter</th><th class="difficulty-col">Difficulty</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="footer">Difficulty is an estimated workload rating, not an official NTA rating. Update each chapter honestly; your status matters more than the preset.</div>
+<div class="footer">Difficulty and default priority are research-based estimates. Readiness personalises your quest order. Analysis contains sources and limitations.</div>
 </section></section>
 <section class="page" id="page-quests">
 <div class="page-heading"><h2><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h11a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h12v2a3 3 0 0 0 6 0M7 3a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3Zm3 5v8M13 8h5M13 11h5M13 14h3"/></svg>Quest Board</h2><p>Priority missions follow the next Allen test. Strong and Just revision chapters get one quick revision objective at a time.</p><p class="small">Clear all three chapter objectives to mark that chapter Strong automatically. You can still change its readiness in the Chapter Map.</p></div>
@@ -125,4 +125,4 @@
 </section>
 <div class="footer">Syllabus basis: JEE Main 2027 Paper 1 (B.E./B.Tech.) syllabus in your uploaded NTA PDF. This tracker is a planning aid, not a prediction of marks. Your notes are the ones you make while watching PW JEE Wallah; there is no separate summary-book task.</div>
 </main>
-<script src="../progression.js"></script><script src="app.js"></script></body></html>
+<script src="../progression.js"></script><script src="../research-data.js?v=8.4"></script><script src="../research.js?v=8.4"></script><script src="../updates.js?v=8.4"></script><script src="app.js?v=8.4"></script></body></html>
