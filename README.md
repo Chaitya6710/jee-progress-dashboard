@@ -1,6 +1,6 @@
-# Study Quest · JEE + GSEB Boards (v8.13)
+# Study Quest · JEE + GSEB Boards (v8.14)
 
-A flexible study tracker with chapter-based quests, rewards, a private friends leaderboard and personal Dual Prep. This release reorganises files only; the v8.12 daily quest and welcome-guide features are retained.
+A flexible study tracker with chapter-based quests, rewards, a private friends leaderboard and personal Dual Prep. This maintenance release removes unused Dual Prep aliases and keeps technical changes out of student-facing release notes. All study features are retained.
 
 ## Website links
 
@@ -12,17 +12,21 @@ All links stay under the existing GitHub Pages origin: **https://chaitya6710.git
 - [Standalone JEE](https://chaitya6710.github.io/jee-progress-dashboard/jee/)
 - [Standalone Boards](https://chaitya6710.github.io/jee-progress-dashboard/boards/)
 
-The old versioned dashboard address, its JEE and Boards subpages, and the old Dual Prep filename all remain valid. Their small HTML forwarding pages retain URL query strings and fragments (including #jee and #boards). The versioned compatibility folder is intentionally retained; it does not contain another copy of the dashboard. Root-level older Boards and Dual Prep HTML aliases are included too.
+The old versioned dashboard address, its JEE and Boards subpages, and the old root Boards address remain valid. Their small HTML forwarding pages retain URL query strings and fragments (including #jee and #boards). The versioned compatibility folder is intentionally retained; it does not contain another copy of the dashboard. Dual Prep has one stable URL, /dual-prep/. The four unused versioned Dual Prep aliases have been retired; update any personal bookmark to the stable URL.
 
-## One-time upgrade (GitHub Desktop on Mac)
+## Upgrade from v8.13 (GitHub Desktop on Mac)
 
-1. Export your JEE and Boards progress from Vault and your Dual Prep backup as a precaution. Close any open Study Quest tabs before updating.
-2. Open GitHub Desktop for **jee-progress-dashboard**, select main, and pull origin. Make sure there are no unrelated uncommitted changes. Open the repository in Finder.
-3. Extract the release ZIP. Inside is the **Study-Quest-v8.13** folder. The files inside this folder belong at the **repository root**, NOT in another versioned folder.
-4. Move the repository's existing **JEE-and-GSEB-Quest-Dashboard-v7.8** folder somewhere outside the repository as a backup; do not delete the repository or its hidden .git directory. The new ZIP supplies a smaller compatibility folder of the same name.
-5. Copy all contents of **Study-Quest-v8.13** into the repository root. Replace the root index.html when prompted. Preserve unrelated files such as .gitattributes and .gitignore. If Finder asks about an unrelated folder, stop and review its contents before replacing it.
-6. In GitHub Desktop check the changes: root index.html and the new assets, jee, boards, dual-prep, docs, and database folders should be present, along with the small old compatibility folder. Commit **v8.13 - Restructure site and preserve old links** and Push origin. Do not force push. Keep GitHub Pages publishing from main / (root).
-7. After Pages deploys, open the original bookmarked URL and confirm it opens the new v8.13 dashboard. Check JEE, Boards and the old Dual Prep URL.
+1. Export JEE/Boards progress from Vault and your Dual Prep backup as a precaution; close open Study Quest tabs.
+2. Open GitHub Desktop, select main, pull origin if offered and confirm no unrelated uncommitted changes. Open the repository in Finder.
+3. Extract the ZIP and copy the **contents** of Study-Quest-v8.14 into the repository root, replacing the corresponding files. Do not replace the .git directory or remove unrelated files.
+4. **Explicitly delete** the following obsolete files from the repository (copying the ZIP contents alone does not delete existing files):
+   - Study-Quest-Dual-Prep-v1.0.html
+   - Study-Quest-Dual-Prep-v1.1.html
+   - JEE-and-GSEB-Quest-Dashboard-v7.8/Study-Quest-Dual-Prep-v1.0.html
+   - JEE-and-GSEB-Quest-Dashboard-v7.8/Study-Quest-Dual-Prep-v1.1.html
+   Keep the old folder's JEE and Boards forwarding files, gseb-boards.html, and dual-prep/index.html.
+5. Commit **v8.14 - Clean up private Dual Prep links and feature notes** and Push origin. Do not force push. Keep GitHub Pages publishing from main / (root).
+6. After deployment, check the root JEE and Boards links, friends' old JEE/Boards links, and the canonical Dual Prep URL.
 
 The dashboard uses the same origin and storage keys, so changing path names does not reset browser-local progress, Pokémon, XP, leaderboard settings, Dual Prep sync or backups. No new Supabase SQL is required. Never clear browser site data when updating. Progress is browser/profile-specific; a local file or localhost preview will not contain your GitHub Pages storage.
 
@@ -42,15 +46,13 @@ JEE-and-GSEB-Quest-Dashboard-v7.8/
   index.html                  Legacy URL forwarding only
   jee/index.html
   boards/index.html
-  Study-Quest-Dual-Prep-v1.1.html
-  Study-Quest-Dual-Prep-v1.0.html
 ```
 
-Additional small root HTML aliases preserve older filenames. Keep them and the compatibility folder in future updates. Only the release archive is versioned; the app itself has stable public paths.
+The small root gseb-boards.html alias preserves the older Boards filename. Keep it and the remaining compatibility folder in future updates. Only the release archive is versioned; the app itself has stable public paths.
 
 ## Preview locally
 
-Run `python3 -m http.server 8000` from the repository root and open http://localhost:8000/. Dual Prep live sync is deliberately limited to the original GitHub Pages website.
+Run `python3 -m http.server 8000` from the repository root and open http://localhost:8000/. Dual Prep live sync is deliberately limited to the original GitHub Pages website. Its stable URL is publicly reachable on GitHub Pages; not sharing the URL is not authentication.
 
 ## Documentation
 

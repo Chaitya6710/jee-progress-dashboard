@@ -1,5 +1,10 @@
 # Study Quest release history
 
+## v8.14 · Maintenance (developer notes only)
+- Retired four unused legacy Dual Prep aliases; canonical dual-prep/index.html and all JEE/Boards shared redirects are unchanged.
+- Student-facing What’s new lists feature releases only; maintenance versions do not trigger an update notice.
+- No study logic, local storage keys, XP, collection or Supabase changes.
+
 ## v8.13 · Repository restructure
 - The combined dashboard now lives at the website root.
 - Shared scripts and styles live in assets; exam data and UI stay separated. Dual Prep has a stable folder.
