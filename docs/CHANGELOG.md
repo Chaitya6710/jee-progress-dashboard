@@ -1,5 +1,10 @@
 # Study Quest release history
 
+## v8.15 · Updated JEE lectures
+- Direct Manzil 2027 chapter links from the available published listings on 31 December 2026; multipart topics are listed independently.
+- On chapters with no verified link or partial coverage, search the official JEE Wallah channel for the newest release and retain prior recommendations. AI notes preselect exact linked lectures.
+- No changes to the quest, study storage, rewards, Boards or Dual Prep logic.
+
 ## v8.14 · Maintenance (developer notes only)
 - Retired four unused legacy Dual Prep aliases; canonical dual-prep/index.html and all JEE/Boards shared redirects are unchanged.
 - Student-facing What’s new lists feature releases only; maintenance versions do not trigger an update notice.

@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  if(window.parent!==window)return; // Combined shell provides the UI; standalone pages support it too.
- const version='8.14';
+ const version='8.15';
  const GUIDE='studyQuestWelcomeSeen_v1',PENDING='studyQuestWelcomePending_v1',PATCH='studyQuestLastReleaseSeen_v1';
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
  const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -13,6 +13,7 @@
  let guidePending=!read(GUIDE)&&(firstVisit||read(PENDING)==='1');
  if(firstVisit)write(PENDING,'1');
  const notes=[
+  {version:'8.15',title:'New Manzil 2027 lectures',items:['Open the latest located Manzil 2027 one-shots directly from JEE chapter quests, including multi-part chapters.','AI notes opens with the exact lecture selected. Older options and a current-series search remain for material not yet linked.']},
   {version:'8.12',title:'A more focused daily board',items:['One or two actual chapter objectives are assigned based on their estimated effort. A strong or revision chapter is preferred for the second objective when it fits.','An exact chapter objective clears its daily quest automatically.','First-time learners now see a prominent Quick guide, with a clear Start studying button.']},
 
   {version:'8.11',title:'Lighter, smarter daily quests',items:['Daily quests use the next unfinished chapter objectives and offer short, varied work instead of requiring a full chapter set.','Choose Light, Balanced or Intensive for the next daily set. Complete a linked chapter objective for automatic daily credit, or mark a smaller genuine study step done.','Today’s previously issued quests stay available.']},

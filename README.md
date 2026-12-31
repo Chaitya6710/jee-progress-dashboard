@@ -1,6 +1,6 @@
-# Study Quest · JEE + GSEB Boards (v8.14)
+# Study Quest · JEE + GSEB Boards (v8.15)
 
-A flexible study tracker with chapter-based quests, rewards, a private friends leaderboard and personal Dual Prep. This maintenance release removes unused Dual Prep aliases and keeps technical changes out of student-facing release notes. All study features are retained.
+A flexible study tracker with chapter-based quests, rewards, a private friends leaderboard and personal Dual Prep. This release refreshes JEE lecture recommendations for Manzil 2027 and preserves earlier study features.
 
 ## Website links
 
@@ -14,18 +14,18 @@ All links stay under the existing GitHub Pages origin: **https://chaitya6710.git
 
 The old versioned dashboard address, its JEE and Boards subpages, and the old root Boards address remain valid. Their small HTML forwarding pages retain URL query strings and fragments (including #jee and #boards). The versioned compatibility folder is intentionally retained; it does not contain another copy of the dashboard. Dual Prep has one stable URL, /dual-prep/. The four unused versioned Dual Prep aliases have been retired; update any personal bookmark to the stable URL.
 
-## Upgrade from v8.13 (GitHub Desktop on Mac)
+## Upgrade from v8.14 (GitHub Desktop on Mac)
 
 1. Export JEE/Boards progress from Vault and your Dual Prep backup as a precaution; close open Study Quest tabs.
 2. Open GitHub Desktop, select main, pull origin if offered and confirm no unrelated uncommitted changes. Open the repository in Finder.
-3. Extract the ZIP and copy the **contents** of Study-Quest-v8.14 into the repository root, replacing the corresponding files. Do not replace the .git directory or remove unrelated files.
-4. **Explicitly delete** the following obsolete files from the repository (copying the ZIP contents alone does not delete existing files):
+3. Extract the ZIP and copy the **contents** of Study-Quest-v8.15 into the repository root, replacing the corresponding files. Do not replace the .git directory or remove unrelated files.
+4. If still present, **explicitly delete** the following obsolete files from the repository (copying the ZIP contents alone does not delete existing files):
    - Study-Quest-Dual-Prep-v1.0.html
    - Study-Quest-Dual-Prep-v1.1.html
    - JEE-and-GSEB-Quest-Dashboard-v7.8/Study-Quest-Dual-Prep-v1.0.html
    - JEE-and-GSEB-Quest-Dashboard-v7.8/Study-Quest-Dual-Prep-v1.1.html
    Keep the old folder's JEE and Boards forwarding files, gseb-boards.html, and dual-prep/index.html.
-5. Commit **v8.14 - Clean up private Dual Prep links and feature notes** and Push origin. Do not force push. Keep GitHub Pages publishing from main / (root).
+5. Commit **v8.15 - Update Manzil 2027 lectures** and Push origin. Do not force push. Keep GitHub Pages publishing from main / (root).
 6. After deployment, check the root JEE and Boards links, friends' old JEE/Boards links, and the canonical Dual Prep URL.
 
 The dashboard uses the same origin and storage keys, so changing path names does not reset browser-local progress, Pokémon, XP, leaderboard settings, Dual Prep sync or backups. No new Supabase SQL is required. Never clear browser site data when updating. Progress is browser/profile-specific; a local file or localhost preview will not contain your GitHub Pages storage.
@@ -37,7 +37,7 @@ index.html                    Combined dashboard (real entry point)
 assets/
   css/                        Shared styles and shell styles
   js/                         Shared quest, research, notes, guide and progression logic
-jee/                          JEE dashboard and its UI
+jee/                          JEE dashboard, UI and Manzil 2027 lecture index
 boards/                       Boards dashboard, UI and syllabus/collection data
 dual-prep/                    Stable personal Dual Prep page
 docs/                         Research and release history
@@ -59,3 +59,5 @@ Run `python3 -m http.server 8000` from the repository root and open http://local
 - [Release history](docs/CHANGELOG.md)
 - [Research sources and limitations](docs/RESEARCH.md)
 - [Existing Supabase leaderboard profile migration](database/supabase-leaderboard-profiles-v8.2.sql) (not needed for this update)
+
+- [Manzil 2027 lecture index and sources](docs/MANZIL-2027.md)

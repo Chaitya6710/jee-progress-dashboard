@@ -271,7 +271,20 @@ function videoRecommendations(c){
   picks=[{label:revise?"PW one-shot · revision and selected questions":"PW Manzil · detailed theory + varied problem solving",query:`PW ${revise?"JEE Main revision one shot":"Manzil Tarun Khandelwal OR Sachin Jakhar OR Ashish Agarwal"} ${c.name}`}];
   if(revise)picks.push({label:"Optional: PYQ/problem-solving session",query:`JEE Main ${c.name} chapterwise PYQ solutions`});
  }
- return picks.map(x=>`<div class="sq-lecture-row"><a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.query)}">▶ ${x.label} ↗</a>${window.SQNotebookNotes?.button("jee",{...c,topics:chapterTopics[c.name]},[],{compact:true,sourceLabel:x.label})||""}</div>`).join("");
+ const record=window.SQManzil2027?.[c.subject+"::"+c.name];
+ const direct=(record?.videos||[]).filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id)).map(v=>({label:"Manzil 2027 · "+v.label,url:"https://www.youtube.com/watch?v="+v.id,direct:true}));
+ const currentTopic=record?.remaining||(!direct.length?c.name:null);
+ const currentSearch=currentTopic?{label:"Find latest Manzil 2027 · "+currentTopic,url:"https://www.youtube.com/@PW-JEEWallah/search?query="+encodeURIComponent("Manzil 2027 "+currentTopic)}:null;
+ // Keep the previous chapter recommendation as an alternative (especially shorter revision options).
+ // For a partly covered or unverified chapter retain a usable backup while the series continues.
+ const fallback=revise||currentTopic?picks[0]:(picks[1]||picks[0]);
+ const options=[...direct,...(currentSearch?[currentSearch]:[]),fallback].filter(Boolean);
+ return options.map(x=>{
+   const url=x.url||"https://www.youtube.com/results?search_query="+encodeURIComponent(x.query);
+   const label=x.label;
+   return `<div class="sq-lecture-row"><a class="video-link" target="_blank" rel="noopener" href="${escapeHtml(url)}">▶ ${escapeHtml(label)} ↗</a>${window.SQNotebookNotes?.button("jee",{...c,topics:chapterTopics[c.name]},x.direct?[{label,url}]:[],{compact:true,sourceLabel:label})||""}</div>`;
+ }).join("");
+
 }
 /* Optional assessment uses existing chapter statuses directly. */
 const assessmentEl=id=>document.getElementById(id);
@@ -765,7 +778,7 @@ function render(){
     ${questGoalMarkup(c,j=>taskDone(c,j),label)}
     <div class="quest-set-reward"><strong>${d===3?"Set bonus earned":"Complete the set for a bonus"} +${chapterCompletionBonus(c)} XP</strong><span>${total} XP total</span></div>
     ${d===3?`<button style="margin-top:8px" onclick="openArenaFor('${c.subject}','${c.name.replaceAll("'","\\'")}')">Enter Mastery Arena →</button>`:""}
-    <details class="video-recs"><summary class="small"><b>Lectures &amp; AI notes</b></summary>${videoRecommendations(c)}<div class="small">Links open YouTube searches; select a lecture, then use Notes to generate a chapter-specific prompt.</div></details></div>`;
+    <details class="video-recs"><summary class="small"><b>Lectures &amp; AI notes</b></summary>${videoRecommendations(c)}<div class="small">Manzil 2027 links open the listed lectures directly. For other links, choose a video; AI notes helps you generate chapter-specific notes.</div></details></div>`;
  };
  const activeQuests=priorities.filter(c=>[0,1,2].some(j=>!taskDone(c,j)));
  const completedQuests=priorities.filter(c=>[0,1,2].every(j=>taskDone(c,j)));
