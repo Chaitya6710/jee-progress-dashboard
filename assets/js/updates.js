@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  if(window.parent!==window)return; // Combined shell provides the UI; standalone pages support it too.
- const version='8.12';
+ const version='8.13';
  const GUIDE='studyQuestWelcomeSeen_v1',PENDING='studyQuestWelcomePending_v1',PATCH='studyQuestLastReleaseSeen_v1';
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
  const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -13,6 +13,7 @@
  let guidePending=!read(GUIDE)&&(firstVisit||read(PENDING)==='1');
  if(firstVisit)write(PENDING,'1');
  const notes=[
+  {version:'8.13',title:'Cleaner website structure',items:['The main dashboard now opens directly at the original root website link.','Older JEE, Boards and Dual Prep bookmarks automatically open the same pages at their new locations.','Progress, XP, collections, leaderboards, daily quests and Dual Prep storage are unchanged.']},
   {version:'8.12',title:'A more focused daily board',items:['One or two actual chapter objectives are assigned based on their estimated effort. A strong or revision chapter is preferred for the second objective when it fits.','An exact chapter objective clears its daily quest automatically. Existing daily awards, XP, progress and Pokémon stay intact.','First-time learners now see a prominent Quick guide, with a clear Start studying button.']},
 
   {version:'8.11',title:'Lighter, smarter daily quests',items:['Daily quests use the next unfinished chapter objectives and offer short, varied work instead of requiring a full chapter set.','Choose Light, Balanced or Intensive for the next daily set. Complete a linked chapter objective for automatic daily credit, or mark a smaller genuine study step done.','Existing daily awards, chapter XP, collections and milestones are preserved. Today’s previously issued quests stay available.']},
@@ -68,7 +69,7 @@
   // Returning users get only a small, non-blocking notice. It is shown once per release.
   write(GUIDE,'1');write(PATCH,version);
   const toast=document.createElement('aside');toast.className='sq-u-toast';toast.setAttribute('role','status');
-  toast.innerHTML='<div><b>Updated to v'+version+'</b><span>More focused daily quests.</span></div><button class="sq-u-toast-open" type="button">See changes</button><button class="sq-u-toast-dismiss" aria-label="Dismiss update notice" type="button">×</button>';
+  toast.innerHTML='<div><b>Updated to v'+version+'</b><span>A cleaner site structure. Old links still work.</span></div><button class="sq-u-toast-open" type="button">See changes</button><button class="sq-u-toast-dismiss" aria-label="Dismiss update notice" type="button">×</button>';
   document.body.append(toast);toast.querySelector('.sq-u-toast-open').onclick=()=>{toast.remove();patches()};toast.querySelector('.sq-u-toast-dismiss').onclick=()=>toast.remove();
   setTimeout(()=>toast.remove(),12000);
  }

@@ -1,3 +1,10 @@
+# Study Quest release history
+
+## v8.13 · Repository restructure
+- The combined dashboard now lives at the website root.
+- Shared scripts and styles live in assets; exam data and UI stay separated. Dual Prep has a stable folder.
+- Legacy entry points forward to the canonical pages while preserving query strings and fragments. All application storage keys and data are unchanged.
+
 ## What’s new in v8.12
 - Daily sets now contain one or two actual chapter objectives. An internal estimate of the remaining study effort fits the second objective only when appropriate. Strong / Just revision chapters are preferred for the second objective; fresh revision practice is used when needed.
 - Completing an exact linked chapter objective awards its daily credit automatically; there is no second checkbox. Previously assigned daily sets and earned XP remain intact. No duration estimates are shown.
@@ -14,7 +21,7 @@
 - Individual chapter assessment, optional skip, XP, catches, leaderboard and storage keys are unchanged.
 - Install by copying updated files into the existing dashboard folder, keeping personal Dual Prep files and other existing files.
 
-# Study Quest — JEE + GSEB Boards Dashboard v8.9
+
 
 ## What's new in v8.9
 - One personalised study order in each Chapter Map; completed sets appear at the bottom of that order. Easy first, syllabus and chapter name are alternate views. Exam value only appears in chapter analysis and comparison. The ranking uses readiness, the existing research rank and a small relative-ease boost, with equal scores in syllabus order. Actual JEE quests remain restricted by upcoming test scope.
@@ -77,24 +84,3 @@
 - Newly clearing a full chapter set marks it Strong. Undoing a goal restores the previous status if it was automatically set and not manually overridden. Previously completed quests are not retroactively changed; manual readiness remains editable.
 - Cosmetic choices and companion nicknames are saved per dashboard and included in newly exported backups. Older backups remain accepted.
 
-## Update your existing GitHub Pages site
-1. Export progress from Vault (the former Rewards page) in both dashboards as a precaution.
-2. Extract this ZIP. The enclosed folder is intentionally still named `JEE-and-GSEB-Quest-Dashboard-v7.8` so the existing root redirect and website URL keep working.
-3. Copy **all contents** of the enclosed folder into the existing folder of the exact same name in your GitHub Desktop repository. Replace matching files and include the two shared files, `progression.js` and `progression.css`.
-4. Commit as "Update to v8.9" and Push origin normally. Do not force push. Keep the repository's root index.html redirect unchanged.
-5. Wait for GitHub Pages to deploy, then refresh the same website URL. The header reads v8.9.
-
-The existing catch algorithm, progress storage keys and Boards leaderboard score schema are unchanged; started XP rewards are grandfathered; optional profiles are stored separately. Cosmetic unlocks use existing earned progress; no extra XP is granted or spent. Progress remains tied to your existing browser and website origin. Don't clear site data or change the origin. Equipped cosmetics remain local unless the user opts into profile sharing on the Boards leaderboard.
-
-## Preview locally
-Run `python3 -m http.server 8000` from this folder and visit http://localhost:8000/. Local previews have separate browser storage from GitHub Pages.
-
-## Folder structure
-- `index.html`, `styles.css`, `app.js`: shell and switcher.
-- `research-data.js`, `research.js`, `research.css`: sourced research and on-demand comparison.
-- `notebook-notes.js`, `notebook-notes.css`: optional chapter-specific lecture notes helper.
-- `updates.js`, `updates.css`: one-time welcome and patch notes.
-- `RESEARCH.md`: source list and limitations.
-- `progression.js`, `progression.css`: shared cosmetics, Vault and chapter-readiness transition logic.
-- `jee/`: JEE dashboard.
-- `boards/`: Boards dashboard and existing syllabus and collection data.

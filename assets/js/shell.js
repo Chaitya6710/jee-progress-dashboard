@@ -1,7 +1,7 @@
 
 "use strict";
 const DASHBOARD_MODE_KEY="jeeBoardsDashboardMode_v1";
-const dashboardSources={jee:"jee/index.html?v=8.12",boards:"boards/index.html?v=8.12"};
+const dashboardSources={jee:"jee/index.html?v=8.13",boards:"boards/index.html?v=8.13"};
 const buttons=[...document.querySelectorAll("[data-dashboard]")];
 const frames=[...document.querySelectorAll("[data-panel]")];
 const loaded=new Set();
