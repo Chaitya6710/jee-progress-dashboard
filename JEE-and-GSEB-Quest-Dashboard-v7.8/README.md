@@ -1,3 +1,14 @@
+## What’s new in v8.12
+- Daily sets now contain one or two actual chapter objectives. An internal estimate of the remaining study effort fits the second objective only when appropriate. Strong / Just revision chapters are preferred for the second objective; fresh revision practice is used when needed.
+- Completing an exact linked chapter objective awards its daily credit automatically; there is no second checkbox. Previously assigned daily sets and earned XP remain intact. No duration estimates are shown.
+- A prominent first-visit Quick guide stays visible until the learner chooses Start studying. Returning users retain the compact release-note notice.
+- Keep the stable folder and existing links, including Dual Prep.
+
+## What’s new in v8.11
+- Lighter daily assignments built from unfinished original chapter objectives. Long concept goals may be worked on in fresh sections; short daily claims do not certify the full chapter goal. Finishing the linked original goal automatically clears its eligible daily task.
+- Light, Balanced and Intensive preferences apply to the next generated daily set. Extra tasks are short practice or revision, not another lecture. Recent assignments and wording rotate; no displayed time estimates. Existing daily tasks, lifetime challenge XP, Pokémon, progress and milestone records are preserved. The original quest icons are unchanged.
+- This release keeps the existing folder layout and Dual Prep link. No database changes.
+
 ## What’s new in v8.10
 - Quick subject assessment in both initial assessment and Chapter Map: select a readiness level for each subject. Fills unassessed chapters by default; replacing existing assessed ratings requires opting in and confirming. Completed quest sets are protected.
 - Individual chapter assessment, optional skip, XP, catches, leaderboard and storage keys are unchanged.

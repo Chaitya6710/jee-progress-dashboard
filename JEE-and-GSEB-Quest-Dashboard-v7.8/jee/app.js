@@ -536,7 +536,7 @@ function challengePlanMilestone(ctx,st){
  ];
  return {key:focus.key,label:focus.label,date:focus.date,tasks,bonus:25,bonusClaimed:false};
 }
-function challengePlanDaily(ctx,st,milestone){
+function challengePlanDailyLegacy(ctx,st,milestone){
  const ranked=challengeRank(ctx.chapters),scope=challengeRank(ctx.dailyScope.length?ctx.dailyScope:ctx.chapters);
  const today=ctx.today,used=new Set();
  // Pick the actual future set first; prefer the assigned milestone chapters.
@@ -609,11 +609,26 @@ function challengeUpdate(ctx,st){
    if(milestone.date!==fresh.date||milestone.label!==fresh.label){milestone.date=fresh.date;milestone.label=fresh.label;changed=true}
   }
  }
- if(st.lastDay!==ctx.today||!st.daily){st.daily=challengePlanDaily(ctx,st,milestone);st.lastDay=ctx.today;changed=true}
- else {
-  const fresh=challengePlanDaily(ctx,st,milestone);
+ // Keep an already-issued daily set (including old v8.10 records) intact until tomorrow.
+ // Baseline genuinely completed goals before assigning new ones; once seen, a goal
+ // cannot earn an automatic daily reward again by being unchecked and rechecked.
+ const isNewDay=st.lastDay!==ctx.today||!st.daily;
+ if(isNewDay||!st.dailyGoalSeen)changed=window.SQDaily.markSeen(st,ctx)||changed;
+ if(isNewDay){
+  st.daily=window.SQDaily.plan(ctx,st,milestone);st.lastDay=ctx.today;
+  window.SQDaily.remember(st,st.daily);changed=true;
+ }else if([811,812].includes(st.daily.schema)){
+  if(st.daily.tasks.some(t=>!t.claimed&&t.chapters.some(c=>!ids.has(c.id)))){
+   const fresh=window.SQDaily.plan(ctx,{...st,dailyMode:st.daily.mode},milestone);
+   if(window.SQDaily.reconcile(st.daily,fresh,ids)){window.SQDaily.remember(st,st.daily);changed=true}
+  }
+ }else{
+  // Only replace unavailable unclaimed legacy slots using the original planner.
+  const fresh=challengePlanDailyLegacy(ctx,st,milestone);
   changed=challengeReconcile(st.daily,fresh,ids)||changed;
  }
+ changed=window.SQDaily.sync(st,st.daily,ctx,challengeClaimTask)||changed;
+ changed=window.SQDaily.markSeen(st,ctx)||changed;
  // Both the daily and milestone can recognize the same genuine completion;
  // record the historical completion only after both have been checked.
  changed=challengeSyncAuto(st,st.daily,ctx,"daily")||changed;
@@ -635,6 +650,17 @@ function challengeRender(){
  challengeDateRendered=ctx.today;if(view.changed)ctx.persist();
  const safe=ctx.escape,byId=new Map(ctx.chapters.map(c=>[c.id,c])),el=id=>document.getElementById(id);
  const stats=challengeXP(ctx.owner,ctx.base,ctx.max);
+ const prefs=el("dailyWorkload"),chosen=window.SQDaily.mode(st);
+ if(prefs){
+  prefs.value=chosen;
+  prefs.onchange=()=>{
+   if(!window.SQDaily.validMode(prefs.value))return;
+   // No reroll of today's tasks or rewards when changing workload.
+   st.dailyMode=prefs.value;ctx.persist();challengeRender();
+  };
+  const active=view.daily?.schema===812?view.daily.mode:null;
+  el("dailyWorkloadHint").textContent=active?(active===chosen?"Today's focus: "+active+". One or two objectives, matched to the remaining work.":"Today's focus: "+active+". Your new preference starts with the next daily set."):"Your current quests stay as assigned. The new daily format starts with the next daily set.";
+ }
  function section(record,category){
   if(!record)return '<div class="challenge-empty">No '+(category==="daily"?"chapter assignments are available.":"upcoming theory exams are scheduled.")+'</div>';
   const n=record.tasks.filter(t=>t.claimed).length;
@@ -642,10 +668,11 @@ function challengeRender(){
   '<div class="challenge-list">'+record.tasks.map((t,i)=>{
    const locked=t.requires!==undefined&&!record.tasks[t.requires]?.claimed;
    const unavailable=t.chapters.some(c=>!byId.has(c.id));
-   const controls=t.claimed?'<span class="challenge-claimed">✓ Cleared</span>':t.kind==="auto"?
+   const controls=t.claimed?'<span class="challenge-claimed">✓ Cleared</span>':t.fullLinked?
+    '<span class="challenge-autotext">'+(unavailable?'Chapter is not in your selected subjects.':'Clears automatically with the chapter objective.')+'</span>':t.kind==="auto"?
     '<span class="challenge-autotext">'+t.hits.length+'/'+t.chapters.length+' sets cleared · automatic</span>':
     '<button type="button" class="challenge-claim" data-challenge-claim="'+category+':'+i+'" '+(locked||view.locked||unavailable?'disabled':'')+' title="'+(locked?'Finish timed practice first':unavailable?'Chapter is not in your selected subjects':'Confirm you actually completed this objective')+'">'+(locked?'Locked':'Mark done')+'</button>';
-   return '<article class="challenge-card '+(t.claimed?'challenge-cleared':'')+'"><div class="challenge-card-head"><span class="challenge-type-icon" aria-hidden="true">'+(category==="daily"?"<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.22\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 1.8 14.6 9.4 22.2 12 14.6 14.6 12 22.2 9.4 14.6 1.8 12 9.4 9.4Z\"/><path d=\"M12 6.5 13.4 10.6 17.5 12 13.4 13.4 12 17.5 10.6 13.4 6.5 12 10.6 10.6Z\"/></svg>":"<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.22\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 1.5 22.5 12 12 22.5 1.5 12Z M12 5.5 18.5 12 12 18.5 5.5 12Z\"/><path d=\"M12 8.6 12.9 11.1 15.4 12 12.9 12.9 12 15.4 11.1 12.9 8.6 12 11.1 11.1Z\"/></svg>")+'</span><span class="challenge-xp">+'+t.xp+' XP</span></div><div class="challenge-card-top"><div><strong>'+safe(t.action)+'</strong><div class="challenge-chapters">'+t.chapters.map(c=>'<div class="challenge-chapter-row"><span class="challenge-chapter">'+(c.label.includes(" · ")?'<span class="challenge-subject">'+safe(c.label.slice(0,c.label.indexOf(" · ")))+'</span><span class="challenge-chapter-divider" aria-hidden="true">·</span> <span class="challenge-chapter-name">'+safe(c.label.slice(c.label.indexOf(" · ")+3))+'</span>':safe(c.label))+'</span>'+(!t.claimed&&t.kind==="auto"&&byId.has(c.id)&&!t.hits.includes(c.id)?' <button type="button" class="challenge-link" data-challenge-open="'+safe(c.id)+'">Open quest →</button>':t.hits.includes(c.id)?' <span class="challenge-autotext">✓</span>':'')+'</div>').join("")+'</div></div></div><div class="challenge-card-bottom">'+controls+(t.claimed?'':locked?'<small>Unlocks after timed practice</small>':'')+'</div></article>';
+   return '<article class="challenge-card '+(t.claimed?'challenge-cleared':'')+'"><div class="challenge-card-head"><span class="challenge-type-icon" aria-hidden="true">'+(category==="daily"?"<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.22\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 1.8 14.6 9.4 22.2 12 14.6 14.6 12 22.2 9.4 14.6 1.8 12 9.4 9.4Z\"/><path d=\"M12 6.5 13.4 10.6 17.5 12 13.4 13.4 12 17.5 10.6 13.4 6.5 12 10.6 10.6Z\"/></svg>":"<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.22\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 1.5 22.5 12 12 22.5 1.5 12Z M12 5.5 18.5 12 12 18.5 5.5 12Z\"/><path d=\"M12 8.6 12.9 11.1 15.4 12 12.9 12.9 12 15.4 11.1 12.9 8.6 12 11.1 11.1Z\"/></svg>")+'</span><span class="challenge-xp">+'+t.xp+' XP</span></div><div class="challenge-card-top"><div>'+(t.linked?'<span class="daily-role">'+safe(t.role==="main"?"Main objective":t.role==="revision"?"Revision objective":"Second objective")+'</span>':'')+'<strong>'+safe(t.action)+'</strong><div class="challenge-chapters">'+t.chapters.map(c=>'<div class="challenge-chapter-row"><span class="challenge-chapter">'+(c.label.includes(" · ")?'<span class="challenge-subject">'+safe(c.label.slice(0,c.label.indexOf(" · ")))+'</span><span class="challenge-chapter-divider" aria-hidden="true">·</span> <span class="challenge-chapter-name">'+safe(c.label.slice(c.label.indexOf(" · ")+3))+'</span>':safe(c.label))+'</span>'+(!t.claimed&&(t.kind==="auto"||t.linked)&&byId.has(c.id)&&!t.hits.includes(c.id)?' <button type="button" class="challenge-link" data-challenge-open="'+safe(c.id)+'">Open quest →</button>':t.hits.includes(c.id)?' <span class="challenge-autotext">✓</span>':'')+'</div>').join("")+'</div>'+(t.linked&&!t.fullLinked?'<details class="daily-source-goal"><summary>'+safe(t.review?"Revision of chapter quest":"Linked chapter objective "+(t.goalIndex+1))+'</summary><p>'+safe(t.goalText)+'</p></details>':'')+'</div></div><div class="challenge-card-bottom">'+controls+(t.linked&&!t.fullLinked&&!t.claimed&&!unavailable?'<small>'+safe(t.autoEligible?"Auto-clears if the full linked objective is completed. Mark done if you completed this smaller slice.":"Mark done after completing this fresh practice.")+'</small>':'')+(t.claimed?'':locked?'<small>Unlocks after timed practice</small>':'')+'</div></article>';
   }).join("")+'</div><div class="challenge-bonus"><span>'+ (record.bonusClaimed?"✓ Full set bonus earned":"Clear all "+record.tasks.length+" for the set bonus")+'</span><strong>+'+record.bonus+' XP</strong></div>';
  }
  el("challengeDailyContent").innerHTML=section(view.daily,"daily");
@@ -660,7 +687,7 @@ function challengeRender(){
    const rec=category==="daily"?latest.daily:latest.milestone,t=rec?.tasks[+ix];
    // Never claim a refreshed period's task using a stale button.
    const shown=category==="daily"?view.daily:view.milestone;
-   if(latest.locked||!rec||!shown||rec.date!==shown.date||rec.key!==shown.key||t?.kind!=="manual"||t.chapters.some(c=>!now.chapters.some(a=>a.id===c.id)))return now.refresh();
+   if(latest.locked||!rec||!shown||rec.date!==shown.date||rec.key!==shown.key||t?.kind!=="manual"||t.fullLinked||t.action!==shown.tasks[+ix]?.action||t.chapters.map(c=>c.id).join("|")!==shown.tasks[+ix]?.chapters.map(c=>c.id).join("|")||t.chapters.some(c=>!now.chapters.some(a=>a.id===c.id)))return now.refresh();
    if(challengeClaimTask(saved,rec,+ix,category))now.persist();
    now.refresh();
  });
@@ -679,7 +706,7 @@ function challengeInit(){
 
 function challengeContext(){
  const today=challengeDate(),items=all();
- const chapters=items.map(c=>({...c,id:c.subject+"::"+c.name,subjectLabel:c.subject,done:[0,1,2].filter(i=>questState[questKey(c,i)]===true).length}));
+ const chapters=items.map(c=>({...c,id:c.subject+"::"+c.name,subjectLabel:c.subject,goalDone:[0,1,2].map(i=>questState[questKey(c,i)]===true),goalText:jeeTasks(c),done:[0,1,2].filter(i=>questState[questKey(c,i)]===true).length}));
  const next=examPlans.find(e=>e.date>=today),target=next||session1Target(today);
  const scope=target&&!target.full?chapters.filter(c=>(target.map[c.subject]||[]).includes(c.name)):chapters;
  // The Session 1 reward record keeps the legacy earliest-date key. Editing a date
@@ -688,7 +715,7 @@ function challengeContext(){
  const base=chapters.reduce((n,c)=>n+c.done*chapterQuestXP(c)+(c.done===3?chapterCompletionBonus(c):0),0),max=chapters.reduce((n,c)=>n+3*chapterQuestXP(c)+chapterCompletionBonus(c),0);
  return {mode:"jee",today,chapters,dailyScope:scope,focus,owner:pokemonState,base,max,persist:savePokemon,escape:escapeHtml,refresh:render,open:id=>{
   showPage("quests");challengeTab("chapter");
-  const node=[...document.querySelectorAll("[data-challenge-chapter]")].find(e=>e.dataset.challengeChapter===id);node?.scrollIntoView({behavior:"smooth",block:"start"});
+  const node=[...document.querySelectorAll("[data-challenge-chapter]")].find(e=>e.dataset.challengeChapter===id);if(node){const archive=node.closest("details");if(archive)archive.open=true;node.scrollIntoView({behavior:"smooth",block:"start"})}
  }};
 }
 

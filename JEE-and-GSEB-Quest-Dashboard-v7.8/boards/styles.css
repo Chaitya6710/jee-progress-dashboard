@@ -496,3 +496,14 @@ select.status:not([multiple]):not([size]){padding-left:10px;padding-right:32px}
 .quick-assessment-message{color:var(--accent);font-size:13px;font-weight:650;margin:6px 0 0}
 .quick-assessment-message:empty{display:none}
 @media(max-width:600px){.quick-assessment-card{padding:15px}.quick-assessment-rows{grid-template-columns:1fr}.quick-assessment-row{padding:11px;gap:7px}.quick-assessment-row select{font-size:12px}}
+
+/* v8.11: workload preference + linked chapter goal, preserving original quest emblems. */
+.daily-preference{display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap;padding:12px 15px;margin:0 0 18px;border:1px solid var(--line);background:var(--panel2);border-radius:12px}
+.daily-preference label{font-weight:750;color:var(--text);font-size:14px}
+.daily-preference select{min-width:124px;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px 12px;font:inherit;appearance:auto}
+.daily-preference small{color:var(--muted);font-size:12px;flex:1 1 260px;line-height:1.45}
+#page-quests .daily-role{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:8px}
+#page-quests .daily-source-goal{margin-top:12px;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.45}
+#page-quests .daily-source-goal summary{cursor:pointer;color:var(--accent);font-weight:650}
+#page-quests .daily-source-goal p{margin:6px 0 1px}
+#challengeDailyPane .challenge-card-bottom small{flex:1 1 180px;max-width:520px}

@@ -8,3 +8,24 @@
 .sq-u-toast{position:fixed;z-index:99;top:76px;right:18px;max-width:calc(100vw - 24px);background:var(--u-bg);border:1px solid var(--u-line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.19);padding:11px 13px;display:flex;align-items:center;gap:10px}.sq-u-toast>div{display:flex;flex-direction:column;gap:2px}.sq-u-toast b{font-size:13px}.sq-u-toast span{font-size:11px;color:var(--u-muted)}.sq-u-toast-open{font-size:12px;padding:7px 9px;white-space:nowrap}
 @media(max-width:580px){.shell-nav-inner .sq-u-trigger{padding:6px 7px;font-size:11px}.shell-nav-inner .sq-u-trigger-label{font-size:0}.shell-nav-inner .sq-u-trigger-label::after{content:"Updates";font-size:11px}.shell-nav-inner .sq-u-trigger>span:first-child{display:none}.sq-u-toast{top:auto;bottom:12px;right:12px}.sq-u-head{padding:15px 16px}.sq-u-content{padding:15px 16px}.sq-u-actions{padding:12px 16px}.sq-u-dialog{max-height:calc(100dvh - 24px)}}
 @media(max-width:360px){.shell-nav-inner .brand-mark{display:none}.shell-nav-inner .sq-u-trigger{padding:5px}.shell-nav-inner .switcher button{min-width:58px;padding:5px 6px}.shell-nav-inner .switcher button svg{display:none}}
+
+/* v8.12 — a clear first-run entry point; no permanent extra toolbar items. */
+.sq-u-start{--u-bg:var(--shell,var(--panel,#14213a));--u-ink:var(--shell-text,var(--text,#edf2ff));--u-muted:var(--shell-muted,var(--muted,#9cabc6));--u-line:var(--shell-border,var(--line,#283653));--u-accent:var(--focus,var(--accent,#83b5ff));--u-surface:var(--toggle,var(--panel2,#18233b));flex:none;background:var(--u-bg);color:var(--u-ink);border-bottom:1px solid var(--u-line);padding:10px 18px}
+main>.sq-u-start{border:1px solid var(--u-line);border-radius:15px;margin-bottom:16px}
+.sq-u-start-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px}
+.sq-u-start-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:var(--u-surface);border:1px solid var(--u-accent);color:var(--u-accent);font-size:24px}
+.sq-u-start-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sq-u-start-copy strong{font-size:15px}.sq-u-start-copy span{font-size:12px;color:var(--u-muted)}
+.sq-u-start button{font:inherit;font-size:13px;font-weight:750;flex:none;background:var(--u-accent);color:var(--u-bg);border:1px solid var(--u-accent);border-radius:9px;padding:10px 14px;cursor:pointer}
+.sq-u-start button:focus-visible,.sq-u-welcome button:focus-visible{outline:2px solid var(--u-accent);outline-offset:3px}
+.sq-u-dialog.sq-u-welcome{width:min(590px,calc(100% - 24px));border:1px solid var(--u-accent);border-radius:24px}
+.sq-u-welcome .sq-u-head{padding:25px 27px 20px;background:linear-gradient(135deg,var(--u-surface),var(--u-bg))}
+.sq-u-welcome .sq-u-head span{font-size:12px;font-weight:750;color:var(--u-accent)}.sq-u-welcome .sq-u-head h2{font-size:clamp(26px,5vw,34px);letter-spacing:-.035em;margin-top:8px}
+.sq-u-welcome .sq-u-content{padding:22px 27px}
+.sq-u-welcome .sq-u-lead{font-size:15px;color:var(--u-ink);margin:0 0 18px;font-weight:650}
+.sq-u-welcome .sq-u-step{padding:13px 14px;background:var(--u-surface);border:1px solid var(--u-line);border-radius:13px;margin-bottom:11px}
+.sq-u-welcome .sq-u-step>span{height:34px;width:34px;background:var(--u-bg);border-color:var(--u-accent)}
+.sq-u-welcome .sq-u-step b{font-size:15px}.sq-u-welcome .sq-u-step p{font-size:14px;line-height:1.5;margin:5px 0 0}
+.sq-u-guide-tip{font-size:13px;color:var(--u-muted);margin:17px 2px 0;line-height:1.5}
+.sq-u-welcome .sq-u-actions{padding:16px 27px 23px}.sq-u-welcome .sq-u-primary{width:100%;font-size:16px;padding:14px 16px;border-radius:12px}
+@media(max-width:580px){.sq-u-start{padding:9px 10px}.sq-u-start-inner{gap:8px}.sq-u-start-icon{width:29px;height:29px;font-size:18px}.sq-u-start-copy strong{font-size:12px}.sq-u-start-copy span{font-size:11px}.sq-u-start button{font-size:12px;padding:8px 9px}.sq-u-welcome .sq-u-head,.sq-u-welcome .sq-u-content{padding:16px}.sq-u-welcome .sq-u-actions{padding:12px 16px 16px}.sq-u-welcome .sq-u-step{gap:9px;padding:10px}.sq-u-welcome .sq-u-step p{font-size:13px}}
