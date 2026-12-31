@@ -2,12 +2,13 @@
 (()=>{
  'use strict';
  if(window.parent!==window)return; // Combined shell provides the UI; standalone pages support it too.
- const version='8.9';
+ const version='8.10';
  const GUIDE='studyQuestWelcomeSeen_v1',PATCH='studyQuestLastReleaseSeen_v1';
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
  const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
  const hadVisited=!!(read(GUIDE)||read('jeeBoardsDashboardMode_v1')||read('jeeDash2027')||read('gsebBoardsQuest2027_v1')||read('jeeDash2027AssessmentDismissed_v1')||read('gsebBoardsQuest2027AssessmentDismissed_v1'));
  const notes=[
+  {version:'8.10',title:'Quick subject assessment',items:['Set whole subjects to Weak, Moderate, Strong or another readiness level from the initial assessment or Chapter Map.','Individual chapter ratings can still be edited. Existing ratings are protected by default, and completed quest sets, XP and collections are unchanged.']},
   {version:'8.9',title:'Clearer study order & friends groups',items:['One personal study rank per chapter, Easy / Medium / Hard relative effort, and an Easy first view.','Lectures and AI notes sit together, with clearer links.','Join and switch between private Boards leaderboards. Previous progress and rewards stay intact.']},
   {version:'8.8',title:'Your JEE exam date',items:['Choose your own January Paper 1 date on the JEE Home page. The countdown and final Session 1 milestone use your choice.','No changes to existing study progress or rewards.']},
   {version:'8.7',title:'Lecture-to-notes helper',items:['Open NotebookLM from chapter video sections in JEE and Boards; copy the lecture URL and a chapter-specific exam prompt.','No new account setup inside Study Quest. Existing progress, XP and collections are unchanged.']},
@@ -33,7 +34,7 @@
  }
  const header=(title,sub)=>'<div class="sq-u-head"><div><span>'+sub+'</span><h2 id="sq-u-title">'+title+'</h2></div><button class="sq-u-close" aria-label="Close" type="button">×</button></div>';
  function guide(){
-  display(header('Welcome to Study Quest','Quick guide · 30 seconds')+'<div class="sq-u-content"><div class="sq-u-step"><span>1</span><div><b>Choose your exam</b><p>Switch between JEE and Boards at the top. Boards lets you select your subjects.</p></div></div><div class="sq-u-step"><span>2</span><div><b>Start with the Chapter Map</b><p>Mark each chapter Weak, Moderate or Strong. Skip any you are unsure about. Your readiness, relative effort and exam value determine the study order.</p></div></div><div class="sq-u-step"><span>3</span><div><b>Complete your assigned quests</b><p>Check off objectives when you actually finish them. Clear a full set to earn bonus XP and mark the chapter Strong. Daily and milestone quests are extra.</p></div></div><div class="sq-u-step"><span>4</span><div><b>Collect rewards as you study</b><p>XP unlocks catches and Vault rewards. Join a private Boards leaderboard to compete with friends. Chapter analysis and comparison are inside the map.</p></div></div></div><div class="sq-u-actions"><button type="button" class="sq-u-primary">Start studying →</button></div>','guide');
+  display(header('Welcome to Study Quest','Quick guide · 30 seconds')+'<div class="sq-u-content"><div class="sq-u-step"><span>1</span><div><b>Choose your exam</b><p>Switch between JEE and Boards at the top. Boards lets you select your subjects.</p></div></div><div class="sq-u-step"><span>2</span><div><b>Start with the Chapter Map</b><p>Rate an entire subject in Quick subject assessment, or mark individual chapters Weak, Moderate or Strong. Skip any you are unsure about. Your readiness, relative effort and exam value determine the study order.</p></div></div><div class="sq-u-step"><span>3</span><div><b>Complete your assigned quests</b><p>Check off objectives when you actually finish them. Clear a full set to earn bonus XP and mark the chapter Strong. Daily and milestone quests are extra.</p></div></div><div class="sq-u-step"><span>4</span><div><b>Collect rewards as you study</b><p>XP unlocks catches and Vault rewards. Join a private Boards leaderboard to compete with friends. Chapter analysis and comparison are inside the map.</p></div></div></div><div class="sq-u-actions"><button type="button" class="sq-u-primary">Start studying →</button></div>','guide');
   dialog.querySelector('.sq-u-primary').onclick=finish;
  }
  function patches(){
@@ -48,7 +49,7 @@
   // Returning users get only a small, non-blocking notice. It is shown once per release.
   write(GUIDE,'1');write(PATCH,version);
   const toast=document.createElement('aside');toast.className='sq-u-toast';toast.setAttribute('role','status');
-  toast.innerHTML='<div><b>Updated to v'+version+'</b><span>Clearer study order, notes & groups.</span></div><button class="sq-u-toast-open" type="button">See changes</button><button class="sq-u-toast-dismiss" aria-label="Dismiss update notice" type="button">×</button>';
+  toast.innerHTML='<div><b>Updated to v'+version+'</b><span>Quick subject assessment.</span></div><button class="sq-u-toast-open" type="button">See changes</button><button class="sq-u-toast-dismiss" aria-label="Dismiss update notice" type="button">×</button>';
   document.body.append(toast);toast.querySelector('.sq-u-toast-open').onclick=()=>{toast.remove();patches()};toast.querySelector('.sq-u-toast-dismiss').onclick=()=>toast.remove();
   setTimeout(()=>toast.remove(),12000);
  }

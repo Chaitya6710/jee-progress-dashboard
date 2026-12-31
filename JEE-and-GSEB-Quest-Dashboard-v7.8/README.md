@@ -1,3 +1,8 @@
+## What’s new in v8.10
+- Quick subject assessment in both initial assessment and Chapter Map: select a readiness level for each subject. Fills unassessed chapters by default; replacing existing assessed ratings requires opting in and confirming. Completed quest sets are protected.
+- Individual chapter assessment, optional skip, XP, catches, leaderboard and storage keys are unchanged.
+- Install by copying updated files into the existing dashboard folder, keeping personal Dual Prep files and other existing files.
+
 # Study Quest — JEE + GSEB Boards Dashboard v8.9
 
 ## What's new in v8.9

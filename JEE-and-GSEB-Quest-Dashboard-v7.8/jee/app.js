@@ -285,8 +285,58 @@ function assessmentMarkDismissed(){
   try{localStorage.setItem(assessmentDismissKey,"1")}catch(e){}
 }
 const assessmentGroups=()=>Object.entries(data).map(([subject,chapters])=>({id:subject,label:subject,chapters:chapters.map((c,i)=>({subject,index:i,title:c.name,status:c.status}))}));
-function assessmentSet(c,status){window.StudyQuestCosmetics?.manualStatus(c.subject+"::"+data[c.subject][c.index].name);data[c.subject][c.index].status=status;save()}
+function assessmentSet(c,status,persist=true){window.StudyQuestCosmetics?.manualStatus(c.subject+"::"+data[c.subject][c.index].name);data[c.subject][c.index].status=status;if(persist)save()}
+const assessmentQuestCleared=c=>[0,1,2].every(i=>questState[questKey({subject:c.subject,name:data[c.subject][c.index].name},i)]===true);
 const assessmentIsAnswered=chapter=>assessmentStatuses.includes(chapter.status);
+
+/* Quick subject assessment: readiness only, never XP or quest completion. */
+function assessmentQuickRender(){
+  const groups=assessmentGroups();
+  for(const area of ["assessment-quick","map-quick"]){
+    const panel=assessmentEl(area);
+    if(!panel)continue;
+    const replace=panel.querySelector("[data-quick-replace]");
+    const rows=panel.querySelector("[data-quick-rows]");
+    if(!replace||!rows)continue;
+    replace.onchange=assessmentQuickRender;
+    rows.replaceChildren();
+    groups.forEach((g,i)=>{
+      const completed=g.chapters.filter(assessmentQuestCleared).length;
+      const targets=g.chapters.filter(c=>!assessmentQuestCleared(c)&&(replace.checked||!assessmentIsAnswered(c)));
+      const assessed=g.chapters.filter(assessmentIsAnswered);
+      const unique=new Set(assessed.map(c=>c.status));
+      const row=document.createElement("div");row.className="quick-assessment-row";
+      const info=document.createElement("div");info.className="quick-assessment-info";
+      const label=document.createElement("label");label.htmlFor=area+"-"+i;label.textContent=g.label;
+      const hint=document.createElement("small");
+      hint.textContent=(unique.size===1?[...unique][0]+" · ":unique.size>1?"Mixed · ":"")+assessed.length+"/"+g.chapters.length+" assessed"+(completed?" · "+completed+" quest sets protected":"");
+      info.append(label,hint);
+      const select=document.createElement("select");select.id=area+"-"+i;select.setAttribute("aria-label","Set "+g.label+" readiness");
+      const blank=document.createElement("option");blank.value="";blank.textContent=targets.length?"Choose status":"No chapters to fill";blank.disabled=true;blank.selected=true;select.append(blank);
+      for(const status of assessmentStatuses){const o=document.createElement("option");o.value=status;o.textContent=status;select.append(o)}
+      select.disabled=!targets.length;
+      select.onchange=()=>{
+        const choice=select.value;
+        if(!assessmentStatuses.includes(choice))return;
+        const current=assessmentGroups().find(x=>x.id===g.id);
+        if(!current)return;
+        const changes=current.chapters.filter(c=>!assessmentQuestCleared(c)&&(replace.checked||!assessmentIsAnswered(c))&&c.status!==choice);
+        const existing=changes.filter(assessmentIsAnswered).length;
+        if(existing&&!confirm("Change "+existing+" existing "+g.label+" chapter rating"+(existing===1?"":"s")+" to "+choice+"? Completed quest sets will stay unchanged.")){select.value="";return}
+        if(changes.length){
+          for(const c of changes)assessmentSet(c,choice,false);
+          save();
+        }
+        const count=changes.length;
+        if(area==="assessment-quick")assessmentRender(assessmentSelected);else render();
+        const message=assessmentEl(area).querySelector("[data-quick-message]");
+        message.textContent=count?g.label+": "+count+" chapter"+(count===1?"":"s")+" set to "+choice+".":"No ratings changed.";
+        const next=assessmentEl(area+"-"+i);if(next&&!next.disabled)next.focus({preventScroll:true});
+      };
+      row.append(info,select);rows.append(row);
+    });
+  }
+}
 function assessmentSummary(){
   const groups=assessmentGroups();
   const allChapters=groups.flatMap(g=>g.chapters);
@@ -297,6 +347,7 @@ function assessmentBlocked(){
   return assessmentInProgress||(!assessmentDismissed&&!assessmentSummary().complete);
 }
 function assessmentUpdate(){
+  assessmentQuickRender();
   const s=assessmentSummary(),left=s.total-s.done,percent=s.total?Math.round(s.done/s.total*100):0;
   assessmentEl("assessment-progress-text").textContent=s.done+" / "+s.total+" chapters assessed";
   assessmentEl("assessment-percent").textContent=percent+"%";
@@ -644,6 +695,7 @@ function challengeContext(){
 function render(){
  migrateResearchRewards();
  if(assessmentGate())return;
+ assessmentQuickRender();
  const items=all(),n=items.length,percent=Math.round(items.reduce((a,c)=>a+pct(c),0)/n);
  document.getElementById("overall").textContent=percent+"%";document.getElementById("overallBar").style.width=percent+"%";
  document.getElementById("ready").textContent=items.filter(c=>["Strong","Just revision"].includes(c.status)).length;

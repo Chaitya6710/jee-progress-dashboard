@@ -476,3 +476,23 @@ select.status:not([multiple]):not([size]){padding-left:10px;padding-right:32px}
 .lb-group-switch select{display:block;width:100%;margin-top:5px;min-width:0}
 .lb-group-switch>.actions{margin:0;gap:8px;flex:1 1 auto}
 .lb-group-switch>.small{flex-basis:100%}
+
+/* v8.10 — quick subject-wide assessment */
+.quick-assessment-card{margin:0 0 18px;padding:20px 22px;border:1px solid var(--line);border-radius:17px;background:var(--panel);color:var(--text)}
+.quick-assessment-card h2,.quick-assessment-map summary{font-size:19px;font-weight:750;margin:0 0 6px;letter-spacing:-.02em}
+.quick-assessment-map summary{cursor:pointer;margin:0;color:var(--text)}
+.quick-assessment-map[open] summary{margin-bottom:8px}
+.quick-assessment-help,.quick-assessment-foot{font-size:13px;color:var(--muted);margin:5px 0 13px;line-height:1.5}
+.quick-assessment-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:10px;margin:12px 0}
+.quick-assessment-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(114px,40%);align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px}
+.quick-assessment-info label{display:block;font-size:14px;font-weight:750;color:var(--text);overflow-wrap:anywhere}
+.quick-assessment-info small{display:block;font-size:11px;line-height:1.4;color:var(--muted);margin-top:4px}
+.quick-assessment-row select{width:100%;min-width:0;font:inherit;font-size:12px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;appearance:auto;padding:10px 6px;cursor:pointer}
+.quick-assessment-row select:disabled{cursor:default;opacity:.62}
+.quick-assessment-row select:focus-visible,.quick-assessment-replace input:focus-visible,.quick-assessment-map summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.quick-assessment-replace{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;margin:6px 0 0}
+.quick-assessment-replace input{accent-color:var(--accent);margin:0}
+.quick-assessment-foot{margin:7px 0 0;font-size:12px}
+.quick-assessment-message{color:var(--accent);font-size:13px;font-weight:650;margin:6px 0 0}
+.quick-assessment-message:empty{display:none}
+@media(max-width:600px){.quick-assessment-card{padding:15px}.quick-assessment-rows{grid-template-columns:1fr}.quick-assessment-row{padding:11px;gap:7px}.quick-assessment-row select{font-size:12px}}

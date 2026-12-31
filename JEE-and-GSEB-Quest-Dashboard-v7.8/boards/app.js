@@ -625,8 +625,58 @@ function assessmentMarkDismissed(){
   try{localStorage.setItem(assessmentDismissKey,"1")}catch(e){}
 }
 const assessmentGroups=()=>subjects().map(subject=>({id:subject,label:subject.startsWith("English")?subject: name(subject),chapters:entries("theory",[subject]).map(c=>({id:c.id,title:chapterTitle(c),group:subject.startsWith("English")?englishSectionLabel(c.group):"",status:c.status}))}));
-function assessmentSet(c,status){window.StudyQuestCosmetics?.manualStatus(c.id);state.status[c.id]=status;save()}
+function assessmentSet(c,status,persist=true){window.StudyQuestCosmetics?.manualStatus(c.id);state.status[c.id]=status;if(persist)save()}
+const assessmentQuestCleared=c=>[0,1,2].every(i=>state.quests[c.id+"::"+i]===true);
 const assessmentIsAnswered=chapter=>assessmentStatuses.includes(chapter.status);
+
+/* Quick subject assessment: readiness only, never XP or quest completion. */
+function assessmentQuickRender(){
+  const groups=assessmentGroups();
+  for(const area of ["assessment-quick","map-quick"]){
+    const panel=assessmentEl(area);
+    if(!panel)continue;
+    const replace=panel.querySelector("[data-quick-replace]");
+    const rows=panel.querySelector("[data-quick-rows]");
+    if(!replace||!rows)continue;
+    replace.onchange=assessmentQuickRender;
+    rows.replaceChildren();
+    groups.forEach((g,i)=>{
+      const completed=g.chapters.filter(assessmentQuestCleared).length;
+      const targets=g.chapters.filter(c=>!assessmentQuestCleared(c)&&(replace.checked||!assessmentIsAnswered(c)));
+      const assessed=g.chapters.filter(assessmentIsAnswered);
+      const unique=new Set(assessed.map(c=>c.status));
+      const row=document.createElement("div");row.className="quick-assessment-row";
+      const info=document.createElement("div");info.className="quick-assessment-info";
+      const label=document.createElement("label");label.htmlFor=area+"-"+i;label.textContent=g.label;
+      const hint=document.createElement("small");
+      hint.textContent=(unique.size===1?[...unique][0]+" · ":unique.size>1?"Mixed · ":"")+assessed.length+"/"+g.chapters.length+" assessed"+(completed?" · "+completed+" quest sets protected":"");
+      info.append(label,hint);
+      const select=document.createElement("select");select.id=area+"-"+i;select.setAttribute("aria-label","Set "+g.label+" readiness");
+      const blank=document.createElement("option");blank.value="";blank.textContent=targets.length?"Choose status":"No chapters to fill";blank.disabled=true;blank.selected=true;select.append(blank);
+      for(const status of assessmentStatuses){const o=document.createElement("option");o.value=status;o.textContent=status;select.append(o)}
+      select.disabled=!targets.length;
+      select.onchange=()=>{
+        const choice=select.value;
+        if(!assessmentStatuses.includes(choice))return;
+        const current=assessmentGroups().find(x=>x.id===g.id);
+        if(!current)return;
+        const changes=current.chapters.filter(c=>!assessmentQuestCleared(c)&&(replace.checked||!assessmentIsAnswered(c))&&c.status!==choice);
+        const existing=changes.filter(assessmentIsAnswered).length;
+        if(existing&&!confirm("Change "+existing+" existing "+g.label+" chapter rating"+(existing===1?"":"s")+" to "+choice+"? Completed quest sets will stay unchanged.")){select.value="";return}
+        if(changes.length){
+          for(const c of changes)assessmentSet(c,choice,false);
+          save();
+        }
+        const count=changes.length;
+        if(area==="assessment-quick")assessmentRender(assessmentSelected);else render();
+        const message=assessmentEl(area).querySelector("[data-quick-message]");
+        message.textContent=count?g.label+": "+count+" chapter"+(count===1?"":"s")+" set to "+choice+".":"No ratings changed.";
+        const next=assessmentEl(area+"-"+i);if(next&&!next.disabled)next.focus({preventScroll:true});
+      };
+      row.append(info,select);rows.append(row);
+    });
+  }
+}
 function assessmentSummary(){
   const groups=assessmentGroups();
   const allChapters=groups.flatMap(g=>g.chapters);
@@ -637,6 +687,7 @@ function assessmentBlocked(){
   return assessmentInProgress||(!assessmentDismissed&&!assessmentSummary().complete);
 }
 function assessmentUpdate(){
+  assessmentQuickRender();
   const s=assessmentSummary(),left=s.total-s.done,percent=s.total?Math.round(s.done/s.total*100):0;
   assessmentEl("assessment-progress-text").textContent=s.done+" / "+s.total+" chapters assessed";
   assessmentEl("assessment-percent").textContent=percent+"%";
@@ -736,7 +787,7 @@ assessmentEl("assessment-import").onclick=()=>assessmentEl("import").click();
 assessmentEl("assessment-export").onclick=()=>assessmentEl("export").click();
 assessmentEl("assessment-settings").onclick=()=>openSetup();
 
-function render(){if(!state.profile)return;migrateResearchRewards();if(assessmentGate())return;$("todayLabel").textContent="Tracker date · "+fmt(todayISO());homeRender();examList();mapRender();questRender();gameRender();radarRender();logsRender();materialsRender();practicalRender();videoLibraryRender();leaderboardRender();leaderboardSchedule()}
+function render(){if(!state.profile)return;migrateResearchRewards();if(assessmentGate())return;assessmentQuickRender();$("todayLabel").textContent="Tracker date · "+fmt(todayISO());homeRender();examList();mapRender();questRender();gameRender();radarRender();logsRender();materialsRender();practicalRender();videoLibraryRender();leaderboardRender();leaderboardSchedule()}
 ["search","filter","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",mapRender));["questScope","questSubject"].forEach(id=>$(id).onchange=()=>{resetQuestView();questRender()});$("questBackToQueue").onclick=()=>{resetQuestView();questRender()};$("questArchivePrev").onclick=()=>{questArchivePage--;questRender()};$("questArchiveNext").onclick=()=>{questArchivePage++;questRender()};["pokeFilter","pokeSort"].forEach(id=>$(id).onchange=pokemonRender);
 const boosts=["Every corrected mistake is a mark you can earn next time.","You do not need a perfect day. You need one honest win, then another.","Write the answer, check the method, collect the lesson.","A difficult chapter is a quest waiting to be cleared.","One well-prepared practical is one less thing to worry about.","Choose a mission. Finish it. Then choose another."];
 $("boostButton").onclick=()=>{$("boostLine").textContent=boosts[++boostIndex%boosts.length]};

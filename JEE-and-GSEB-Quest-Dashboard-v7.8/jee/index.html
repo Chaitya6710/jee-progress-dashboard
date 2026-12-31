@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JEE Progress Dashboard</title>
-<link rel="stylesheet" href="styles.css?v=8.9"><link rel="stylesheet" href="../progression.css"><link rel="stylesheet" href="../research.css?v=8.9"><link rel="stylesheet" href="../updates.css?v=8.9"><link rel="stylesheet" href="../notebook-notes.css?v=8.9"></head><body data-sq-mode="jee" class="assessment-locked"><main>
+<link rel="stylesheet" href="styles.css?v=8.10"><link rel="stylesheet" href="../progression.css"><link rel="stylesheet" href="../research.css?v=8.10"><link rel="stylesheet" href="../updates.css?v=8.10"><link rel="stylesheet" href="../notebook-notes.css?v=8.10"></head><body data-sq-mode="jee" class="assessment-locked"><main>
 <div class="top"><div><div class="pill">JEE MAIN · SESSION 1 · 2027</div><h1>Progress, <span class="hero-highlight">not a timetable.</span></h1><div class="sub">A flexible chapter tracker that turns your own status updates into clear next objectives. Track your PW JEE Wallah lessons and the notes you make while watching. Your progress stays saved in this browser.</div></div><div class="pill" id="todayLabel">As of 15 Dec 2026</div></div>
 <section id="assessment-gate" hidden aria-labelledby="assessment-title">
   <div class="assessment-intro">
     <div class="assessment-kicker">OPTIONAL · INITIAL ASSESSMENT</div>
     <h1 id="assessment-title">How ready are you?</h1>
-    <p>Rate as many chapters as you like to personalise your quests and readiness. Leave unfamiliar chapters blank, or skip the entire assessment. You can update your answers later from the Chapter Map.</p>
+    <p>Rate whole subjects quickly or assess chapters individually to personalise your quests and readiness. Leave unfamiliar chapters blank, or skip the entire assessment. You can update your answers later from the Chapter Map.</p>
     <div class="assessment-intro-actions"><button id="assessment-continue-top" class="assessment-action assessment-unlock" type="button">Skip for now →</button><span>Quests follow your recommended study order even if you skip.</span></div>
   </div>
   <section class="assessment-progress-card" aria-label="Assessment progress">
@@ -15,6 +15,7 @@
     <div id="assessment-track" class="assessment-progress-track" role="progressbar" aria-label="Chapters assessed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
     <div class="assessment-progress-sub" id="assessment-progress-sub" role="status">Your answers are saved automatically.</div>
   </section>
+<section id="assessment-quick" class="quick-assessment-card" aria-labelledby="quick-assessment-title"><h2 id="quick-assessment-title">Quick subject assessment</h2><p class="quick-assessment-help">Rate an entire subject in seconds, then adjust individual chapters below.</p><div class="quick-assessment-rows" data-quick-rows></div><label class="quick-assessment-replace"><input type="checkbox" data-quick-replace> Replace existing chapter ratings</label><p class="quick-assessment-foot">By default, only unassessed chapters are filled. Completed quest sets are protected.</p><p class="quick-assessment-message" data-quick-message aria-live="polite"></p></section>
   <section class="assessment-legend" aria-labelledby="assessment-guide-title">
     <h2 id="assessment-guide-title">Choose the status that describes you</h2>
     <div class="assessment-legend-grid">
@@ -68,7 +69,7 @@
 <div class="panel"><div class="subjecthead"><h2>Subject progress</h2><span class="count">Your overall chapter status</span></div><div id="subjectProgress"></div><div class="actions"><button onclick="showPage('quests')">Go to my quests →</button><button onclick="showPage('chapters')">Open chapter map →</button></div></div>
 </section>
 <section class="page" id="page-chapters">
-<div class="page-heading"><h2>Chapter Map 🗺️</h2><p>Explore chapter research and update your preparation status.</p><div class="assessment-review-action"><button id="assessment-review" class="assessment-action assessment-next" type="button">Review assessment</button><span id="assessment-review-count"></span></div></div>
+<div class="page-heading"><h2>Chapter Map 🗺️</h2><p>Explore chapter research and update your preparation status.</p><div class="assessment-review-action"><button id="assessment-review" class="assessment-action assessment-next" type="button">Review assessment</button><span id="assessment-review-count"></span></div></div><details id="map-quick" class="quick-assessment-card quick-assessment-map"><summary>Quick subject assessment</summary><p class="quick-assessment-help">Rate an entire subject in seconds, then adjust individual chapters below.</p><div class="quick-assessment-rows" data-quick-rows></div><label class="quick-assessment-replace"><input type="checkbox" data-quick-replace> Replace existing chapter ratings</label><p class="quick-assessment-foot">By default, only unassessed chapters are filled. Completed quest sets are protected.</p><p class="quick-assessment-message" data-quick-message aria-live="polite"></p></details>
 <section class="panel">
 <div class="subjecthead"><h2>Chapter checklist</h2><span class="count" id="chapterCount"></span></div>
 <div class="tabs" id="tabs"></div>
@@ -125,4 +126,4 @@
 </section>
 <div class="footer">Syllabus basis: JEE Main 2027 Paper 1 (B.E./B.Tech.) syllabus in your uploaded NTA PDF. This tracker is a planning aid, not a prediction of marks. Your notes are the ones you make while watching PW JEE Wallah; there is no separate summary-book task.</div>
 </main>
-<script src="../progression.js"></script><script src="../research-data.js?v=8.9"></script><script src="../research.js?v=8.9"></script><script src="../updates.js?v=8.9"></script><script src="../notebook-notes.js?v=8.9"></script><script src="app.js?v=8.9"></script></body></html>
+<script src="../progression.js"></script><script src="../research-data.js?v=8.10"></script><script src="../research.js?v=8.10"></script><script src="../updates.js?v=8.10"></script><script src="../notebook-notes.js?v=8.10"></script><script src="app.js?v=8.10"></script></body></html>
